@@ -1,0 +1,864 @@
+{
+  "schemaVersion": 1,
+  "id": "C05",
+  "processId": "C05",
+  "mode": "short",
+  "version": "35.0.0",
+  "title": {
+    "zh-TW": "配置晶粒位置與可組裝間距",
+    "zh-CN": "配置裸片位置与可组装间距",
+    "en": "Place dies and reserve assembly access",
+    "ja": "ダイ配置と組立アクセス",
+    "ko": "다이 배치와 조립 접근성"
+  },
+  "youtubeBilingualTitle": "C05｜晶粒配置與組裝｜Die placement and assembly access｜5 min",
+  "youtubeTitle": {
+    "zh-TW": "C05｜晶粒擺位與組裝可達性｜5分鐘課程",
+    "zh-CN": "C05｜裸片放置与组装可达性｜5分钟课程",
+    "en": "C05 | Die placement and assembly access | 5-minute lesson",
+    "ja": "C05｜ダイ配置と組立アクセス｜5分授業",
+    "ko": "C05｜다이 배치와 조립 접근성｜5분 수업"
+  },
+  "metadataSummary": {
+    "zh-TW": "五分鐘檢查晶粒配置的組裝可達性：保留C04接點身分、界定可用區、區分晶粒與工具包絡、計入點膠針及晶粒邊緣誤差、修訂間距並檢查垂直治具空間。全為原創假想算例，實際電氣通道交由C06。",
+    "zh-CN": "五分钟检查裸片配置的组装可达性：保留C04接点身份、界定可用区、区分裸片与工具包络、计入点胶针及裸片边缘误差、修订间距并检查垂直夹具空间。均为原创假想算例，实际电气通道交由C06。",
+    "en": "Check assembly access in five minutes: preserve C04 contact identity, define usable space, separate die and tool envelopes, include needle and die-edge uncertainty, revise spacing and inspect vertical fixture clearance. All numbers are original assumptions; C06 handles actual electrical channels.",
+    "ja": "五分でC04の接点識別、使用領域、ダイと工具の包絡、針とダイ端の不確かさ、間隔改訂、垂直治具の隙間を確認します。数値は独自の仮定で、実際の電気チャネルはC06へ渡します。",
+    "ko": "오 분 동안 C04 접점 식별, 사용 영역, 다이와 도구 포락, 바늘과 다이 모서리 불확실성, 간격 개정과 수직 치구 여유를 확인합니다. 수치는 독창적인 가정이며 실제 전기 채널은 C06에 넘깁니다."
+  },
+  "durationSeconds": 300,
+  "chapterDurationSeconds": 30,
+  "activityType": "design",
+  "languages": [
+    "zh-TW",
+    "zh-CN",
+    "en",
+    "ja",
+    "ko"
+  ],
+  "status": {
+    "script": "reviewed_ready_for_measured_tts",
+    "narrationTiming": "not_measured",
+    "film": "not_produced",
+    "publication": "not_published"
+  },
+  "scope": {
+    "zh-TW": "教學重建與原創假想幾何及工具包絡，非實測、供應商間距規範、製程配方、量產組裝資格或電氣簽核。",
+    "en": "Teaching reconstruction with original hypothetical geometry and tool envelopes; not measurements, supplier spacing rules, process recipes, production assembly qualification or electrical signoff."
+  },
+  "reviewStatement": "AI-authored and AI-translated teaching material. Independent AI technical, translation and sentence-meaning review passed; this is not certified review by a native-language engineer. Measured narration, visual quality and final media remain separate production gates.",
+  "roadmapBinding": {
+    "id": "C05",
+    "title": {
+      "zh-TW": "配置晶粒位置與可組裝間距",
+      "zh-CN": "配置裸片位置与可组装间距",
+      "en": "Place dies and reserve assembly access",
+      "ja": "ダイ配置と組立アクセス",
+      "ko": "다이 배치와 조립 접근성"
+    },
+    "prerequisiteIds": [
+      "C04"
+    ],
+    "next": [
+      "C06"
+    ],
+    "source": "MacGyver_Engineering_Academy_v32/docs/PACKAGING_PROCESS_ROADMAP_V34.json",
+    "excludedNextScope": "Actual die-to-die signal-integrity evaluation with initial routes, S-parameters and return-path models belongs to C06; no channel or manufacturing signoff is claimed here"
+  },
+  "scenario": {
+    "classification": "ORIGINAL_HYPOTHETICAL_FLOORPLAN_AND_TOOL_ENVELOPE_EXERCISE_NOT_VENDOR_SPACING_RULES",
+    "units": "millimetres unless explicitly noted; x right/y up; camera motion does not redefine CAD coordinates",
+    "package": {
+      "outline": [
+        0,
+        0,
+        30,
+        24
+      ],
+      "areaMm2": 720,
+      "edgeReserveMm": 1,
+      "usableRectangle": [
+        1,
+        1,
+        29,
+        23
+      ],
+      "usableAreaMm2": 616,
+      "edgeReserveIsInvented": true
+    },
+    "dies": {
+      "A": {
+        "role": "compute teaching die",
+        "sizeMm": [
+          10,
+          8
+        ],
+        "localOutlineBeforeApprovedOrientationMm": [
+          8,
+          10
+        ],
+        "sizeConvention": "10x8 is the package-plane footprint after approved mirror/90deg orientation, applied exactly once",
+        "centerMm": [
+          10,
+          12
+        ],
+        "rectangle": [
+          5,
+          8,
+          15,
+          16
+        ],
+        "areaMm2": 80,
+        "topAboveSubstrateMm": 0.6
+      },
+      "B": {
+        "role": "memory teaching die, not a vendor HBM outline",
+        "sizeMm": [
+          8,
+          6
+        ],
+        "initialCenterMm": [
+          19.4,
+          12
+        ],
+        "initialRectangle": [
+          15.4,
+          9,
+          23.4,
+          15
+        ],
+        "revisedCenterMm": [
+          19.8,
+          12
+        ],
+        "revisedRectangle": [
+          15.8,
+          9,
+          23.8,
+          15
+        ],
+        "areaMm2": 48
+      },
+      "C": {
+        "role": "IO teaching die",
+        "sizeMm": [
+          6,
+          5
+        ],
+        "centerMm": [
+          22,
+          5
+        ],
+        "rectangle": [
+          19,
+          2.5,
+          25,
+          7.5
+        ],
+        "areaMm2": 30
+      }
+    },
+    "area": {
+      "dieAreaMm2": 158,
+      "usableAreaMm2": 616,
+      "utilizationPercent": 25.649350649350648,
+      "lowUtilizationDoesNotProveLocalAccess": true
+    },
+    "identity": {
+      "policy": "C04 endpoint IDs and approved face/orientation are preserved; only explicitly versioned rigid instance placement changes are permitted",
+      "witness": "C04 local B2(-.625,-.375), same mirror/rotation, new A translation(10,12) gives package(10.375,12.625)",
+      "oldC04TranslationMm": [
+        10,
+        20
+      ],
+      "newTranslationMm": [
+        10,
+        12
+      ],
+      "B2NewPackageMm": [
+        10.375,
+        12.625
+      ],
+      "netUnchanged": "VDD_CORE",
+      "noScalingOrNetRenaming": true
+    },
+    "pairClearance": {
+      "initialGapMm": 0.4,
+      "revisedGapMm": 0.8,
+      "AEdgeWorstCaseMm": 0.04,
+      "BEdgeWorstCaseMm": 0.04,
+      "physicalRequiredMm": 0.1,
+      "initialWorstCasePhysicalGapMm": 0.32,
+      "revisedWorstCasePhysicalGapMm": 0.72,
+      "scope": "Combined edge-location envelopes already include declared dimension/placement contributions; do not add them again"
+    },
+    "placementHead": {
+      "operation": "Place A with B already installed; body/shoulder envelope, not a claim about vacuum contact footprint",
+      "bodyWidthMm": 10.6,
+      "AWidthMm": 10,
+      "nominalOverhangMm": 0.3,
+      "toolLocationEnvelopeMm": 0.06,
+      "neighborEdgeEnvelopeMm": 0.04,
+      "minimumClearanceMm": 0.1,
+      "requiredNominalGapMm": 0.5,
+      "initialWorstClearanceMm": 0,
+      "revisedWorstClearanceMm": 0.4,
+      "revisedMarginBeyondRequirementMm": 0.3,
+      "toolEnvelopeIncludesOwnTolerance": true
+    },
+    "sequence": {
+      "conditionalPrecedence": "Placing A before B removes B from this A-head collision test",
+      "limits": "Order change alone does not solve the declared later capillary-needle access; B placement must also be checked with its own actual tool envelope",
+      "notAQualifiedMachineRecipe": true
+    },
+    "needle": {
+      "route": "Declared exercise uses capillary dispensing along facing A-east/B-west edges; alternative dispense sides or no-flow/molded routes require separate review",
+      "bodyDiameterMm": 0.3,
+      "lateralLocationEnvelopeMm": 0.05,
+      "eachDieEdgeEnvelopeMm": 0.04,
+      "minimumClearanceEachSideMm": 0.1,
+      "inflatedRadiusMm": 0.34,
+      "requiredCorridorMm": 0.68,
+      "initialGapMm": 0.4,
+      "initialCenterIntervalFromAEdgeMm": [
+        0.34,
+        0.06
+      ],
+      "initialFeasible": false,
+      "revisedGapMm": 0.8,
+      "revisedCenterIntervalFromAEdgeMm": [
+        0.34,
+        0.46
+      ],
+      "revisedCenterIntervalWidthMm": 0.12,
+      "revisedCenterXmm": 15.4,
+      "pathFromNorthNominalMm": [
+        [
+          15.4,
+          18
+        ],
+        [
+          15.4,
+          12
+        ]
+      ],
+      "uncertaintyPolicy": "Needle location0.05 and each die edge0.04 are distinct worst-case contributions; add each once, no hidden inclusion",
+      "scope": "Static relevant-height horizontal envelope only; actual3D approach, tip height, calibration and qualified process remain required"
+    },
+    "filletReservations": {
+      "AEdgeStripMm": 0.25,
+      "BEdgeStripMm": 0.25,
+      "combinedEdgeUncertaintyMm": 0.08,
+      "minimumNominalGapMm": 0.58,
+      "revisedGapMm": 0.8,
+      "remainingMm": 0.22,
+      "scope": "Declared no-overlap planning reservations, not a predicted cured shape or universal fillet requirement"
+    },
+    "edgeReview": {
+      "CBottomMm": 2.5,
+      "usableBottomMm": 1,
+      "CBottomMarginMm": 1.5,
+      "allNominalBoxesInsideUsable": true,
+      "doesNotReplaceToolSweepAndTolerances": true
+    },
+    "fiducials": {
+      "centresMm": [
+        [
+          2,
+          22
+        ],
+        [
+          28,
+          22
+        ]
+      ],
+      "inventedReserveRadiusMm": 0.3,
+      "policy": "Preserve reference visibility and access using actual camera/tool geometry; empty circles alone do not prove optical line of sight"
+    },
+    "zEnvelope": {
+      "reference": "substrate top plane z0",
+      "AHeightMm": 0.6,
+      "toolBodyHeightAboveDieMm": 1.5,
+      "combinedUpwardEnvelopeMm": 0.1,
+      "maximumTopMm": 2.2,
+      "initialFixtureRoofMm": 2,
+      "initialClearanceMm": -0.2,
+      "revisedFixtureRoofMm": 2.4,
+      "revisedClearanceMm": 0.2,
+      "requiredClearanceMm": 0.1,
+      "scope": "Invented vertical tool/fixture obstacle example; fixture roof is fixed at stated coordinate and combined0.1 covers moving die/tool height uncertainty; not thermal-interface thickness or bonding force recommendation"
+    },
+    "coolingReservation": {
+      "policy": "Reserve reviewed spreader/lid/TIM assembly envelopes and access; keep mechanical space evidence separate from thermal performance evidence",
+      "noTemperaturePrediction": true
+    },
+    "routingProxy": {
+      "definition": "A-to-B centre distance only, same y coordinate; not actual routed pad-to-pad length",
+      "initialMm": 9.4,
+      "revisedMm": 9.8,
+      "increaseMm": 0.4,
+      "noSignalIntegrityInference": true,
+      "handoff": "C06 receives actual initial routes, stack and return-path models for SI analysis"
+    },
+    "excludedScope": [
+      "No supplier spacing, accuracy rating, dispense recipe or production qualification is invented",
+      "No actual flow, void, adhesion, stress or temperature simulation is claimed",
+      "No S-parameters, eye opening or complete routing signoff: C06 follows",
+      "No C05 speech synthesis/render/deployment in draft preparation"
+    ]
+  },
+  "sourceContractSha256": "e99c227a61b071c6e82b9b281dbd67a97509f34ee06b2b31012d4fbf2095dd41",
+  "sources": [
+    {
+      "id": "nxp-clearance",
+      "publisher": "NXP",
+      "title": "Flip chip die, AN11761 section3.3",
+      "url": "https://www.nxp.com/docs/en/application-note/AN11761.pdf",
+      "supports": "Application-specific die clearance must account for placement, dispensing, nearby features and separation process; no numeric rule is generalized",
+      "sourceType": "primary",
+      "checkedOn": "2026-11-24",
+      "access": "Official technical body opened and read"
+    },
+    {
+      "id": "cadence-floorplan",
+      "publisher": "Cadence",
+      "title": "Early and iterative chiplet floorplanning",
+      "url": "https://www.cadence.com/en_US/home/resources/white-papers/accelerating-advanced-ic-package-design.html",
+      "supports": "Early placement alternatives couple electrical, thermal and mechanical concerns; placement precedes detailed routing",
+      "sourceType": "primary",
+      "checkedOn": "2026-11-24",
+      "access": "Official technical body opened and read"
+    },
+    {
+      "id": "nordson-underfill",
+      "publisher": "Nordson",
+      "title": "Underfill processes and access",
+      "url": "https://www.nordson.com/en/Divisions/Electronics-Solutions/Your-Process/Fluid-Types/Underfill",
+      "supports": "Capillary dispensing at component sides differs from no-flow or molded routes; surrounding keep-out space matters",
+      "sourceType": "primary",
+      "checkedOn": "2026-11-24",
+      "access": "Official technical body opened and read"
+    },
+    {
+      "id": "amkor-flipchip",
+      "publisher": "Amkor",
+      "title": "Flip chip interconnect and underfill",
+      "url": "https://amkor.com/wp-content/uploads/2018/02/Flip_Chip_TS102.pdf",
+      "supports": "Die attachment and underfill are distinct process functions; actual process selection requires a qualified product route",
+      "sourceType": "primary",
+      "checkedOn": "2026-11-24",
+      "access": "Official technical body opened and read"
+    },
+    {
+      "id": "finetech-accuracy",
+      "publisher": "Finetech",
+      "title": "How we understand accuracy, public abstract",
+      "url": "https://finetech.de/technicalpaper/how-we-understand-accuracy/",
+      "supports": "Accuracy specifications need defined measurement method and process context; only public abstract was accessible, gated paper not relied upon",
+      "sourceType": "primary",
+      "checkedOn": "2026-11-24",
+      "access": "Official public abstract read; download required authorization and was not used"
+    },
+    {
+      "id": "cadence-integrity",
+      "publisher": "Cadence",
+      "title": "Integrity 3D-IC Platform datasheet",
+      "url": "https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/digital-design-signoff/Integrity-3D-IC-DS-v1.pdf",
+      "supports": "System-level stack planning, connectivity and mechanical constraints belong in a coordinated flow",
+      "sourceType": "primary",
+      "checkedOn": "2026-11-24",
+      "access": "Official technical body opened and read"
+    }
+  ],
+  "cues": [
+    {
+      "key": "mission",
+      "start": 0,
+      "end": 30,
+      "sourceIds": [
+        "cadence-integrity"
+      ],
+      "originalExample": true,
+      "visual": {
+        "station": "intake-bay",
+        "subchapter": 1,
+        "shot": "fly-from-c04-map-to-floorplan",
+        "diagram": {
+          "type": "assembly-access-floorplan-teaching-reconstruction",
+          "focus": "Preserve C04 identity; add assembly-access constraints",
+          "scenarioRef": "C05_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "routeContinuity": {
+          "arriveFrom": "C04",
+          "departTo": "workspace"
+        }
+      },
+      "id": "c05-01",
+      "title": {
+        "en": "Define the assembly-aware deliverable",
+        "zh-TW": "界定可組裝配置交付物",
+        "ja": "組立を考慮した成果物",
+        "ko": "조립 고려 산출물 정의",
+        "zh-CN": "界定可组装配置交付物"
+      },
+      "shortTitle": {
+        "en": "Define the assembly-aware deliverable",
+        "zh-TW": "界定可組裝配置交付物",
+        "ja": "組立を考慮した成果物",
+        "ko": "조립 고려 산출물 정의",
+        "zh-CN": "界定可组装配置交付物"
+      },
+      "text": {
+        "zh-TW": "從C04已核接點圖飛到組裝這些連接所需的實體空間。C05安排晶粒外框，同時預留貼裝工具、底部填膠與冷卻組裝的可達空間。配置可保留全部電氣網路，卻仍因工具無法到位而失敗。原創幾何示例用來辨識這種失敗，實際晶粒間訊號通道則交給後續C06。",
+        "zh-CN": "从C04已核接点图飞到组装这些连接所需的物理空间。C05安排裸片外框，同时预留贴装工具、底部填胶与冷却组装的可达空间。配置可保留全部电气网络，却仍因工具无法到位而失败。原创几何示例用来辨识这种失败，实际裸片间信号通道则交给后续C06。",
+        "en": "Fly from C04's checked contact map to the physical space required to assemble those connections. C05 places die outlines while reserving access for placement tools, underfill delivery, and cooling assembly. A layout can preserve every electrical net and still fail because a tool cannot reach its target. Our original geometric examples identify that failure, while C06 later evaluates actual die-to-die signal channels.",
+        "ja": "C04で確認した接点図から、その接続を組み立てるための物理空間へ飛びます。C05ではダイ外形を配置し、搭載工具、アンダーフィル供給、冷却部品の組立に必要なアクセスを確保します。全ての電気ネットを保った配置でも、工具が目標へ届かず失敗する場合があります。独自の幾何例でその失敗を特定し、実際のダイ間信号チャネルは後続のC06で評価します。",
+        "ko": "C04에서 확인한 접점도에서 그 연결을 조립하는 데 필요한 물리 공간으로 이동합니다. C05는 다이 외곽을 배치하면서 실장 도구, 언더필 공급과 냉각 부품 조립에 필요한 접근 공간을 확보합니다. 모든 전기 네트를 유지한 배치도 도구가 목표에 도달하지 못해 실패할 수 있습니다. 독창적인 기하 예로 그 실패를 찾고 실제 다이 간 신호 채널은 이후 C06에서 평가합니다."
+      }
+    },
+    {
+      "key": "workspace",
+      "start": 30,
+      "end": 60,
+      "sourceIds": [
+        "nxp-clearance"
+      ],
+      "originalExample": true,
+      "visual": {
+        "station": "floorplan-table",
+        "subchapter": 2,
+        "shot": "descend-to-package-and-usable-rectangle",
+        "diagram": {
+          "type": "assembly-access-floorplan-teaching-reconstruction",
+          "focus": "30x24 package;1mm edge reserve;28x22=616mm2 usable",
+          "scenarioRef": "C05_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "routeContinuity": {
+          "arriveFrom": "mission",
+          "departTo": "orientation"
+        }
+      },
+      "id": "c05-02",
+      "title": {
+        "en": "Create a bounded workspace",
+        "zh-TW": "建立有邊界的工作區",
+        "ja": "境界のある作業領域",
+        "ko": "경계가 있는 작업 영역",
+        "zh-CN": "建立有边界的工作区"
+      },
+      "shortTitle": {
+        "en": "Create a bounded workspace",
+        "zh-TW": "建立有邊界的工作區",
+        "ja": "境界のある作業領域",
+        "ko": "경계가 있는 작업 영역",
+        "zh-CN": "建立有边界的工作区"
+      },
+      "text": {
+        "zh-TW": "降到假想30乘24mm封裝，每邊保留1mm。可用矩形為28乘22mm，面積616平方毫米。三個原創晶粒外框合占158平方毫米，只占可用面積約25.65%。整體占用低，仍不能證明特定兩晶粒間的窄通道容得下貼裝頭或點膠針。",
+        "zh-CN": "降到假想30乘24mm封装，每边保留1mm。可用矩形为28乘22mm，面积616平方毫米。三个原创裸片外框合占158平方毫米，只占可用面积约25.65%。整体占用低，仍不能证明特定两裸片间的窄通道容得下贴装头或点胶针。",
+        "en": "Descend onto a hypothetical thirty-by-twenty-four-millimetre package and reserve one millimetre along every edge. The usable rectangle is twenty-eight by twenty-two millimetres, or 616 square millimetres. Three invented die footprints occupy 158 square millimetres, only about 25.65 percent of that usable area. This low global utilization does not prove that the narrow corridor between two particular dies admits a placement head or dispensing needle.",
+        "ja": "仮想の三十掛ける二十四ミリメートルのパッケージへ降り、各辺に一ミリメートルを予約します。使用可能な矩形は二十八掛ける二十二ミリメートルで、面積は616平方ミリメートルです。三つの仮想ダイ外形は158平方ミリメートルを占め、使用可能面積の約25.65パーセントです。全体の占有率が低くても、特定の二つのダイ間の狭い通路に搭載ヘッドや塗布針が入るとは証明できません。",
+        "ko": "가상의 삼십 곱하기 이십사 밀리미터 패키지로 내려가 각 변에 일 밀리미터를 확보합니다. 사용 가능한 직사각형은 이십팔 곱하기 이십이 밀리미터로 면적은 616제곱밀리미터입니다. 세 가상 다이 외곽은 158제곱밀리미터를 차지하며 사용 가능 면적의 약 25.65퍼센트입니다. 전체 점유율이 낮아도 특정 두 다이 사이의 좁은 통로에 실장 헤드나 도포 바늘이 들어간다는 증거는 아닙니다."
+      }
+    },
+    {
+      "key": "orientation",
+      "start": 60,
+      "end": 90,
+      "sourceIds": [
+        "cadence-integrity"
+      ],
+      "originalExample": true,
+      "visual": {
+        "station": "registration-table",
+        "subchapter": 3,
+        "shot": "track-b2-through-controlled-translation",
+        "diagram": {
+          "type": "assembly-access-floorplan-teaching-reconstruction",
+          "focus": "C04B2 now(10.375,12.625), net unchanged",
+          "scenarioRef": "C05_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "routeContinuity": {
+          "arriveFrom": "workspace",
+          "departTo": "physical-clearance"
+        }
+      },
+      "id": "c05-03",
+      "title": {
+        "en": "Carry C04 identities through placement",
+        "zh-TW": "把C04身分帶入配置",
+        "ja": "C04の識別を配置へ引き継ぐ",
+        "ko": "C04 식별을 배치에 전달",
+        "zh-CN": "把C04身份带入配置"
+      },
+      "shortTitle": {
+        "en": "Carry C04 identities through placement",
+        "zh-TW": "把C04身分帶入配置",
+        "ja": "C04の識別を配置へ引き継ぐ",
+        "ko": "C04 식별을 배치에 전달",
+        "zh-CN": "把C04身份带入配置"
+      },
+      "text": {
+        "zh-TW": "沿用C04核准方向與接點身分，只改有文件記錄的封裝平移。晶粒A的新平移為10與12mm，將B2帶到10.375與12.625mm，CORE網路不變。A在封裝面的10乘8mm外框已套用方向，不能再把外框旋轉一次。檢查間距前，須同步配置版本與轉換後接點圖。",
+        "zh-CN": "沿用C04批准方向与接点身份，只改有文件记录的封装平移。裸片A的新平移为10与12mm，将B2带到10.375与12.625mm，CORE网络不变。A在封装面的10乘8mm外框已套用方向，不能再把外框旋转一次。检查间距前，须同步配置版本与转换后接点图。",
+        "en": "Follow the same approved orientation and contact identity from C04, changing only a documented package translation. For die A, the new translation of ten and twelve millimetres takes contact B2 to 10.375 and 12.625 millimetres while its CORE net stays unchanged. A's ten-by-eight-millimetre footprint is already oriented in the package plane, so do not rotate that bounding box a second time. Keep the placement revision and transformed contact map synchronized before checking any spacing.",
+        "ja": "C04の承認済みの向きと接点識別を保ち、記録したパッケージ平行移動だけを変更します。ダイAの新しい平行移動を十と十二ミリメートルとすると、B2は10.375と12.625ミリメートルへ移り、COREネットは変わりません。Aの十掛ける八ミリメートルの外形はパッケージ面で既に向きを適用済みなので、外接矩形をもう一度回転しないようにします。間隔を確認する前に、配置版と変換後の接点図を同期させます。",
+        "ko": "C04의 승인된 방향과 접점 식별을 유지하며 기록된 패키지 평행 이동만 바꿉니다. 다이 A의 새 이동을 십과 십이 밀리미터로 두면 B2는 10.375와 12.625밀리미터로 옮겨가며 CORE 네트는 변하지 않습니다. A의 십 곱하기 팔 밀리미터 외곽은 패키지 면에서 이미 방향을 적용했으므로 경계 상자를 다시 회전하지 않습니다. 간격을 확인하기 전에 배치 버전과 변환된 접점도를 동기화합니다."
+      }
+    },
+    {
+      "key": "physical-clearance",
+      "start": 90,
+      "end": 120,
+      "sourceIds": [
+        "nxp-clearance",
+        "finetech-accuracy"
+      ],
+      "originalExample": true,
+      "visual": {
+        "station": "tolerance-bench",
+        "subchapter": 4,
+        "shot": "close-two-edge-envelopes",
+        "diagram": {
+          "type": "assembly-access-floorplan-teaching-reconstruction",
+          "focus": "Nominal.4 minus.04 minus.04 =.32mm physical gap",
+          "scenarioRef": "C05_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "routeContinuity": {
+          "arriveFrom": "orientation",
+          "departTo": "head-failure"
+        }
+      },
+      "id": "c05-04",
+      "title": {
+        "en": "Compute a bounded die gap",
+        "zh-TW": "計算有界晶粒間距",
+        "ja": "誤差を含むダイ間隔",
+        "ko": "오차를 포함한 다이 간격",
+        "zh-CN": "计算有界裸片间距"
+      },
+      "shortTitle": {
+        "en": "Compute a bounded die gap",
+        "zh-TW": "計算有界晶粒間距",
+        "ja": "誤差を含むダイ間隔",
+        "ko": "오차를 포함한 다이 간격",
+        "zh-CN": "计算有界裸片间距"
+      },
+      "text": {
+        "zh-TW": "放大A位於15mm的右邊與B位於15.4mm的左邊，名目間距為0.4mm。兩個晶粒邊緣各有明定0.04mm閉合包絡時，最差實體間距為0.32mm。它超過假想0.1mm晶粒間淨距要求。這只檢查兩個晶粒本體，較大的工具與點膠包絡仍須另查。",
+        "zh-CN": "放大A位于15mm的右边与B位于15.4mm的左边，标称间距为0.4mm。两个裸片边缘各有明定0.04mm闭合包络时，最坏物理间距为0.32mm。它超过假想0.1mm裸片间净距要求。这只检查两个裸片本体，较大的工具与点胶包络仍须另查。",
+        "en": "Zoom into A's right edge at fifteen millimetres and B's left edge at 15.4, leaving a nominal gap of 0.4 millimetres. With a declared 0.04-millimetre closing envelope on each die edge, the worst-case physical gap is 0.32 millimetres. That exceeds our invented 0.1-millimetre die-to-die clearance requirement. It checks only the two die bodies; the larger tool and dispensing envelopes need separate tests.",
+        "ja": "十五ミリメートルにあるAの右端と15.4にあるBの左端へ近づくと、公称間隔は0.4ミリメートルです。各ダイ端に定義した0.04ミリメートルの接近包絡を適用すると、最悪の物理間隔は0.32ミリメートルです。これは仮想の0.1ミリメートルのダイ間クリアランス要求を上回ります。ただし検査対象は二つのダイ本体だけであり、より大きな工具と塗布の包絡は別途確認します。",
+        "ko": "십오 밀리미터의 A 오른쪽 모서리와 15.4의 B 왼쪽 모서리를 확대하면 공칭 간격은 0.4밀리미터입니다. 각 다이 모서리에 정의한 0.04밀리미터 접근 포락을 적용하면 최악의 물리 간격은 0.32밀리미터입니다. 이는 가정한 0.1밀리미터 다이 간 여유 요구를 초과합니다. 하지만 두 다이 본체만 검사한 것이므로 더 큰 도구와 도포 포락은 별도로 확인해야 합니다."
+      }
+    },
+    {
+      "key": "head-failure",
+      "start": 120,
+      "end": 150,
+      "sourceIds": [
+        "nxp-clearance",
+        "finetech-accuracy"
+      ],
+      "originalExample": true,
+      "visual": {
+        "station": "placement-bay",
+        "subchapter": 5,
+        "shot": "freeze-head-neighbor-contact",
+        "diagram": {
+          "type": "assembly-access-floorplan-teaching-reconstruction",
+          "focus": "Gap.4-.3-.06-.04=0 below.1mm clearance",
+          "scenarioRef": "C05_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "routeContinuity": {
+          "arriveFrom": "physical-clearance",
+          "departTo": "needle-envelope"
+        }
+      },
+      "id": "c05-05",
+      "title": {
+        "en": "Diagnose the hidden shoulder collision",
+        "zh-TW": "診斷隱藏肩部碰撞",
+        "ja": "隠れた肩部干渉を診断",
+        "ko": "숨은 몸체 충돌 진단",
+        "zh-CN": "诊断隐藏肩部碰撞"
+      },
+      "shortTitle": {
+        "en": "Diagnose the hidden shoulder collision",
+        "zh-TW": "診斷隱藏肩部碰撞",
+        "ja": "隠れた肩部干渉を診断",
+        "ko": "숨은 몸체 충돌 진단",
+        "zh-CN": "诊断隐藏肩部碰撞"
+      },
+      "text": {
+        "zh-TW": "在B已安裝時，將假想貼裝頭本體降到A上方。本體外伸0.3mm、工具定位包絡0.06mm，加上B邊緣包絡0.04mm，正好用盡名目0.4mm間距。最差淨距為零，低於所需0.1mm，即使晶粒本體已通過。這是原創工具本體包絡檢查，不是供應商吸嘴尺寸或核准機台動作。",
+        "zh-CN": "在B已安装时，将假想贴装头本体降到A上方。本体外伸0.3mm、工具定位包络0.06mm，加上B边缘包络0.04mm，正好用尽标称0.4mm间距。最坏净距为零，低于所需0.1mm，即使裸片本体已通过。这是原创工具本体包络检查，不是供应商吸嘴尺寸或批准设备动作。",
+        "en": "Lower the hypothetical placement-head body over A while B is already installed. Its 0.3-millimetre overhang, 0.06-millimetre tool-location envelope, and B's 0.04-millimetre edge envelope consume the entire nominal 0.4-millimetre gap. The worst-case clearance is zero, below the required 0.1 millimetres, even though the die bodies passed. This is an invented body-envelope check, not a supplier nozzle dimension or an approved machine motion.",
+        "ja": "Bが既に搭載された状態で、仮想の搭載ヘッド本体をAの上へ下げます。本体の張り出し0.3ミリメートル、工具位置包絡0.06、Bの端の包絡0.04が、公称0.4ミリメートルの間隔を全て使います。ダイ本体は合格していても、最悪クリアランスはゼロとなり、必要な0.1ミリメートルを下回ります。これは独自の本体包絡検査であり、供給者のノズル寸法や承認済み機械動作ではありません。",
+        "ko": "B가 이미 설치된 상태에서 가상의 실장 헤드 본체를 A 위로 내립니다. 본체 돌출 0.3밀리미터, 도구 위치 포락 0.06과 B 모서리 포락 0.04가 공칭 0.4밀리미터 간격을 모두 사용합니다. 다이 본체는 통과했지만 최악의 여유는 영으로 필요한 0.1밀리미터보다 작습니다. 이는 독창적인 본체 포락 검사이며 공급업체 노즐 치수나 승인된 기계 동작이 아닙니다."
+      }
+    },
+    {
+      "key": "needle-envelope",
+      "start": 150,
+      "end": 180,
+      "sourceIds": [
+        "nordson-underfill"
+      ],
+      "originalExample": true,
+      "visual": {
+        "station": "dispense-bay",
+        "subchapter": 6,
+        "shot": "inflate-tip-by-position-and-clearance",
+        "diagram": {
+          "type": "assembly-access-floorplan-teaching-reconstruction",
+          "focus": "Diameter.3+2(.05+.04+.1)=.68mm corridor requirement",
+          "scenarioRef": "C05_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "routeContinuity": {
+          "arriveFrom": "head-failure",
+          "departTo": "revision"
+        }
+      },
+      "id": "c05-06",
+      "title": {
+        "en": "Include each uncertainty once",
+        "zh-TW": "每項不確定度只計一次",
+        "ja": "各不確かさを一度だけ含める",
+        "ko": "각 불확실성을 한 번만 반영",
+        "zh-CN": "每项不确定度只计一次"
+      },
+      "shortTitle": {
+        "en": "Include each uncertainty once",
+        "zh-TW": "每項不確定度只計一次",
+        "ja": "各不確かさを一度だけ含める",
+        "ko": "각 불확실성을 한 번만 반영",
+        "zh-CN": "每项不确定度只计一次"
+      },
+      "text": {
+        "zh-TW": "沿選定毛細底部填膠路線，前進到兩個相向晶粒邊緣。假想針徑0.3mm，每側還需針位置0.05mm、晶粒邊緣不確定度0.04mm，以及0.1mm淨距。因此所需名目通道為0.68mm，不是只有針徑。原來0.4mm間距失敗，單改組裝順序也不能消除這個後續點膠要求。",
+        "zh-CN": "沿选定毛细底部填胶路线，前进到两个相向裸片边缘。假想针径0.3mm，每侧还需针位置0.05mm、裸片边缘不确定度0.04mm，以及0.1mm净距。因此所需标称通道为0.68mm，不是只有针径。原来0.4mm间距失败，单改组装顺序也不能消除这个后续点胶要求。",
+        "en": "Follow the selected capillary-underfill route along the facing die edges. An invented needle diameter of 0.3 millimetres needs another 0.05 for needle location, 0.04 for die-edge uncertainty, and 0.1 clearance on each side. The required nominal corridor is therefore 0.68 millimetres, not just the needle diameter. The original 0.4-millimetre gap fails, and changing assembly order alone does not remove this later dispensing requirement.",
+        "ja": "選んだ毛細管アンダーフィル工程を、向かい合うダイ端に沿って追います。仮想の針径0.3ミリメートルに加え、両側で針位置0.05、ダイ端の不確かさ0.04、クリアランス0.1が必要です。したがって必要な公称通路幅は0.68ミリメートルで、針径だけではありません。元の0.4ミリメートル間隔は不合格であり、組立順序だけを変えても後の塗布要求は消えません。",
+        "ko": "선택한 모세관 언더필 공정을 마주 보는 다이 모서리를 따라 추적합니다. 가상의 바늘 지름 0.3밀리미터에 더해 각 측면에는 바늘 위치 0.05, 다이 모서리 불확실성 0.04와 여유 0.1이 필요합니다. 따라서 필요한 공칭 통로는 0.68밀리미터이며 바늘 지름만이 아닙니다. 원래 0.4밀리미터 간격은 불합격이고 조립 순서만 바꿔도 이후 도포 요구가 사라지지 않습니다."
+      }
+    },
+    {
+      "key": "revision",
+      "start": 180,
+      "end": 210,
+      "sourceIds": [
+        "cadence-floorplan"
+      ],
+      "originalExample": true,
+      "visual": {
+        "station": "floorplan-table",
+        "subchapter": 7,
+        "shot": "slide-b-four-tenths-right",
+        "diagram": {
+          "type": "assembly-access-floorplan-teaching-reconstruction",
+          "focus": "Move B center19.4→19.8;gap.4→.8mm withcontrolledECO",
+          "scenarioRef": "C05_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "routeContinuity": {
+          "arriveFrom": "needle-envelope",
+          "departTo": "z-clearance"
+        }
+      },
+      "id": "c05-07",
+      "title": {
+        "en": "Revise the placement under control",
+        "zh-TW": "受控修訂擺位",
+        "ja": "管理下で配置を改訂",
+        "ko": "통제 아래 배치 개정",
+        "zh-CN": "受控修订放置"
+      },
+      "shortTitle": {
+        "en": "Revise the placement under control",
+        "zh-TW": "受控修訂擺位",
+        "ja": "管理下で配置を改訂",
+        "ko": "통제 아래 배치 개정",
+        "zh-CN": "受控修订放置"
+      },
+      "text": {
+        "zh-TW": "把B中心由19.4移到19.8mm，保留核准方向與網路身分。名目間距從0.4增為0.8mm，使貼裝頭最差淨距達0.4mm。穩健針中心區間現在寬0.12mm，可行中心位於封裝x等於15.4mm。這些通過只屬於明定幾何模型，後續仍須驗證實際工具、材料與製程。",
+        "zh-CN": "把B中心由19.4移到19.8mm，保留批准方向与网络身份。标称间距从0.4增为0.8mm，使贴装头最坏净距达0.4mm。稳健针中心区间现在宽0.12mm，可行中心位于封装x等于15.4mm。这些通过只属于明定几何模型，后续仍须验证实际工具、材料与工艺。",
+        "en": "Move B's centre from 19.4 to 19.8 millimetres while retaining its approved orientation and net identities. The nominal gap grows from 0.4 to 0.8 millimetres, giving 0.4 millimetres of worst-case placement-head clearance. The robust needle-centre interval is now 0.12 millimetres wide, with a feasible centre at package x equals 15.4. Those passes belong to the stated geometric model and must be followed by actual tool, material, and process verification.",
+        "ja": "承認した向きとネット識別を保ちながら、Bの中心を19.4から19.8ミリメートルへ動かします。公称間隔は0.4から0.8ミリメートルへ広がり、搭載ヘッドの最悪クリアランスは0.4ミリメートルになります。誤差を含む針中心の許容区間は幅0.12ミリメートルとなり、パッケージxが15.4の中心位置は通過可能です。これらの合格は定義した幾何モデルに限られ、実際の工具、材料、工程の検証が後に必要です。",
+        "ko": "승인한 방향과 네트 식별을 유지하며 B 중심을 19.4에서 19.8밀리미터로 옮깁니다. 공칭 간격은 0.4에서 0.8밀리미터로 늘어나 실장 헤드의 최악 여유가 0.4밀리미터가 됩니다. 오차를 반영한 바늘 중심 허용 구간은 폭 0.12밀리미터이고 패키지 x가 15.4인 중심은 가능합니다. 이 통과는 정의한 기하 모델에 한정되며 이후 실제 도구, 재료와 공정 검증이 필요합니다."
+      }
+    },
+    {
+      "key": "z-clearance",
+      "start": 210,
+      "end": 240,
+      "sourceIds": [
+        "nxp-clearance"
+      ],
+      "originalExample": true,
+      "visual": {
+        "station": "vertical-section",
+        "subchapter": 8,
+        "shot": "tilt-through-tool-and-fixture-height",
+        "diagram": {
+          "type": "assembly-access-floorplan-teaching-reconstruction",
+          "focus": "Maximumhead2.2 collideswithroof2;roof2.4 leaves.2mm",
+          "scenarioRef": "C05_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "routeContinuity": {
+          "arriveFrom": "revision",
+          "departTo": "route-proxy"
+        }
+      },
+      "id": "c05-08",
+      "title": {
+        "en": "Inspect the vertical collision case",
+        "zh-TW": "檢視垂直碰撞案例",
+        "ja": "高さ方向の干渉例を確認",
+        "ko": "높이 방향 충돌 사례 확인",
+        "zh-CN": "检视垂直碰撞案例"
+      },
+      "shortTitle": {
+        "en": "Inspect the vertical collision case",
+        "zh-TW": "檢視垂直碰撞案例",
+        "ja": "高さ方向の干渉例を確認",
+        "ko": "높이 방향 충돌 사례 확인",
+        "zh-CN": "检视垂直碰撞案例"
+      },
+      "text": {
+        "zh-TW": "傾斜視角看向治具頂板下方，不停留在俯視淨距檢查。教學晶粒高度0.6mm、工具本體高度1.5mm，加上向上綜合額度0.1mm，使工具最高點達2.2mm。固定頂板若位於2mm會碰撞，改為2.4mm則留0.2mm淨距。此障礙示例沒有指定導熱介面厚度、接合力或量產工具調整。",
+        "zh-CN": "倾斜视角看向夹具顶板下方，不停留在俯视净距检查。教学裸片高度0.6mm、工具本体高度1.5mm，加上向上综合额度0.1mm，使工具最高点达2.2mm。固定顶板若位于2mm会碰撞，改为2.4mm则留0.2mm净距。此障碍示例没有指定导热接口厚度、接合力或量产工具调整。",
+        "en": "Tilt below the fixture roof instead of stopping at a top-view clearance check. A teaching die height of 0.6 millimetres, tool-body height of 1.5, and combined upward allowance of 0.1 put the maximum tool top at 2.2. A fixed roof at two millimetres collides, while a revised roof at 2.4 leaves 0.2 millimetres of clearance. This obstacle example does not specify a thermal-interface thickness, bonding force, or production-tool adjustment.",
+        "ja": "俯瞰のクリアランス検査だけで止めず、治具の天井下へ視点を傾けます。教材ダイ高さ0.6ミリメートル、工具本体高さ1.5、上向きの合計余裕0.1から、工具の最高位置は2.2です。二ミリメートルの固定天井とは衝突しますが、2.4へ変更した天井なら0.2ミリメートルの隙間が残ります。この障害物例は熱界面材の厚さ、接合力、量産工具の調整を指定しません。",
+        "ko": "평면 여유 검사에서 멈추지 말고 치구 천장 아래로 시점을 기울입니다. 교육용 다이 높이 0.6밀리미터, 도구 본체 높이 1.5와 위쪽 합산 허용량 0.1에 따라 도구 최고점은 2.2입니다. 이 밀리미터의 고정 천장과는 충돌하지만 2.4로 바꾼 천장은 0.2밀리미터 여유를 남깁니다. 이 장애물 예는 열 계면재 두께, 접합 힘이나 양산 도구 조정을 지정하지 않습니다."
+      }
+    },
+    {
+      "key": "route-proxy",
+      "start": 240,
+      "end": 270,
+      "sourceIds": [
+        "cadence-floorplan"
+      ],
+      "originalExample": true,
+      "visual": {
+        "station": "routing-gallery",
+        "subchapter": 9,
+        "shot": "stretch-centre-distance-guide",
+        "diagram": {
+          "type": "assembly-access-floorplan-teaching-reconstruction",
+          "focus": "9.4→9.8mm is only centre proxy, not actual wirelength",
+          "scenarioRef": "C05_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "routeContinuity": {
+          "arriveFrom": "z-clearance",
+          "departTo": "handoff"
+        }
+      },
+      "id": "c05-09",
+      "title": {
+        "en": "Distinguish distance from a channel",
+        "zh-TW": "區分距離與電氣通道",
+        "ja": "距離と電気チャネルを区別",
+        "ko": "거리와 전기 채널 구분",
+        "zh-CN": "区分距离与电气通道"
+      },
+      "shortTitle": {
+        "en": "Distinguish distance from a channel",
+        "zh-TW": "區分距離與電氣通道",
+        "ja": "距離と電気チャネルを区別",
+        "ko": "거리와 전기 채널 구분",
+        "zh-CN": "区分距离与电气通道"
+      },
+      "text": {
+        "zh-TW": "修正間距後，拉遠觀察A與B之間的中心距導引線。長度從9.4增為9.8mm，相差0.4mm。這條簡單導線不是實際接點間通道，不能預測損耗、串擾或眼圖開口。C06需要真實初步走線、堆疊及回流模型，才能判斷這些電氣影響。",
+        "zh-CN": "修正间距后，拉远观察A与B之间的中心距导引线。长度从9.4增为9.8mm，相差0.4mm。这条简单导线不是实际接点间通道，不能预测损耗、串扰或眼图开口。C06需要真实初步走线、堆叠及回流模型，才能判断这些电气影响。",
+        "en": "Pull back to the centre-to-centre guide between A and B after the spacing correction. Its length increases from 9.4 to 9.8 millimetres, a difference of 0.4. That simple guide is not an actual routed pad-to-pad channel, and it cannot predict loss, crosstalk, or eye opening. C06 needs the real initial routes, stack, and return-path models to judge those electrical effects.",
+        "ja": "間隔修正後に視野を広げ、AとBの中心間ガイドを見ます。その長さは9.4から9.8ミリメートルへ増え、差は0.4です。この単純な線は実際のパッド間配線チャネルではなく、損失、クロストーク、アイ開口を予測できません。C06で電気的影響を判断するには、実際の初期配線、積層、帰還経路モデルが必要です。",
+        "ko": "간격을 수정한 뒤 시야를 넓혀 A와 B의 중심 간 안내선을 봅니다. 길이는 9.4에서 9.8밀리미터로 늘어나 차이는 0.4입니다. 이 단순 선은 실제 패드 간 배선 채널이 아니며 손실, 누화나 아이 개구를 예측하지 못합니다. C06에서 전기 영향을 판단하려면 실제 초기 배선, 적층과 귀환 경로 모델이 필요합니다."
+      }
+    },
+    {
+      "key": "handoff",
+      "start": 270,
+      "end": 300,
+      "sourceIds": [
+        "cadence-integrity"
+      ],
+      "originalExample": true,
+      "visual": {
+        "station": "release-gate",
+        "subchapter": 10,
+        "shot": "fly-to-c06-channel-analysis",
+        "diagram": {
+          "type": "assembly-access-floorplan-teaching-reconstruction",
+          "focus": "Pass controlled floorplan and exact routes toC06 SI",
+          "scenarioRef": "C05_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "routeContinuity": {
+          "arriveFrom": "route-proxy",
+          "departTo": "C06"
+        }
+      },
+      "id": "c05-10",
+      "title": {
+        "en": "Pass a traceable floorplan to C06",
+        "zh-TW": "把可追溯平面圖交給C06",
+        "ja": "追跡可能な配置をC06へ",
+        "ko": "추적 가능한 배치를 C06에",
+        "zh-CN": "把可追溯平面图交给C06"
+      },
+      "shortTitle": {
+        "en": "Pass a traceable floorplan to C06",
+        "zh-TW": "把可追溯平面圖交給C06",
+        "ja": "追跡可能な配置をC06へ",
+        "ko": "추적 가능한 배치를 C06에",
+        "zh-CN": "把可追溯平面图交给C06"
+      },
+      "text": {
+        "zh-TW": "升到修訂平面圖上方，檢視受控晶粒轉換、分開的禁入區、工具包絡與順序假設。附上初版失敗案例、修正後餘裕，以及實際點膠、冷卻組裝與機械驗證仍需的證據。C05交付可追溯初步配置，不是通用間距規則或已合格量產配方。把相同連接及配置版本交給C06，進行晶粒間訊號完整性分析。",
+        "zh-CN": "升到修订平面图上方，检视受控裸片转换、分开的禁入区、工具包络与顺序假设。附上初版失败案例、修正后裕量，以及实际点胶、冷却组装与机械验证仍需的证据。C05交付可追溯初步配置，不是通用间距规则或已合格量产配方。把相同连接及配置版本交给C06，进行裸片间信号完整性分析。",
+        "en": "Rise above the revised floorplan with its controlled die transforms, separate keep-outs, tool envelopes, and sequence assumptions. Attach the failed initial cases, the corrected margins, and the evidence still needed for actual dispensing, cooling assembly, and mechanical verification. C05 delivers a traceable preliminary floorplan rather than a universal spacing rule or a qualified production recipe. Pass the same connectivity and placement revision to C06 for die-to-die signal-integrity analysis.",
+        "ja": "改訂した平面配置の上空へ上がり、管理したダイ変換、個別の禁止領域、工具包絡、順序の仮定を確認します。初期の不合格例、修正後の余裕、実際の塗布、冷却組立、機械検証に残る必要証拠を添付します。C05は追跡可能な初期配置を渡し、汎用間隔規則や適格性確認済みの量産処方を提供するものではありません。同じ接続と配置の版をC06へ渡し、ダイ間の信号完全性解析を進めます。",
+        "ko": "개정한 평면 배치 위로 올라가 통제된 다이 변환, 별도 금지 영역, 도구 포락과 순서 가정을 확인합니다. 초기 불합격 사례, 수정된 여유와 실제 도포, 냉각 조립 및 기계 검증에 남은 근거를 첨부합니다. C05는 추적 가능한 초기 배치를 제공하며 보편 간격 규칙이나 적격성이 확인된 양산 제조법을 제공하지 않습니다. 같은 연결과 배치 버전을 C06에 전달해 다이 간 신호 무결성 해석을 진행합니다."
+      }
+    }
+  ],
+  "productionContract": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "totalFrames": 7200,
+    "narration": "five independent native-language measured speech tracks; authored chapter slots are not sentence timing",
+    "subtitles": "native measured speech cues with deliberately authored matching English meaning; never align by English audio time",
+    "endCard": {
+      "url": "https://line.me/R/ti/p/%40530pgchc",
+      "startSeconds": 290,
+      "endSeconds": 300
+    },
+    "generated": false
+  },
+  "distribution": {
+    "shortFilm": "Publish only after final verified media and explicit publication workflow",
+    "longFilm": "Hosting and YouTube route selected by project owner; no unverified links or IDs",
+    "youtubeId": null
+  },
+  "contentReview": {
+    "status": "PASS",
+    "report": "INDEPENDENT_CONTENT_SEMANTIC_REVIEW_C05_V35.json",
+    "reviewedDraftSha256": "007cf844fc35280b80cd7f995579b906aa02c48360633f23a3488a331e75e35f",
+    "chapterTextSha256": "1c1e1e559c6bb99fea7be68988391af793c687f8dfaac1b54dc0f4ecc997e146",
+    "chapterTextHashPolicy": "SHA-256 of UTF-8 JSON.stringify(cues.map(c=>({key:c.key,text:c.text}))) with source insertion order",
+    "humanNativeEngineerCertified": false
+  }
+}

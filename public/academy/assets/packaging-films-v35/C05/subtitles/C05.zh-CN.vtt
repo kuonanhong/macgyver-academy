@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.185
+从C04已核接点图飞到组装这些连接所需的物理空间。
+Fly from C04's checked contact map to the physical space required to assemble those connections.
+
+2
+00:00:06.185 --> 00:00:13.990
+C05安排裸片外框，同时预留贴装工具、底部填胶与冷却组装的可达空间。
+C05 places die outlines while reserving access for placement tools, underfill delivery, and cooling assembly.
+
+3
+00:00:13.990 --> 00:00:19.344
+配置可保留全部电气网络，却仍因工具无法到位而失败。
+A layout can preserve every electrical net and still fail because a tool cannot reach its target.
+
+4
+00:00:19.344 --> 00:00:30.000
+原创几何示例用来辨识这种失败，实际裸片间信号通道则交给后续C06。
+Our original geometric examples identify that failure, while C06 later evaluates actual die-to-die signal channels.
+
+5
+00:00:30.000 --> 00:00:35.839
+降到假想30乘24mm封装，每边保留1mm。
+Descend onto a hypothetical thirty-by-twenty-four-millimetre package and reserve one millimetre along every edge.
+
+6
+00:00:35.839 --> 00:00:41.963
+可用矩形为28乘22mm，面积616平方毫米。
+The usable rectangle is twenty-eight by twenty-two millimetres, or 616 square millimetres.
+
+7
+00:00:41.963 --> 00:00:50.390
+三个原创裸片外框合占158平方毫米，只占可用面积约25.65%。
+Three invented die footprints occupy 158 square millimetres, only about 25.65 percent of that usable area.
+
+8
+00:00:50.390 --> 00:01:00.000
+整体占用低，仍不能证明特定两裸片间的窄通道容得下贴装头或点胶针。
+This low global utilization does not prove that the narrow corridor between two particular dies admits a placement head or dispensing needle.
+
+9
+00:01:00.000 --> 00:01:06.859
+沿用C04批准方向与接点身份，只改有文件记录的封装平移。
+Follow the same approved orientation and contact identity from C04, changing only a documented package translation.
+
+10
+00:01:06.859 --> 00:01:16.078
+裸片A的新平移为10与12mm，将B2带到10.375与12.625mm，CORE网络不变。
+For die A, the new translation of ten and twelve millimetres takes contact B2 to 10.375 and 12.625 millimetres while its CORE net stays unchanged.
+
+11
+00:01:16.078 --> 00:01:22.754
+A在封装面的10乘8mm外框已套用方向，不能再把外框旋转一次。
+A's ten-by-eight-millimetre footprint is already oriented in the package plane, so do not rotate that bounding box a second time.
+
+12
+00:01:22.754 --> 00:01:30.000
+检查间距前，须同步配置版本与转换后接点图。
+Keep the placement revision and transformed contact map synchronized before checking any spacing.
+
+13
+00:01:30.000 --> 00:01:39.340
+放大A位于15mm的右边与B位于15.4mm的左边，标称间距为0.4mm。
+Zoom into A's right edge at fifteen millimetres and B's left edge at 15.4, leaving a nominal gap of 0.4 millimetres.
+
+14
+00:01:39.340 --> 00:01:47.774
+两个裸片边缘各有明定0.04mm闭合包络时，最坏物理间距为0.32mm。
+With a declared 0.04-millimetre closing envelope on each die edge, the worst-case physical gap is 0.32 millimetres.
+
+15
+00:01:47.774 --> 00:01:52.220
+它超过假想0.1mm裸片间净距要求。
+That exceeds our invented 0.1-millimetre die-to-die clearance requirement.
+
+16
+00:01:52.220 --> 00:02:00.000
+这只检查两个裸片本体，较大的工具与点胶包络仍须另查。
+It checks only the two die bodies; the larger tool and dispensing envelopes need separate tests.
+
+17
+00:02:00.000 --> 00:02:04.787
+在B已安装时，将假想贴装头本体降到A上方。
+Lower the hypothetical placement-head body over A while B is already installed.
+
+18
+00:02:04.787 --> 00:02:14.082
+本体外伸0.3mm、工具定位包络0.06mm，加上B边缘包络0.04mm，正好用尽标称0.4mm间距。
+Its 0.3-millimetre overhang, 0.06-millimetre tool-location envelope, and B's 0.04-millimetre edge envelope consume the entire nominal 0.4-millimetre gap.
+
+19
+00:02:14.082 --> 00:02:18.865
+最坏净距为零，低于所需0.1mm，即使裸片本体已通过。
+The worst-case clearance is zero, below the required 0.1 millimetres, even though the die bodies passed.
+
+20
+00:02:18.865 --> 00:02:30.000
+这是原创工具本体包络检查，不是供应商吸嘴尺寸或批准设备动作。
+This is an invented body-envelope check, not a supplier nozzle dimension or an approved machine motion.
+
+21
+00:02:30.000 --> 00:02:35.463
+沿选定毛细底部填胶路线，前进到两个相向裸片边缘。
+Follow the selected capillary-underfill route along the facing die edges.
+
+22
+00:02:35.463 --> 00:02:45.134
+假想针径0.3mm，每侧还需针位置0.05mm、裸片边缘不确定度0.04mm，以及0.1mm净距。
+An invented needle diameter of 0.3 millimetres needs another 0.05 for needle location, 0.04 for die-edge uncertainty, and 0.1 clearance on each side.
+
+23
+00:02:45.134 --> 00:02:49.671
+因此所需标称通道为0.68mm，不是只有针径。
+The required nominal corridor is therefore 0.68 millimetres, not just the needle diameter.
+
+24
+00:02:49.671 --> 00:03:00.000
+原来0.4mm间距失败，单改组装顺序也不能消除这个后续点胶要求。
+The original 0.4-millimetre gap fails, and changing assembly order alone does not remove this later dispensing requirement.
+
+25
+00:03:00.000 --> 00:03:06.348
+把B中心由19.4移到19.8mm，保留批准方向与网络身份。
+Move B's centre from 19.4 to 19.8 millimetres while retaining its approved orientation and net identities.
+
+26
+00:03:06.348 --> 00:03:12.418
+标称间距从0.4增为0.8mm，使贴装头最坏净距达0.4mm。
+The nominal gap grows from 0.4 to 0.8 millimetres, giving 0.4 millimetres of worst-case placement-head clearance.
+
+27
+00:03:12.418 --> 00:03:19.348
+稳健针中心区间现在宽0.12mm，可行中心位于封装x等于15.4mm。
+The robust needle-centre interval is now 0.12 millimetres wide, with a feasible centre at package x equals 15.4.
+
+28
+00:03:19.348 --> 00:03:30.000
+这些通过只属于明定几何模型，后续仍须验证实际工具、材料与工艺。
+Those passes belong to the stated geometric model and must be followed by actual tool, material, and process verification.
+
+29
+00:03:30.000 --> 00:03:35.168
+倾斜视角看向夹具顶板下方，不停留在俯视净距检查。
+Tilt below the fixture roof instead of stopping at a top-view clearance check.
+
+30
+00:03:35.168 --> 00:03:44.815
+教学裸片高度0.6mm、工具本体高度1.5mm，加上向上综合额度0.1mm，使工具最高点达2.2mm。
+A teaching die height of 0.6 millimetres, tool-body height of 1.5, and combined upward allowance of 0.1 put the maximum tool top at 2.2.
+
+31
+00:03:44.815 --> 00:03:50.545
+固定顶板若位于2mm会碰撞，改为2.4mm则留0.2mm净距。
+A fixed roof at two millimetres collides, while a revised roof at 2.4 leaves 0.2 millimetres of clearance.
+
+32
+00:03:50.545 --> 00:04:00.000
+此障碍示例没有指定导热接口厚度、接合力或量产工具调整。
+This obstacle example does not specify a thermal-interface thickness, bonding force, or production-tool adjustment.
+
+33
+00:04:00.000 --> 00:04:06.281
+修正间距后，拉远观察A与B之间的中心距导引线。
+Pull back to the centre-to-centre guide between A and B after the spacing correction.
+
+34
+00:04:06.281 --> 00:04:11.608
+长度从9.4增为9.8mm，相差0.4mm。
+Its length increases from 9.4 to 9.8 millimetres, a difference of 0.4.
+
+35
+00:04:11.608 --> 00:04:19.113
+这条简单导线不是实际接点间通道，不能预测损耗、串扰或眼图开口。
+That simple guide is not an actual routed pad-to-pad channel, and it cannot predict loss, crosstalk, or eye opening.
+
+36
+00:04:19.113 --> 00:04:30.000
+C06需要真实初步走线、堆叠及回流模型，才能判断这些电气影响。
+C06 needs the real initial routes, stack, and return-path models to judge those electrical effects.
+
+37
+00:04:30.000 --> 00:04:37.047
+升到修订平面图上方，检视受控裸片转换、分开的禁入区、工具包络与顺序假设。
+Rise above the revised floorplan with its controlled die transforms, separate keep-outs, tool envelopes, and sequence assumptions.
+
+38
+00:04:37.047 --> 00:04:43.404
+附上初版失败案例、修正后裕量，以及实际点胶、冷却组装与机械验证仍需的证据。
+Attach the failed initial cases, the corrected margins, and the evidence still needed for actual dispensing, cooling assembly, and mechanical verification.
+
+39
+00:04:43.404 --> 00:04:48.842
+C05交付可追溯初步配置，不是通用间距规则或已合格量产配方。
+C05 delivers a traceable preliminary floorplan rather than a universal spacing rule or a qualified production recipe.
+
+40
+00:04:48.842 --> 00:05:00.000
+把相同连接及配置版本交给C06，进行裸片间信号完整性分析。
+Pass the same connectivity and placement revision to C06 for die-to-die signal-integrity analysis.

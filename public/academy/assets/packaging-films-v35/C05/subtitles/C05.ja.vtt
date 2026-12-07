@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.469
+C04で確認した接点図から、その接続を組み立てるための物理空間へ飛びます。
+Fly from C04's checked contact map to the physical space required to assemble those connections.
+
+2
+00:00:05.469 --> 00:00:12.388
+C05ではダイ外形を配置し、搭載工具、アンダーフィル供給、冷却部品の組立に必要なアクセスを確保します。
+C05 places die outlines while reserving access for placement tools, underfill delivery, and cooling assembly.
+
+3
+00:00:12.388 --> 00:00:17.319
+全ての電気ネットを保った配置でも、工具が目標へ届かず失敗する場合があります。
+A layout can preserve every electrical net and still fail because a tool cannot reach its target.
+
+4
+00:00:17.319 --> 00:00:30.000
+独自の幾何例でその失敗を特定し、実際のダイ間信号チャネルは後続のC06で評価します。
+Our original geometric examples identify that failure, while C06 later evaluates actual die-to-die signal channels.
+
+5
+00:00:30.000 --> 00:00:35.345
+仮想の三十掛ける二十四ミリメートルのパッケージへ降り、各辺に一ミリメートルを予約します。
+Descend onto a hypothetical thirty-by-twenty-four-millimetre package and reserve one millimetre along every edge.
+
+6
+00:00:35.345 --> 00:00:40.617
+使用可能な矩形は二十八掛ける二十二ミリメートルで、面積は616平方ミリメートルです。
+The usable rectangle is twenty-eight by twenty-two millimetres, or 616 square millimetres.
+
+7
+00:00:40.617 --> 00:00:46.763
+三つの仮想ダイ外形は158平方ミリメートルを占め、使用可能面積の約25.65パーセントです。
+Three invented die footprints occupy 158 square millimetres, only about 25.65 percent of that usable area.
+
+8
+00:00:46.763 --> 00:01:00.000
+全体の占有率が低くても、特定の二つのダイ間の狭い通路に搭載ヘッドや塗布針が入るとは証明できません。
+This low global utilization does not prove that the narrow corridor between two particular dies admits a placement head or dispensing needle.
+
+9
+00:01:00.000 --> 00:01:05.913
+C04の承認済みの向きと接点識別を保ち、記録したパッケージ平行移動だけを変更します。
+Follow the same approved orientation and contact identity from C04, changing only a documented package translation.
+
+10
+00:01:05.913 --> 00:01:13.476
+ダイAの新しい平行移動を十と十二ミリメートルとすると、B2は10.375と12.625ミリメートルへ移り、COREネットは変わりません。
+For die A, the new translation of ten and twelve millimetres takes contact B2 to 10.375 and 12.625 millimetres while its CORE net stays unchanged.
+
+11
+00:01:13.476 --> 00:01:20.132
+Aの十掛ける八ミリメートルの外形はパッケージ面で既に向きを適用済みなので、外接矩形をもう一度回転しないようにします。
+A's ten-by-eight-millimetre footprint is already oriented in the package plane, so do not rotate that bounding box a second time.
+
+12
+00:01:20.132 --> 00:01:30.000
+間隔を確認する前に、配置版と変換後の接点図を同期させます。
+Keep the placement revision and transformed contact map synchronized before checking any spacing.
+
+13
+00:01:30.000 --> 00:01:36.797
+十五ミリメートルにあるAの右端と15.4にあるBの左端へ近づくと、公称間隔は0.4ミリメートルです。
+Zoom into A's right edge at fifteen millimetres and B's left edge at 15.4, leaving a nominal gap of 0.4 millimetres.
+
+14
+00:01:36.797 --> 00:01:43.674
+各ダイ端に定義した0.04ミリメートルの接近包絡を適用すると、最悪の物理間隔は0.32ミリメートルです。
+With a declared 0.04-millimetre closing envelope on each die edge, the worst-case physical gap is 0.32 millimetres.
+
+15
+00:01:43.674 --> 00:01:47.682
+これは仮想の0.1ミリメートルのダイ間クリアランス要求を上回ります。
+That exceeds our invented 0.1-millimetre die-to-die clearance requirement.
+
+16
+00:01:47.682 --> 00:02:00.000
+ただし検査対象は二つのダイ本体だけであり、より大きな工具と塗布の包絡は別途確認します。
+It checks only the two die bodies; the larger tool and dispensing envelopes need separate tests.
+
+17
+00:02:00.000 --> 00:02:04.711
+Bが既に搭載された状態で、仮想の搭載ヘッド本体をAの上へ下げます。
+Lower the hypothetical placement-head body over A while B is already installed.
+
+18
+00:02:04.711 --> 00:02:12.985
+本体の張り出し0.3ミリメートル、工具位置包絡0.06、Bの端の包絡0.04が、公称0.4ミリメートルの間隔を全て使います。
+Its 0.3-millimetre overhang, 0.06-millimetre tool-location envelope, and B's 0.04-millimetre edge envelope consume the entire nominal 0.4-millimetre gap.
+
+19
+00:02:12.985 --> 00:02:18.605
+ダイ本体は合格していても、最悪クリアランスはゼロとなり、必要な0.1ミリメートルを下回ります。
+The worst-case clearance is zero, below the required 0.1 millimetres, even though the die bodies passed.
+
+20
+00:02:18.605 --> 00:02:30.000
+これは独自の本体包絡検査であり、供給者のノズル寸法や承認済み機械動作ではありません。
+This is an invented body-envelope check, not a supplier nozzle dimension or an approved machine motion.
+
+21
+00:02:30.000 --> 00:02:34.326
+選んだ毛細管アンダーフィル工程を、向かい合うダイ端に沿って追います。
+Follow the selected capillary-underfill route along the facing die edges.
+
+22
+00:02:34.326 --> 00:02:42.664
+仮想の針径0.3ミリメートルに加え、両側で針位置0.05、ダイ端の不確かさ0.04、クリアランス0.1が必要です。
+An invented needle diameter of 0.3 millimetres needs another 0.05 for needle location, 0.04 for die-edge uncertainty, and 0.1 clearance on each side.
+
+23
+00:02:42.664 --> 00:02:47.863
+したがって必要な公称通路幅は0.68ミリメートルで、針径だけではありません。
+The required nominal corridor is therefore 0.68 millimetres, not just the needle diameter.
+
+24
+00:02:47.863 --> 00:03:00.000
+元の0.4ミリメートル間隔は不合格であり、組立順序だけを変えても後の塗布要求は消えません。
+The original 0.4-millimetre gap fails, and changing assembly order alone does not remove this later dispensing requirement.
+
+25
+00:03:00.000 --> 00:03:06.342
+承認した向きとネット識別を保ちながら、Bの中心を19.4から19.8ミリメートルへ動かします。
+Move B's centre from 19.4 to 19.8 millimetres while retaining its approved orientation and net identities.
+
+26
+00:03:06.342 --> 00:03:12.919
+公称間隔は0.4から0.8ミリメートルへ広がり、搭載ヘッドの最悪クリアランスは0.4ミリメートルになります。
+The nominal gap grows from 0.4 to 0.8 millimetres, giving 0.4 millimetres of worst-case placement-head clearance.
+
+27
+00:03:12.919 --> 00:03:19.734
+誤差を含む針中心の許容区間は幅0.12ミリメートルとなり、パッケージxが15.4の中心位置は通過可能です。
+The robust needle-centre interval is now 0.12 millimetres wide, with a feasible centre at package x equals 15.4.
+
+28
+00:03:19.734 --> 00:03:30.000
+これらの合格は定義した幾何モデルに限られ、実際の工具、材料、工程の検証が後に必要です。
+Those passes belong to the stated geometric model and must be followed by actual tool, material, and process verification.
+
+29
+00:03:30.000 --> 00:03:34.349
+俯瞰のクリアランス検査だけで止めず、治具の天井下へ視点を傾けます。
+Tilt below the fixture roof instead of stopping at a top-view clearance check.
+
+30
+00:03:34.349 --> 00:03:41.585
+教材ダイ高さ0.6ミリメートル、工具本体高さ1.5、上向きの合計余裕0.1から、工具の最高位置は2.2です。
+A teaching die height of 0.6 millimetres, tool-body height of 1.5, and combined upward allowance of 0.1 put the maximum tool top at 2.2.
+
+31
+00:03:41.585 --> 00:03:47.720
+二ミリメートルの固定天井とは衝突しますが、2.4へ変更した天井なら0.2ミリメートルの隙間が残ります。
+A fixed roof at two millimetres collides, while a revised roof at 2.4 leaves 0.2 millimetres of clearance.
+
+32
+00:03:47.720 --> 00:04:00.000
+この障害物例は熱界面材の厚さ、接合力、量産工具の調整を指定しません。
+This obstacle example does not specify a thermal-interface thickness, bonding force, or production-tool adjustment.
+
+33
+00:04:00.000 --> 00:04:05.029
+間隔修正後に視野を広げ、AとBの中心間ガイドを見ます。
+Pull back to the centre-to-centre guide between A and B after the spacing correction.
+
+34
+00:04:05.029 --> 00:04:10.384
+その長さは9.4から9.8ミリメートルへ増え、差は0.4です。
+Its length increases from 9.4 to 9.8 millimetres, a difference of 0.4.
+
+35
+00:04:10.384 --> 00:04:18.331
+この単純な線は実際のパッド間配線チャネルではなく、損失、クロストーク、アイ開口を予測できません。
+That simple guide is not an actual routed pad-to-pad channel, and it cannot predict loss, crosstalk, or eye opening.
+
+36
+00:04:18.331 --> 00:04:30.000
+C06で電気的影響を判断するには、実際の初期配線、積層、帰還経路モデルが必要です。
+C06 needs the real initial routes, stack, and return-path models to judge those electrical effects.
+
+37
+00:04:30.000 --> 00:04:36.973
+改訂した平面配置の上空へ上がり、管理したダイ変換、個別の禁止領域、工具包絡、順序の仮定を確認します。
+Rise above the revised floorplan with its controlled die transforms, separate keep-outs, tool envelopes, and sequence assumptions.
+
+38
+00:04:36.973 --> 00:04:43.152
+初期の不合格例、修正後の余裕、実際の塗布、冷却組立、機械検証に残る必要証拠を添付します。
+Attach the failed initial cases, the corrected margins, and the evidence still needed for actual dispensing, cooling assembly, and mechanical verification.
+
+39
+00:04:43.152 --> 00:04:50.323
+C05は追跡可能な初期配置を渡し、汎用間隔規則や適格性確認済みの量産処方を提供するものではありません。
+C05 delivers a traceable preliminary floorplan rather than a universal spacing rule or a qualified production recipe.
+
+40
+00:04:50.323 --> 00:05:00.000
+同じ接続と配置の版をC06へ渡し、ダイ間の信号完全性解析を進めます。
+Pass the same connectivity and placement revision to C06 for die-to-die signal-integrity analysis.

@@ -23,16 +23,16 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
     "index": "complete",
     "bilingualSummaries": "complete",
     "fullNarrationScripts": "in_progress",
-    "fiveMinuteProcessFilmsProduced": 4,
+    "fiveMinuteProcessFilmsProduced": 5,
     "fiveMinuteProcessFilmsPlanned": 120,
     "existingOverviewFilms": 6,
     "existingOverviewsAreProcessFilms": false,
-    "fullNarrationScriptsWritten": 4,
-    "fifteenMinuteProcessFilmsLocallyVerified": 4
+    "fullNarrationScriptsWritten": 5,
+    "fifteenMinuteProcessFilmsLocallyVerified": 5
   },
   "scope": {
-    "zh-TW": "這是120項不重複的教學工序與工程活動目錄，含設計、製造操作和檢驗測試；不是聲稱某條產線恰好有120個製造站。已公開C01、C02、C03、C04共4部五分鐘五語影片，其餘116項尚未連結公開完成片。十五分鐘長片的本機驗證與公開方式依各項標示；六部架構總覽另列。",
-    "en": "This catalogue contains 120 distinct teaching processes and engineering activities, not a claim that one factory route has exactly 120 stations. C01, C02, C03, C04 provide 4 published five-minute films in five languages; the remaining 116 entries do not yet link to completed published films. Each item identifies its fifteen-minute lesson verification and distribution. The six architecture overviews are separate."
+    "zh-TW": "這是120項不重複的教學工序與工程活動目錄，含設計、製造操作和檢驗測試；不是聲稱某條產線恰好有120個製造站。已公開C01、C02、C03、C04、C05共5部五分鐘五語影片，其餘115項尚未連結公開完成片。十五分鐘長片的本機驗證與公開方式依各項標示；六部架構總覽另列。",
+    "en": "This catalogue contains 120 distinct teaching processes and engineering activities, not a claim that one factory route has exactly 120 stations. C01, C02, C03, C04, C05 provide 5 published five-minute films in five languages; the remaining 115 entries do not yet link to completed published films. Each item identifies its fifteen-minute lesson verification and distribution. The six architecture overviews are separate."
   },
   "routing": {
     "commonBranch": "common",
@@ -1169,12 +1169,59 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
         "https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/digital-design-signoff/Integrity-3D-IC-DS-v1.pdf"
       ],
       "plannedDurationSeconds": 300,
-      "videoStatus": "not_produced",
-      "videoUrl": null,
-      "scriptStatus": "summary_only",
+      "videoStatus": "produced",
+      "videoUrl": "https://github.com/kuonanhong/macgyver-academy/releases/download/packaging-process-v35/C05.mp4",
+      "scriptStatus": "complete",
       "applicability": {
         "zh-TW": "按本教學分支與核准產品路線適用。",
         "en": "Applicable within this teaching branch and the qualified product route."
+      },
+      "playerUrl": "packaging-film-v35.html?film=C05",
+      "filmLanguages": [
+        "zh-TW",
+        "zh-CN",
+        "en",
+        "ja",
+        "ko"
+      ],
+      "filmVerification": {
+        "status": "PASS",
+        "id": "C05",
+        "durationSeconds": 300,
+        "frames": 7200,
+        "sha256": "0aeea5555b9167d985418076b7fb069a87dce369559e8188ddd6436f6e03dd8c",
+        "bytes": 41813050,
+        "audioTracks": 5,
+        "subtitleTracks": 5,
+        "speechAlignedSentences": 200,
+        "scriptSha256": "5e423220553e6de253e3d888c5ef50bc700d8da8aa8f5fa4b78fdbe7484648fc",
+        "hostVerification": {
+          "status": "PUBLIC_VERIFIED",
+          "method": "Parent verified GitHub Release asset API digest/size against local final files; this builder independently checks the proof against those exact files."
+        },
+        "endCard": {
+          "url": "https://line.me/R/ti/p/%40530pgchc",
+          "startSeconds": 290,
+          "endSeconds": 300,
+          "rectangle": {
+            "x": 1038,
+            "y": 246,
+            "width": 210,
+            "height": 289
+          },
+          "verified": true,
+          "method": "Actual encoded frames decoded by OpenCV QRCodeDetector"
+        },
+        "manifestUrl": "assets/packaging-films-v35/C05/verification.json"
+      },
+      "longLesson": {
+        "status": "local_verified",
+        "durationSeconds": 900,
+        "sha256": "03132f158614604a577fcca00ddbea5bc4d820c74a80740fa2a782d75b7ae59b",
+        "bytes": 134528270,
+        "publicationStatus": "not_published",
+        "youtubeStatus": "pending",
+        "youtubeId": null
       }
     },
     {
