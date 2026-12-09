@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.699
+C05の組立を考慮した配置から、信号経路と帰路ループへ飛び込みます。
+Fly from C05 assembly-aware placement into a signal path and its return loop.
+
+2
+00:00:05.699 --> 00:00:12.316
+C06では一つの整合した独自の理想回路で、チャネル損失、反射、受信余裕を比較します。
+C06 compares channel loss, reflection and receiving margins using one consistent, original ideal circuit.
+
+3
+00:00:12.316 --> 00:00:18.722
+周波数データとアイ波形は図のパッケージの実測ではなく、その回路から数学的に計算します。
+The frequency data and eye traces are mathematically computed from that circuit, rather than measured from the illustrated package.
+
+4
+00:00:18.722 --> 00:00:30.000
+帰路の寄与の省略が楽観的な答えを生む様子を見ながら、実製品の検証関門を明示します。
+Watch how an omitted return contribution creates an optimistic answer, then keep the actual-product validation gates visible.
+
+5
+00:00:30.000 --> 00:00:36.240
+送受信パッド基準面の間にシングルエンドチャネルを定義し、源、負荷、ポート基準を50オームにします。
+Define a single-ended channel between transmit-pad and receive-pad planes, with fifty-ohm source, load and port references.
+
+6
+00:00:36.240 --> 00:00:41.621
+入射波は正負200ミリボルトであり、整合したテブナン源の正負400ミリボルトとは区別します。
+The incident wave is plus or minus two hundred millivolts, distinct from the matched Thevenin source’s plus or minus four hundred millivolts.
+
+7
+00:00:41.621 --> 00:00:47.376
+新しい12ミリの理想配線は飛行時間75ピコ秒で、中点に20オームの直列抵抗があります。
+Our new twelve-millimetre ideal route has seventy-five picoseconds of flight time and a midpoint twenty-ohm series resistance.
+
+8
+00:00:47.376 --> 00:01:00.000
+長さはC05の中心距離の代理量ではなく、集中回路定数も形状抽出ではなく仮定です。
+Its length is not the C05 centre-distance proxy, and its lumped circuit values are assumptions rather than geometric extraction.
+
+9
+00:01:00.000 --> 00:01:05.730
+毎秒16ギガビットの理想NRZを選ぶと、1ビットは62.5ピコ秒です。
+Choose sixteen-gigabit-per-second ideal NRZ signaling, giving sixty-two point five picoseconds per bit.
+
+10
+00:01:05.730 --> 00:01:12.300
+1と0の交互パターンの基本周波数は8ギガヘルツですが、この目印は広帯域解析の代わりにはなりません。
+A repeating one-zero pattern has an eight-gigahertz fundamental, but that marker does not replace broadband analysis.
+
+11
+00:01:12.300 --> 00:01:18.039
+両モデルは同じ理想送信エッジと受信条件を使い、比較では宣言したモデル素子だけを変えます。
+Both channel versions use the same ideal transmitted edges and receiving conditions, so the comparison changes only the declared model element.
+
+12
+00:01:18.039 --> 00:01:30.000
+実際のドライバーのスルー、受信器動作、クロック回復はこの入門計算の外にあります。
+Real driver slew, receiver behaviour and clock recovery remain outside this introductory calculation.
+
+13
+00:01:30.000 --> 00:01:35.716
+反射を理解するため、50オーム線路が75オーム負荷を駆動する独立例で止まります。
+Pause at a separate fifty-ohm line driving a seventy-five-ohm load to understand reflection.
+
+14
+00:01:35.716 --> 00:01:42.788
+電圧反射係数0.2は反射電力4パーセントと約13.98デシベルの正のリターンロスに対応します。
+The voltage reflection coefficient is zero point two, corresponding to four percent reflected power and about thirteen point nine eight decibels of positive return loss.
+
+15
+00:01:42.788 --> 00:01:47.775
+正の損失ラベルと、負のS11対数振幅表示を混同しないようにします。
+Do not confuse that positive loss label with the negative log-magnitude S eleven trace.
+
+16
+00:01:47.775 --> 00:02:00.000
+主回路の受信端は50オームのままなので、この独立した不整合例を主チャネルへ再び加えません。
+The main circuit still has a fifty-ohm receiver, so this separate mismatch example is not added to its channel again.
+
+17
+00:02:00.000 --> 00:02:05.073
+信号と帰路のループを示し、中点に例示の2ナノヘンリーを含めます。
+Reveal the signal-return loop and include an illustrative two-nanohenry contribution at the midpoint.
+
+18
+00:02:05.073 --> 00:02:11.443
+このループ寄与は一度だけ計上し、実際のビアや基準面形状から得た値とは主張しません。
+That single loop contribution is counted once, and no actual via or reference-plane geometry is claimed to produce its value.
+
+19
+00:02:11.443 --> 00:02:18.368
+その他が同じでインダクタンスを取り除いたモデルは、応答を遅くする機構を省くため意図的に楽観的です。
+An otherwise identical version that removes this inductance is deliberately optimistic because it omits a response-slowing mechanism.
+
+20
+00:02:18.368 --> 00:02:30.000
+電気的導通と接地ラベルだけの確認では、物理的な帰路を十分モデル化したことにはなりません。
+Reviewing electrical continuity and a ground label alone cannot establish that the physical return structure is adequately represented.
+
+21
+00:02:30.000 --> 00:02:37.377
+8ギガヘルツでインダクタンス省略モデルの伝送係数は約0.833、挿入損失は1.584デシベルです。
+At eight gigahertz, the inductance-omitted channel has a transmission magnitude of about zero point eight three three and insertion loss of one point five eight four decibels.
+
+22
+00:02:37.377 --> 00:02:42.151
+2ナノヘンリーを含めると約0.639と3.893デシベルへ変わります。
+Including two nanohenries changes those values to about zero point six three nine and three point eight nine three decibels.
+
+23
+00:02:42.151 --> 00:02:47.679
+反射と位相も変わるため、伝送係数の絶対値だけでは完全なチャネル記述になりません。
+Reflection and phase also change, so transmission magnitude alone is not the complete channel description.
+
+24
+00:02:47.679 --> 00:03:00.000
+付属の解析Sパラメーターと時間応答は、一貫して同じ回路と基準面を使います。
+The supplied analytic S parameters and time response retain the same circuit and reference planes throughout.
+
+25
+00:03:00.000 --> 00:03:06.448
+インダクタンスを含む回路は75ピコ秒の飛行遅延の後、約16.667ピコ秒の時定数を持ちます。
+The included-inductance circuit has a time constant of approximately sixteen point six six seven picoseconds after its seventy-five-picosecond flight delay.
+
+26
+00:03:06.448 --> 00:03:12.676
+計算したNRZ応答をアイへ折り重ね、公称サンプルを62.5ピコ秒のビットの中央に置きます。
+Fold its computed NRZ responses into an eye and place the nominal sample halfway through the sixty-two-point-five-picosecond bit.
+
+27
+00:03:12.676 --> 00:03:19.885
+最悪状態の開口は約231.1ミリボルトで、受信サンプルを2ピコ秒早めると218.1ミリボルトへ下がります。
+The worst-state opening is about two hundred thirty-one point one millivolts, falling to two hundred eighteen point one with a two-picosecond early receiver sample.
+
+28
+00:03:19.885 --> 00:03:30.000
+これは理想送信エッジと有界サンプル時刻の例であり、実測ジッターや統計的ビット誤りモデルではありません。
+This is a bounded sampling-offset exercise with ideal transmitted edges, not measured jitter or a statistical bit-error model.
+
+29
+00:03:30.000 --> 00:03:35.798
+各受信レベルにクロストーク10ミリボルトと、その他の有界電圧擾乱5ミリボルトを別途予約します。
+Separately reserve ten millivolts of possible crosstalk and five millivolts of other bounded voltage disturbance on each received level.
+
+30
+00:03:35.798 --> 00:03:43.220
+これらは検証が必要な仮定の時間領域枠であり、一つの周波数から導いた上限でも、2ポートのアイに既に含まれる量でもありません。
+These are invented time-domain allowances that need validation, not bounds inferred from one frequency or already included in the two-port eye.
+
+31
+00:03:43.220 --> 00:03:47.764
+全開口から30ミリボルトを引くと、約188.1ミリボルトが残ります。
+Subtract thirty millivolts from the total opening, leaving approximately one hundred eighty-eight point one millivolts.
+
+32
+00:03:47.764 --> 00:04:00.000
+例示の200ミリボルト基準を満たさず、条件付き予算の不成立を示しますが、実製品の失敗を証明してはいません。
+The result fails our illustrative two-hundred-millivolt criterion, exposing a conditional budget failure rather than proving a real product fails.
+
+33
+00:04:00.000 --> 00:04:04.872
+公称ループインダクタンスの仮定だけを1ナノヘンリーへ変え、同じ計算を繰り返します。
+Change only the nominal loop-inductance assumption to one nanohenry and rerun the same calculation.
+
+34
+00:04:04.872 --> 00:04:09.393
+予約後の開口は約283.4ミリボルトとなり、例示基準を満たします。
+The reserved opening becomes approximately two hundred eighty-three point four millivolts, passing that illustrative criterion.
+
+35
+00:04:09.393 --> 00:04:16.117
+宣言した24オーム、1.2ナノヘンリーの感度コーナーでは、他の仮定を変えずに約261.2ミリボルトが得られます。
+A declared twenty-four-ohm, one-point-two-nanohenry sensitivity corner gives about two hundred sixty-one point two millivolts under the other unchanged assumptions.
+
+36
+00:04:16.117 --> 00:04:30.000
+物理抽出でこれらの値を裏付ける必要があり、どちらも実I/O、結合干渉、動作コーナー、誤り率の証拠を置き換えません。
+Physical extraction must substantiate those values, and neither result replaces actual I/O, coupled-interference, operating-corner or error-rate evidence.
+
+37
+00:04:30.000 --> 00:04:35.658
+視点を引き、ポート定義、周波数応答、アイ構築、明示した余裕枠までの全経路を見渡します。
+Pull back to the complete route from port definitions through frequency response, eye construction and explicit margin reservations.
+
+38
+00:04:35.658 --> 00:04:42.246
+版管理した回路、複素データ、仮定をまとめて渡し、別の技術者が同じ条件付き結果を再計算できるようにします。
+Deliver the versioned circuit, complex data and assumptions together so another engineer can reproduce the same conditional result.
+
+39
+00:04:42.246 --> 00:04:47.539
+C06は帰路寄与の省略によって、モデルが支える以上にチャネルを良く見せてしまうことを示します。
+C06 demonstrates why an omitted return contribution can make a channel appear better than its model deserves.
+
+40
+00:04:47.539 --> 00:05:00.000
+次のC07はパッケージ給電とデカップリングを扱い、実チャネルの適格性確認は証拠が必要な別の作業として残します。
+C07 next develops package power delivery and decoupling, while real-channel qualification remains a separate evidence-driven task.

@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.887
+Fly from C05 assembly-aware placement into a signal path and its return loop.
+
+2
+00:00:05.887 --> 00:00:13.934
+C06 compares channel loss, reflection and receiving margins using one consistent, original ideal circuit.
+
+3
+00:00:13.934 --> 00:00:21.711
+The frequency data and eye traces are mathematically computed from that circuit, rather than measured from the illustrated package.
+
+4
+00:00:21.711 --> 00:00:30.000
+Watch how an omitted return contribution creates an optimistic answer, then keep the actual-product validation gates visible.
+
+5
+00:00:30.000 --> 00:00:37.550
+Define a single-ended channel between transmit-pad and receive-pad planes, with fifty-ohm source, load and port references.
+
+6
+00:00:37.550 --> 00:00:45.322
+The incident wave is plus or minus two hundred millivolts, distinct from the matched Thevenin source’s plus or minus four hundred millivolts.
+
+7
+00:00:45.322 --> 00:00:52.028
+Our new twelve-millimetre ideal route has seventy-five picoseconds of flight time and a midpoint twenty-ohm series resistance.
+
+8
+00:00:52.028 --> 00:01:00.000
+Its length is not the C05 centre-distance proxy, and its lumped circuit values are assumptions rather than geometric extraction.
+
+9
+00:01:00.000 --> 00:01:07.395
+Choose sixteen-gigabit-per-second ideal NRZ signaling, giving sixty-two point five picoseconds per bit.
+
+10
+00:01:07.395 --> 00:01:14.473
+A repeating one-zero pattern has an eight-gigahertz fundamental, but that marker does not replace broadband analysis.
+
+11
+00:01:14.473 --> 00:01:23.101
+Both channel versions use the same ideal transmitted edges and receiving conditions, so the comparison changes only the declared model element.
+
+12
+00:01:23.101 --> 00:01:30.000
+Real driver slew, receiver behaviour and clock recovery remain outside this introductory calculation.
+
+13
+00:01:30.000 --> 00:01:35.896
+Pause at a separate fifty-ohm line driving a seventy-five-ohm load to understand reflection.
+
+14
+00:01:35.896 --> 00:01:46.448
+The voltage reflection coefficient is zero point two, corresponding to four percent reflected power and about thirteen point nine eight decibels of positive return loss.
+
+15
+00:01:46.448 --> 00:01:51.955
+Do not confuse that positive loss label with the negative log-magnitude S eleven trace.
+
+16
+00:01:51.955 --> 00:02:00.000
+The main circuit still has a fifty-ohm receiver, so this separate mismatch example is not added to its channel again.
+
+17
+00:02:00.000 --> 00:02:06.119
+Reveal the signal-return loop and include an illustrative two-nanohenry contribution at the midpoint.
+
+18
+00:02:06.119 --> 00:02:14.019
+That single loop contribution is counted once, and no actual via or reference-plane geometry is claimed to produce its value.
+
+19
+00:02:14.019 --> 00:02:21.633
+An otherwise identical version that removes this inductance is deliberately optimistic because it omits a response-slowing mechanism.
+
+20
+00:02:21.633 --> 00:02:30.000
+Reviewing electrical continuity and a ground label alone cannot establish that the physical return structure is adequately represented.
+
+21
+00:02:30.000 --> 00:02:40.188
+At eight gigahertz, the inductance-omitted channel has a transmission magnitude of about zero point eight three three and insertion loss of one point five eight four decibels.
+
+22
+00:02:40.188 --> 00:02:47.287
+Including two nanohenries changes those values to about zero point six three nine and three point eight nine three decibels.
+
+23
+00:02:47.287 --> 00:02:53.679
+Reflection and phase also change, so transmission magnitude alone is not the complete channel description.
+
+24
+00:02:53.679 --> 00:03:00.000
+The supplied analytic S parameters and time response retain the same circuit and reference planes throughout.
+
+25
+00:03:00.000 --> 00:03:08.344
+The included-inductance circuit has a time constant of approximately sixteen point six six seven picoseconds after its seventy-five-picosecond flight delay.
+
+26
+00:03:08.344 --> 00:03:15.084
+Fold its computed NRZ responses into an eye and place the nominal sample halfway through the sixty-two-point-five-picosecond bit.
+
+27
+00:03:15.084 --> 00:03:23.150
+The worst-state opening is about two hundred thirty-one point one millivolts, falling to two hundred eighteen point one with a two-picosecond early receiver sample.
+
+28
+00:03:23.150 --> 00:03:30.000
+This is a bounded sampling-offset exercise with ideal transmitted edges, not measured jitter or a statistical bit-error model.
+
+29
+00:03:30.000 --> 00:03:37.551
+Separately reserve ten millivolts of possible crosstalk and five millivolts of other bounded voltage disturbance on each received level.
+
+30
+00:03:37.551 --> 00:03:45.177
+These are invented time-domain allowances that need validation, not bounds inferred from one frequency or already included in the two-port eye.
+
+31
+00:03:45.177 --> 00:03:51.627
+Subtract thirty millivolts from the total opening, leaving approximately one hundred eighty-eight point one millivolts.
+
+32
+00:03:51.627 --> 00:04:00.000
+The result fails our illustrative two-hundred-millivolt criterion, exposing a conditional budget failure rather than proving a real product fails.
+
+33
+00:04:00.000 --> 00:04:05.317
+Change only the nominal loop-inductance assumption to one nanohenry and rerun the same calculation.
+
+34
+00:04:05.317 --> 00:04:11.914
+The reserved opening becomes approximately two hundred eighty-three point four millivolts, passing that illustrative criterion.
+
+35
+00:04:11.914 --> 00:04:20.567
+A declared twenty-four-ohm, one-point-two-nanohenry sensitivity corner gives about two hundred sixty-one point two millivolts under the other unchanged assumptions.
+
+36
+00:04:20.567 --> 00:04:30.000
+Physical extraction must substantiate those values, and neither result replaces actual I/O, coupled-interference, operating-corner or error-rate evidence.
+
+37
+00:04:30.000 --> 00:04:37.611
+Pull back to the complete route from port definitions through frequency response, eye construction and explicit margin reservations.
+
+38
+00:04:37.611 --> 00:04:44.857
+Deliver the versioned circuit, complex data and assumptions together so another engineer can reproduce the same conditional result.
+
+39
+00:04:44.857 --> 00:04:51.329
+C06 demonstrates why an omitted return contribution can make a channel appear better than its model deserves.
+
+40
+00:04:51.329 --> 00:05:00.000
+C07 next develops package power delivery and decoupling, while real-channel qualification remains a separate evidence-driven task.

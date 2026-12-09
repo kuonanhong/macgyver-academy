@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.962
+C05의 조립을 고려한 배치에서 신호 경로와 귀환 루프로 날아갑니다.
+Fly from C05 assembly-aware placement into a signal path and its return loop.
+
+2
+00:00:05.962 --> 00:00:13.479
+C06은 일관된 하나의 독창적 이상 회로로 채널 손실, 반사와 수신 여유를 비교합니다.
+C06 compares channel loss, reflection and receiving margins using one consistent, original ideal circuit.
+
+3
+00:00:13.479 --> 00:00:21.360
+주파수 데이터와 아이 파형은 그림의 패키지를 실측한 것이 아니라 그 회로에서 수학적으로 계산합니다.
+The frequency data and eye traces are mathematically computed from that circuit, rather than measured from the illustrated package.
+
+4
+00:00:21.360 --> 00:00:30.000
+귀환 기여 누락이 낙관적 답을 만드는 모습을 보면서 실제 제품의 검증 관문을 명시합니다.
+Watch how an omitted return contribution creates an optimistic answer, then keep the actual-product validation gates visible.
+
+5
+00:00:30.000 --> 00:00:37.767
+송수신 패드 기준면 사이에 단일 종단 채널을 정의하고 소스, 부하와 포트 기준을 50옴으로 둡니다.
+Define a single-ended channel between transmit-pad and receive-pad planes, with fifty-ohm source, load and port references.
+
+6
+00:00:37.767 --> 00:00:44.777
+입사파는 양·음 200밀리볼트이며 정합된 테브난 전원의 양·음 400밀리볼트와 구분합니다.
+The incident wave is plus or minus two hundred millivolts, distinct from the matched Thevenin source’s plus or minus four hundred millivolts.
+
+7
+00:00:44.777 --> 00:00:53.282
+새로 가정한 길이 12밀리미터의 이상적인 배선은 전파 시간이 75피코초이고 중점에 20옴 직렬 저항이 있습니다.
+Our new twelve-millimetre ideal route has seventy-five picoseconds of flight time and a midpoint twenty-ohm series resistance.
+
+8
+00:00:53.282 --> 00:01:00.000
+길이는 C05의 중심 거리 대리 지표가 아니며 집중 회로 값도 형상 추출이 아닌 가정입니다.
+Its length is not the C05 centre-distance proxy, and its lumped circuit values are assumptions rather than geometric extraction.
+
+9
+00:01:00.000 --> 00:01:07.778
+초당 16기가비트의 이상적인 NRZ 신호를 선택하면 한 비트는 62.5피코초입니다.
+Choose sixteen-gigabit-per-second ideal NRZ signaling, giving sixty-two point five picoseconds per bit.
+
+10
+00:01:07.778 --> 00:01:15.486
+1과 0의 반복 패턴은 기본 주파수가 8기가헤르츠이지만 이 표지가 광대역 분석을 대신하지는 않습니다.
+A repeating one-zero pattern has an eight-gigahertz fundamental, but that marker does not replace broadband analysis.
+
+11
+00:01:15.486 --> 00:01:22.591
+두 모델은 같은 이상 송신 에지와 수신 조건을 사용하여 비교에서 명시한 모델 소자만 바꿉니다.
+Both channel versions use the same ideal transmitted edges and receiving conditions, so the comparison changes only the declared model element.
+
+12
+00:01:22.591 --> 00:01:30.000
+실제 드라이버 슬루, 수신기 거동과 클록 복구는 이 입문 계산의 범위 밖입니다.
+Real driver slew, receiver behaviour and clock recovery remain outside this introductory calculation.
+
+13
+00:01:30.000 --> 00:01:37.422
+반사를 이해하기 위해 50옴 선로가 75옴 부하를 구동하는 독립 예제에서 멈춥니다.
+Pause at a separate fifty-ohm line driving a seventy-five-ohm load to understand reflection.
+
+14
+00:01:37.422 --> 00:01:46.303
+전압 반사 계수 0.2는 반사 전력 4퍼센트와 약 13.98데시벨의 양의 반사 손실에 해당합니다.
+The voltage reflection coefficient is zero point two, corresponding to four percent reflected power and about thirteen point nine eight decibels of positive return loss.
+
+15
+00:01:46.303 --> 00:01:52.198
+양의 손실 표시를 음의 S11 로그 크기 표시와 혼동하지 않도록 합니다.
+Do not confuse that positive loss label with the negative log-magnitude S eleven trace.
+
+16
+00:01:52.198 --> 00:02:00.000
+주 회로 수신단은 50옴 그대로이므로 이 독립적인 부정합 예제를 주 채널에 다시 더하지 않습니다.
+The main circuit still has a fifty-ohm receiver, so this separate mismatch example is not added to its channel again.
+
+17
+00:02:00.000 --> 00:02:05.953
+신호·귀환 루프를 드러내고 중점에 예시 값 2나노헨리를 포함합니다.
+Reveal the signal-return loop and include an illustrative two-nanohenry contribution at the midpoint.
+
+18
+00:02:05.953 --> 00:02:13.494
+이 루프 기여는 한 번만 계산하며 실제 비아나 기준면 형상에서 얻은 값이라고 주장하지 않습니다.
+That single loop contribution is counted once, and no actual via or reference-plane geometry is claimed to produce its value.
+
+19
+00:02:13.494 --> 00:02:21.675
+다른 조건은 같고 인덕턴스만 제거한 모델은 응답을 느리게 하는 메커니즘을 빠뜨려 의도적으로 낙관적입니다.
+An otherwise identical version that removes this inductance is deliberately optimistic because it omits a response-slowing mechanism.
+
+20
+00:02:21.675 --> 00:02:30.000
+전기적 도통과 접지 표지만 확인해서는 물리적 귀환 구조가 충분히 모델링되었다고 할 수 없습니다.
+Reviewing electrical continuity and a ground label alone cannot establish that the physical return structure is adequately represented.
+
+21
+00:02:30.000 --> 00:02:39.724
+8기가헤르츠에서 인덕턴스 생략 모델의 전달 계수 크기는 약 0.833이고 삽입 손실은 1.584데시벨입니다.
+At eight gigahertz, the inductance-omitted channel has a transmission magnitude of about zero point eight three three and insertion loss of one point five eight four decibels.
+
+22
+00:02:39.724 --> 00:02:45.807
+2나노헨리를 포함하면 약 0.639와 3.893데시벨로 바뀝니다.
+Including two nanohenries changes those values to about zero point six three nine and three point eight nine three decibels.
+
+23
+00:02:45.807 --> 00:02:52.005
+반사와 위상도 바뀌므로 전달 계수 크기만으로는 채널 전체를 설명할 수 없습니다.
+Reflection and phase also change, so transmission magnitude alone is not the complete channel description.
+
+24
+00:02:52.005 --> 00:03:00.000
+제공한 해석적 S파라미터와 시간 응답은 일관되게 같은 회로와 기준면을 사용합니다.
+The supplied analytic S parameters and time response retain the same circuit and reference planes throughout.
+
+25
+00:03:00.000 --> 00:03:07.880
+인덕턴스를 포함한 회로는 75피코초 전파 지연 뒤 약 16.667피코초의 시정수를 가집니다.
+The included-inductance circuit has a time constant of approximately sixteen point six six seven picoseconds after its seventy-five-picosecond flight delay.
+
+26
+00:03:07.880 --> 00:03:14.504
+계산한 NRZ 응답을 아이로 겹치고 공칭 샘플을 62.5피코초 비트의 중앙에 둡니다.
+Fold its computed NRZ responses into an eye and place the nominal sample halfway through the sixty-two-point-five-picosecond bit.
+
+27
+00:03:14.504 --> 00:03:23.034
+최악 상태 개구는 약 231.1밀리볼트이며 수신 샘플이 2피코초 빠르면 218.1밀리볼트로 줄어듭니다.
+The worst-state opening is about two hundred thirty-one point one millivolts, falling to two hundred eighteen point one with a two-picosecond early receiver sample.
+
+28
+00:03:23.034 --> 00:03:30.000
+이는 이상 송신 에지와 유계 샘플 시점 예제이지 실측 지터나 통계적 비트 오류 모델이 아닙니다.
+This is a bounded sampling-offset exercise with ideal transmitted edges, not measured jitter or a statistical bit-error model.
+
+29
+00:03:30.000 --> 00:03:36.628
+각 수신 레벨에 누화 10밀리볼트와 기타 유계 전압 교란 5밀리볼트를 별도로 예약합니다.
+Separately reserve ten millivolts of possible crosstalk and five millivolts of other bounded voltage disturbance on each received level.
+
+30
+00:03:36.628 --> 00:03:45.221
+이는 검증이 필요한 가정된 시간 영역 여유이며 한 주파수에서 유도한 한계도, 2포트 아이에 이미 포함된 양도 아닙니다.
+These are invented time-domain allowances that need validation, not bounds inferred from one frequency or already included in the two-port eye.
+
+31
+00:03:45.221 --> 00:03:51.270
+전체 개구에서 30밀리볼트를 빼면 약 188.1밀리볼트가 남습니다.
+Subtract thirty millivolts from the total opening, leaving approximately one hundred eighty-eight point one millivolts.
+
+32
+00:03:51.270 --> 00:04:00.000
+예시 200밀리볼트 기준을 통과하지 못해 조건부 예산 실패를 드러내지만 실제 제품 실패를 증명하지는 않습니다.
+The result fails our illustrative two-hundred-millivolt criterion, exposing a conditional budget failure rather than proving a real product fails.
+
+33
+00:04:00.000 --> 00:04:05.997
+공칭 루프 인덕턴스 가정만 1나노헨리로 바꾸고 같은 계산을 반복합니다.
+Change only the nominal loop-inductance assumption to one nanohenry and rerun the same calculation.
+
+34
+00:04:05.997 --> 00:04:11.384
+예약 후 개구는 약 283.4밀리볼트로 예시 기준을 통과합니다.
+The reserved opening becomes approximately two hundred eighty-three point four millivolts, passing that illustrative criterion.
+
+35
+00:04:11.384 --> 00:04:20.424
+명시한 24옴, 1.2나노헨리 민감도 코너에서는 다른 가정을 유지한 채 약 261.2밀리볼트가 나옵니다.
+A declared twenty-four-ohm, one-point-two-nanohenry sensitivity corner gives about two hundred sixty-one point two millivolts under the other unchanged assumptions.
+
+36
+00:04:20.424 --> 00:04:30.000
+물리적 추출로 이 값들을 뒷받침해야 하며 어느 결과도 실제 I/O, 결합 간섭, 동작 코너나 오류율 증거를 대체하지 않습니다.
+Physical extraction must substantiate those values, and neither result replaces actual I/O, coupled-interference, operating-corner or error-rate evidence.
+
+37
+00:04:30.000 --> 00:04:37.145
+시점을 뒤로 빼 포트 정의, 주파수 응답, 아이 구성과 명시한 여유 예약까지 전체 경로를 봅니다.
+Pull back to the complete route from port definitions through frequency response, eye construction and explicit margin reservations.
+
+38
+00:04:37.145 --> 00:04:45.009
+버전 관리된 회로, 복소 데이터와 가정을 함께 전달하여 다른 엔지니어가 같은 조건부 결과를 재계산할 수 있게 합니다.
+Deliver the versioned circuit, complex data and assumptions together so another engineer can reproduce the same conditional result.
+
+39
+00:04:45.009 --> 00:04:51.614
+C06은 귀환 기여 누락이 모델이 뒷받침하는 수준보다 채널을 더 좋아 보이게 만들 수 있음을 보여 줍니다.
+C06 demonstrates why an omitted return contribution can make a channel appear better than its model deserves.
+
+40
+00:04:51.614 --> 00:05:00.000
+다음 C07은 패키지 전력 전달과 디커플링을 다루며 실제 채널 적격성 검증은 증거가 필요한 별도 작업으로 남깁니다.
+C07 next develops package power delivery and decoupling, while real-channel qualification remains a separate evidence-driven task.

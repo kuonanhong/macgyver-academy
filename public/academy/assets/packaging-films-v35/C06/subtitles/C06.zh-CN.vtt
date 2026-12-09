@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.275
+从C05考虑组装的配置飞入信号路径及其返回回路。
+Fly from C05 assembly-aware placement into a signal path and its return loop.
+
+2
+00:00:06.275 --> 00:00:13.629
+C06用一个一致的原创理想电路，比较通道损耗、反射与接收裕量。
+C06 compares channel loss, reflection and receiving margins using one consistent, original ideal circuit.
+
+3
+00:00:13.629 --> 00:00:20.282
+频率数据与眼图轨迹都是由该电路计算，不是从画出的封装测量。
+The frequency data and eye traces are mathematically computed from that circuit, rather than measured from the illustrated package.
+
+4
+00:00:20.282 --> 00:00:30.000
+观察漏掉返回贡献如何产生乐观答案，并持续标示真实产品的验证关卡。
+Watch how an omitted return contribution creates an optimistic answer, then keep the actual-product validation gates visible.
+
+5
+00:00:30.000 --> 00:00:36.981
+在发射与接收接点参考面之间定义单端通道，源端、负载及端口参考皆为五十欧姆。
+Define a single-ended channel between transmit-pad and receive-pad planes, with fifty-ohm source, load and port references.
+
+6
+00:00:36.981 --> 00:00:42.467
+入射行波为正负两百毫伏，必须与匹配戴维南源的正负四百毫伏分开。
+The incident wave is plus or minus two hundred millivolts, distinct from the matched Thevenin source’s plus or minus four hundred millivolts.
+
+7
+00:00:42.467 --> 00:00:48.474
+新设十二毫米理想走线具有七十五皮秒飞行时间，中点串联电阻为二十欧姆。
+Our new twelve-millimetre ideal route has seventy-five picoseconds of flight time and a midpoint twenty-ohm series resistance.
+
+8
+00:00:48.474 --> 00:01:00.000
+其长度不是C05中心距代理量，集中电路数值也是假设而非几何抽取。
+Its length is not the C05 centre-distance proxy, and its lumped circuit values are assumptions rather than geometric extraction.
+
+9
+00:01:00.000 --> 00:01:07.486
+选用每秒十六吉比特的理想NRZ信号，每个比特为六十二点五皮秒。
+Choose sixteen-gigabit-per-second ideal NRZ signaling, giving sixty-two point five picoseconds per bit.
+
+10
+00:01:07.486 --> 00:01:13.257
+一零交替图样的基频为八吉赫兹，但此标记不能取代宽频分析。
+A repeating one-zero pattern has an eight-gigahertz fundamental, but that marker does not replace broadband analysis.
+
+11
+00:01:13.257 --> 00:01:20.879
+两个通道版本使用相同的理想发射边缘与接收条件，让比较只改变宣告的模型元件。
+Both channel versions use the same ideal transmitted edges and receiving conditions, so the comparison changes only the declared model element.
+
+12
+00:01:20.879 --> 00:01:30.000
+真实驱动边缘速度、接收器行为与时钟恢复仍在这项入门计算之外。
+Real driver slew, receiver behaviour and clock recovery remain outside this introductory calculation.
+
+13
+00:01:30.000 --> 00:01:36.598
+先停在独立的五十欧姆线驱动七十五欧姆负载算例，理解反射。
+Pause at a separate fifty-ohm line driving a seventy-five-ohm load to understand reflection.
+
+14
+00:01:36.598 --> 00:01:45.475
+电压反射系数为零点二，对应百分之四反射功率，以及约十三点九八分贝的正值回波损耗。
+The voltage reflection coefficient is zero point two, corresponding to four percent reflected power and about thirteen point nine eight decibels of positive return loss.
+
+15
+00:01:45.475 --> 00:01:51.481
+不要混淆这个正值损耗标签与负值的S一一对数大小轨迹。
+Do not confuse that positive loss label with the negative log-magnitude S eleven trace.
+
+16
+00:01:51.481 --> 00:02:00.000
+主电路接收端仍为五十欧姆，因此这个独立失配示例不会再次加入主通道。
+The main circuit still has a fifty-ohm receiver, so this separate mismatch example is not added to its channel again.
+
+17
+00:02:00.000 --> 00:02:05.435
+显示信号返回回路，并在中点纳入二纳亨的示例贡献。
+Reveal the signal-return loop and include an illustrative two-nanohenry contribution at the midpoint.
+
+18
+00:02:05.435 --> 00:02:13.561
+这一项回路贡献只计算一次，也不宣称任何实际导通孔或参考面几何会产生该数值。
+That single loop contribution is counted once, and no actual via or reference-plane geometry is claimed to produce its value.
+
+19
+00:02:13.561 --> 00:02:20.717
+其他条件相同而移除电感的版本刻意较乐观，因为它漏掉了使响应变慢的机制。
+An otherwise identical version that removes this inductance is deliberately optimistic because it omits a response-slowing mechanism.
+
+20
+00:02:20.717 --> 00:02:30.000
+只检查电气导通与接地标签，不能确定模型已充分表达物理回流结构。
+Reviewing electrical continuity and a ground label alone cannot establish that the physical return structure is adequately represented.
+
+21
+00:02:30.000 --> 00:02:38.725
+在八吉赫兹，省略电感通道的传输系数大小约零点八三三，插入损耗为一点五八四分贝。
+At eight gigahertz, the inductance-omitted channel has a transmission magnitude of about zero point eight three three and insertion loss of one point five eight four decibels.
+
+22
+00:02:38.725 --> 00:02:44.472
+纳入二纳亨后，这两值约变为零点六三九与三点八九三分贝。
+Including two nanohenries changes those values to about zero point six three nine and three point eight nine three decibels.
+
+23
+00:02:44.472 --> 00:02:51.003
+反射与相位也会改变，因此只有传输系数大小并不是完整通道描述。
+Reflection and phase also change, so transmission magnitude alone is not the complete channel description.
+
+24
+00:02:51.003 --> 00:03:00.000
+附带的解析S参数与时间响应，全程使用相同电路与参考面。
+The supplied analytic S parameters and time response retain the same circuit and reference planes throughout.
+
+25
+00:03:00.000 --> 00:03:05.450
+纳入电感的电路经七十五皮秒飞行延迟后，时间常数约为十六点六六七皮秒。
+The included-inductance circuit has a time constant of approximately sixteen point six six seven picoseconds after its seventy-five-picosecond flight delay.
+
+26
+00:03:05.450 --> 00:03:11.456
+把计算的NRZ响应折成眼图，并将标称采样点放在六十二点五皮秒比特的正中央。
+Fold its computed NRZ responses into an eye and place the nominal sample halfway through the sixty-two-point-five-picosecond bit.
+
+27
+00:03:11.456 --> 00:03:17.301
+最坏状态开口约两百三十一点一毫伏，接收采样提前二皮秒后降为两百十八点一毫伏。
+The worst-state opening is about two hundred thirty-one point one millivolts, falling to two hundred eighteen point one with a two-picosecond early receiver sample.
+
+28
+00:03:17.301 --> 00:03:30.000
+这是搭配理想发射边缘的有界采样偏移算例，不是实测抖动或统计比特错误模型。
+This is a bounded sampling-offset exercise with ideal transmitted edges, not measured jitter or a statistical bit-error model.
+
+29
+00:03:30.000 --> 00:03:36.171
+另外为每个接收电平预留十毫伏可能串扰，以及五毫伏其他有界电压扰动。
+Separately reserve ten millivolts of possible crosstalk and five millivolts of other bounded voltage disturbance on each received level.
+
+30
+00:03:36.171 --> 00:03:43.382
+这些是假设且需要验证的时域额度，不是由单一频率推得的界限，也尚未包含在两端口眼图中。
+These are invented time-domain allowances that need validation, not bounds inferred from one frequency or already included in the two-port eye.
+
+31
+00:03:43.382 --> 00:03:48.116
+从总开口扣除三十毫伏后，剩下约一百八十八点一毫伏。
+Subtract thirty millivolts from the total opening, leaving approximately one hundred eighty-eight point one millivolts.
+
+32
+00:03:48.116 --> 00:04:00.000
+结果未通过示例两百毫伏门槛，揭露的是有条件预算失败，而不是证明真实产品失败。
+The result fails our illustrative two-hundred-millivolt criterion, exposing a conditional budget failure rather than proving a real product fails.
+
+33
+00:04:00.000 --> 00:04:04.915
+只把标称回路电感假设改为一纳亨，并重新执行相同计算。
+Change only the nominal loop-inductance assumption to one nanohenry and rerun the same calculation.
+
+34
+00:04:04.915 --> 00:04:09.706
+预留后开口变成约两百八十三点四毫伏，通过该项示例门槛。
+The reserved opening becomes approximately two hundred eighty-three point four millivolts, passing that illustrative criterion.
+
+35
+00:04:09.706 --> 00:04:16.562
+另宣告二十四欧姆、一点二纳亨敏感度角落，在其他假设不变时得到约两百六十一点二毫伏。
+A declared twenty-four-ohm, one-point-two-nanohenry sensitivity corner gives about two hundred sixty-one point two millivolts under the other unchanged assumptions.
+
+36
+00:04:16.562 --> 00:04:30.000
+物理抽取必须证实这些值，而且两项结果都不能取代实际输入输出、耦合干扰、操作角落或错误率证据。
+Physical extraction must substantiate those values, and neither result replaces actual I/O, coupled-interference, operating-corner or error-rate evidence.
+
+37
+00:04:30.000 --> 00:04:36.221
+拉远视角，俯瞰从端口定义、频率响应、眼图建立到明示裕量预留的完整路线。
+Pull back to the complete route from port definitions through frequency response, eye construction and explicit margin reservations.
+
+38
+00:04:36.221 --> 00:04:42.243
+一并交付版本化电路、复数数据与假设，让另一位工程师能重算相同的有条件结果。
+Deliver the versioned circuit, complex data and assumptions together so another engineer can reproduce the same conditional result.
+
+39
+00:04:42.243 --> 00:04:47.575
+C06示范了返回贡献漏项如何让通道看起来优于模型实际能支持的程度。
+C06 demonstrates why an omitted return contribution can make a channel appear better than its model deserves.
+
+40
+00:04:47.575 --> 00:05:00.000
+接着C07发展封装供电与去耦，而真实通道资格仍是独立且需要证据的工作。
+C07 next develops package power delivery and decoupling, while real-channel qualification remains a separate evidence-driven task.
