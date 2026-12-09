@@ -23,16 +23,16 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
     "index": "complete",
     "bilingualSummaries": "complete",
     "fullNarrationScripts": "in_progress",
-    "fiveMinuteProcessFilmsProduced": 6,
+    "fiveMinuteProcessFilmsProduced": 7,
     "fiveMinuteProcessFilmsPlanned": 120,
     "existingOverviewFilms": 6,
     "existingOverviewsAreProcessFilms": false,
-    "fullNarrationScriptsWritten": 6,
-    "fifteenMinuteProcessFilmsLocallyVerified": 5
+    "fullNarrationScriptsWritten": 7,
+    "fifteenMinuteProcessFilmsLocallyVerified": 6
   },
   "scope": {
-    "zh-TW": "這是120項不重複的教學工序與工程活動目錄，含設計、製造操作和檢驗測試；不是聲稱某條產線恰好有120個製造站。已公開C01、C02、C03、C04、C05、C06共6部五分鐘五語影片，其餘114項尚未連結公開完成片。十五分鐘長片的本機驗證與公開方式依各項標示；六部架構總覽另列。",
-    "en": "This catalogue contains 120 distinct teaching processes and engineering activities, not a claim that one factory route has exactly 120 stations. C01, C02, C03, C04, C05, C06 provide 6 published five-minute films in five languages; the remaining 114 entries do not yet link to completed published films. Each item identifies its fifteen-minute lesson verification and distribution. The six architecture overviews are separate."
+    "zh-TW": "這是120項不重複的教學工序與工程活動目錄，含設計、製造操作和檢驗測試；不是聲稱某條產線恰好有120個製造站。已公開C01、C02、C03、C04、C05、C06、C07共7部五分鐘五語影片，其餘113項尚未連結公開完成片。十五分鐘長片的本機驗證與公開方式依各項標示；六部架構總覽另列。",
+    "en": "This catalogue contains 120 distinct teaching processes and engineering activities, not a claim that one factory route has exactly 120 stations. C01, C02, C03, C04, C05, C06, C07 provide 7 published five-minute films in five languages; the remaining 113 entries do not yet link to completed published films. Each item identifies its fifteen-minute lesson verification and distribution. The six architecture overviews are separate."
   },
   "routing": {
     "commonBranch": "common",
@@ -1318,8 +1318,11 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
         "manifestUrl": "assets/packaging-films-v35/C06/verification.json"
       },
       "longLesson": {
-        "status": "in_production",
+        "status": "local_verified",
         "durationSeconds": 900,
+        "sha256": "33b9313bd645bd5ec67a713f75dc173ab1e1984a1d01f02e15c667754880ef85",
+        "bytes": 42788174,
+        "publicationStatus": "not_published",
         "youtubeStatus": "pending",
         "youtubeId": null
       }
@@ -1372,12 +1375,56 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
         "https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/digital-design-signoff/Integrity-3D-IC-DS-v1.pdf"
       ],
       "plannedDurationSeconds": 300,
-      "videoStatus": "not_produced",
-      "videoUrl": null,
-      "scriptStatus": "summary_only",
+      "videoStatus": "produced",
+      "videoUrl": "https://github.com/kuonanhong/macgyver-academy/releases/download/packaging-process-v35/C07.mp4",
+      "scriptStatus": "complete",
       "applicability": {
         "zh-TW": "按本教學分支與核准產品路線適用。",
         "en": "Applicable within this teaching branch and the qualified product route."
+      },
+      "playerUrl": "packaging-film-v35.html?film=C07",
+      "filmLanguages": [
+        "zh-TW",
+        "zh-CN",
+        "en",
+        "ja",
+        "ko"
+      ],
+      "filmVerification": {
+        "status": "PASS",
+        "id": "C07",
+        "durationSeconds": 300,
+        "frames": 7200,
+        "sha256": "f9862ff1395a88cb5f608b5d58850740e50913d933271aeb9b1b455e1723b158",
+        "bytes": 21508537,
+        "audioTracks": 5,
+        "subtitleTracks": 5,
+        "speechAlignedSentences": 200,
+        "scriptSha256": "e9b36f98e49855bb9613b3dc54609c918a17e99de1fb523bbb5264e0b1838857",
+        "hostVerification": {
+          "status": "PUBLIC_VERIFIED",
+          "method": "Parent verified GitHub Release asset API digest/size against local final files; this builder independently checks the proof against those exact files."
+        },
+        "endCard": {
+          "url": "https://line.me/R/ti/p/%40530pgchc",
+          "startSeconds": 290,
+          "endSeconds": 300,
+          "rectangle": {
+            "x": 1038,
+            "y": 246,
+            "width": 210,
+            "height": 289
+          },
+          "verified": true,
+          "method": "Actual exact-index decoded film frames inspected by macOS Vision VNDetectBarcodesRequest"
+        },
+        "manifestUrl": "assets/packaging-films-v35/C07/verification.json"
+      },
+      "longLesson": {
+        "status": "in_production",
+        "durationSeconds": 900,
+        "youtubeStatus": "pending",
+        "youtubeId": null
       }
     },
     {

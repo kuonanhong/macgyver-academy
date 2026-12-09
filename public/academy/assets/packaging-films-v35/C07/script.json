@@ -1,0 +1,798 @@
+{
+  "schemaVersion": 1,
+  "id": "C07",
+  "processId": "C07",
+  "mode": "short",
+  "version": "35.0.0",
+  "title": {
+    "zh-TW": "設計封裝供電與去耦網路",
+    "zh-CN": "设计封装供电与去耦网络",
+    "en": "Design package power delivery",
+    "ja": "パッケージの給電とデカップリングを設計",
+    "ko": "패키지 전력 공급과 디커플링 설계"
+  },
+  "youtubeBilingualTitle": "C07｜供電與去耦｜Power delivery and decoupling｜5 min",
+  "youtubeTitle": {
+    "zh-TW": "C07｜供電與去耦：改善波形仍須暫停？｜5分鐘課程",
+    "zh-CN": "C07｜供电与去耦：改善波形仍须暂停？｜5分钟课程",
+    "en": "C07 | Power delivery and decoupling: why HOLD remains | 5-minute lesson",
+    "ja": "C07｜給電とデカップリング：改善しても保留？｜5分授業",
+    "ko": "C07｜전력 공급과 디커플링: 개선 후에도 보류?｜5분 수업"
+  },
+  "metadataSummary": {
+    "zh-TW": "沿封裝供電與共用回流俯瞰，連接直流壓降、去耦迴路、負載瞬變、頻率阻抗與接點電流。以同一個原創等效電路說明為何波形改善仍必須暫停放行；數值是明示教學假設，沒有實測或產品合格宣稱。",
+    "zh-CN": "沿封装供电与共用回流俯瞰，连接直流压降、去耦回路、负载瞬变、频率阻抗与接点电流。以同一个原创等效电路说明为什么波形改善仍必须暂停放行；数值是明确教学假设，没有实测或产品合格声明。",
+    "en": "Follow supply and shared return through DC drop, decoupling loops, load changes, frequency impedance and contact current. One original equivalent circuit explains why an improved waveform still leaves release on hold. Values are explicit teaching assumptions, without measurements or product qualification.",
+    "ja": "給電と共通帰路をたどり、直流電圧降下、デカップリングループ、負荷変動、周波数インピーダンス、接点電流を結びます。同じ独自の等価回路で、波形が改善しても承認を保留する理由を学びます。値は教材の仮定で、実測や製品認定ではありません。",
+    "ko": "공급과 공통 귀환을 따라 직류 강하, 디커플링 루프, 부하 변동, 주파수 임피던스와 접점 전류를 연결합니다. 같은 독창적 등가 회로로 파형이 좋아져도 승인을 보류해야 하는 이유를 설명합니다. 수치는 교육용 가정이며 실측이나 제품 인증이 아닙니다."
+  },
+  "durationSeconds": 300,
+  "chapterDurationSeconds": 30,
+  "activityType": "design",
+  "languages": [
+    "zh-TW",
+    "zh-CN",
+    "en",
+    "ja",
+    "ko"
+  ],
+  "status": {
+    "script": "reviewed_ready_for_measured_tts",
+    "narrationTiming": "not_measured",
+    "film": "not_produced",
+    "publication": "not_published"
+  },
+  "scope": {
+    "zh-TW": "原創假想直流與集中RLC教學模型；非幾何萃取、實測、供應商規格或量產放行，結論保留HOLD。",
+    "en": "Original hypothetical DC and lumped RLC teaching model; not geometry extraction, measurements, supplier specifications or production signoff; HOLD remains."
+  },
+  "reviewStatement": "AI-authored and AI-translated teaching material. Independent AI technical, translation and sentence-meaning review passed; this is not native-language engineer certification. Measured narration, rendered visual evidence and final films remain separate production gates.",
+  "roadmapBinding": {
+    "id": "C07",
+    "title": {
+      "zh-TW": "設計封裝供電與去耦網路",
+      "zh-CN": "设计封装供电与去耦网络",
+      "en": "Design package power delivery",
+      "ja": "パッケージの給電とデカップリングを設計",
+      "ko": "패키지 전력 공급과 디커플링 설계"
+    },
+    "prerequisiteIds": [
+      "C06"
+    ],
+    "next": [
+      "C08"
+    ],
+    "source": "MacGyver_Engineering_Academy_v32/docs/PACKAGING_PROCESS_ROADMAP_V34.json",
+    "excludedNextScope": "C08 develops steady and transient thermal models; C07 carries electrical operating states forward without inventing temperatures or lifetimes."
+  },
+  "scenario": {
+    "schemaVersion": 1,
+    "processId": "C07",
+    "title": {
+      "zh-TW": "設計封裝供電與去耦網路",
+      "en": "Design package power delivery"
+    },
+    "status": "DRAFT_PENDING_INDEPENDENT_CONTENT_REVIEW",
+    "classification": "ORIGINAL_HYPOTHETICAL_DC_AND_LUMPED_RLC_EXERCISE_NOT_SUPPLIER_RECIPE_OR_SIGNOFF",
+    "teachingQuestion": {
+      "zh-TW": "電壓看似改善，為何仍不能放行？先追蹤供電與回流，再比較去耦回路、暫態與接點電流。",
+      "en": "Why must release remain on hold after voltage improves? Trace supply and return, then compare loop inductance, transients and contact current."
+    },
+    "continuity": {
+      "C04": "Keep 48 candidate sites, 20 signals, 8 CORE, 4 IO and 8 VSS contacts unchanged. Four keepouts and four reserved sites are not reassigned. Original CORE 8 A, IO 2 A and invented contact screens 1.2/0.7/1.5 A respectively remain explicit.",
+      "C05": "Do not infer electrical loop inductance from the center-distance or assembly envelope illustrations. A new geometry/extraction review would be required.",
+      "C06": "This is a power-supply circuit. C06 50-ohm transmission lines, source/load resistors and signal-loop inductance are not reused as PDN parameters."
+    },
+    "dc": {
+      "railV": 0.8,
+      "coreBaselineA": 8,
+      "ioHeldConstantA": 2,
+      "sharedReturnBaselineA": 10,
+      "originalPositive_mOhm": 2,
+      "originalReturn_mOhm": 3,
+      "originalDrop_mV": 46,
+      "newAssumedPositive_mOhm": 1.25,
+      "newAssumedReturn_mOhm": 1,
+      "newPositiveBreakdown_mOhm": {
+        "C04EqualContactBundle": 1,
+        "assumedRemainingRoute": 0.25
+      },
+      "newBaselineDrop_mV": 20,
+      "newHighCORE_A": 10,
+      "newHighSharedReturn_A": 12,
+      "newHighSteadyDrop_mV": 24.5,
+      "referencePort": "Ideal package-input CORE/VSS pair to the load-side CORE/VSS pair; IO current shares the defined resistive return.",
+      "qualification": "The resistance reduction is an assumed design candidate, not measured improvement or a solved physical layout."
+    },
+    "budget": {
+      "totalAllowedDrop_mV": 40,
+      "baselineDCAllocation_mV": 20,
+      "additionalEventDroopAllocation_mV": 15,
+      "unallocatedReserve_mV": 5,
+      "targetImpedance_mOhm": 7.5,
+      "formula": "15 mV / 2 A = 7.5 mOhm",
+      "accounting": "The time response is incremental around the 8 A CORE operating point. Its final 4.5 mV increment already includes the higher steady-current loss; do not add 24.5 mV DC and the full incremental waveform again. Baseline 20 mV + waveform peak is the actual model total.",
+      "screeningOnly": "Passing the specified pulse does not prove a frequency mask, arbitrary workload, real regulator stability, thermal reliability or a product tolerance."
+    },
+    "topology": {
+      "source": "Incremental ideal voltage source at zero; series Rs and Ls to load node. Rs=1.25 mOhm positive + 1 mOhm return = 2.25 mOhm.",
+      "decoupling": "Equivalent bank branch from load node to reference, series Rc, Lc, C. Lc represents the entire effective local branch loop, not just capacitor nameplate ESL.",
+      "load": "Incremental CORE sink u(t); IO stays at its existing 2 A and has no AC perturbation.",
+      "states": {
+        "i": "Incremental feeder current, source toward load",
+        "x": "Incremental capacitor voltage; current in capacitor branch from node to reference is i-u",
+        "d": "Positive incremental rail droop relative to the original operating point"
+      },
+      "equations": [
+        "(Ls+Lc) di/dt = -(Rs+Rc)i + Rc*u + Lc*du/dt - x",
+        "dx/dt = (i-u)/C",
+        "d = Rs*i + Ls*di/dt",
+        "Zs(s)=Rs+s*Ls",
+        "Zc(s)=Rc+s*Lc+1/(s*C)",
+        "Zout(s)=Zs*Zc/(Zs+Zc)",
+        "f_self=1/(2*pi*sqrt(Lc*C))"
+      ],
+      "initialConditions": {
+        "i_A": 0,
+        "x_V": 0
+      },
+      "loadStep": "u rises from 0 to 2 A over 20 ns, then holds until 5 us.",
+      "loadPulse": "Same rise; holds to 1 us; falls to 0 over 20 ns; stays zero until 5 us.",
+      "edgePolicy": "Both one-sided voltage limits are retained when du/dt changes. No zero-time current step is assumed.",
+      "limitations": [
+        "No voltage regulator feedback or switching model",
+        "No extracted multiport spatial planes, mutual inductance, on-die network or separate IO coupling transfer function",
+        "No frequency-dependent conductor loss, nonlinear capacitance, temperature or electromigration model",
+        "The 50 pH lower-loop branch is a hypothetical aggregate bank target requiring layout/extraction evidence; no off-the-shelf capacitor claim",
+        "Feeder current and load current differ during transients; the contact exercise below is a separate steady-state screen"
+      ]
+    },
+    "cases": [
+      {
+        "id": "remote_bank",
+        "Ls_nH": 1,
+        "Lc_nH": 2,
+        "Ceff_uF": 10,
+        "Rc_mOhm": 5
+      },
+      {
+        "id": "placement_only",
+        "Ls_nH": 1,
+        "Lc_nH": 0.1,
+        "Ceff_uF": 10,
+        "Rc_mOhm": 5
+      },
+      {
+        "id": "lower_loop_design",
+        "Ls_nH": 0.5,
+        "Lc_nH": 0.05,
+        "Ceff_uF": 10,
+        "Rc_mOhm": 5
+      },
+      {
+        "id": "nameplate_mistake",
+        "Ls_nH": 0.5,
+        "Lc_nH": 0.05,
+        "Ceff_uF": 20,
+        "Rc_mOhm": 5,
+        "meaning": "Incorrectly assuming nominal capacitance remains effective at operating conditions; comparison only."
+      },
+      {
+        "id": "lower_capacitance_corner",
+        "Ls_nH": 0.5,
+        "Lc_nH": 0.05,
+        "Ceff_uF": 5,
+        "Rc_mOhm": 5,
+        "meaning": "Independent invented sensitivity case; not a statistical or supplier worst-case corner."
+      }
+    ],
+    "contactExercise": {
+      "COREHighEqual_A": 1.25,
+      "COREInventedLimit_A": 1.2,
+      "COREDecision": "FAIL at 10 A/8 contacts",
+      "VSSHighEqual_A": 1.5,
+      "VSSInventedLimit_A": 1.5,
+      "VSSDecision": "At the invented threshold with zero margin, not a reliability approval",
+      "IOEqual_A": 0.5,
+      "IOInventedLimit_A": 0.7,
+      "unequalCORE": "One 4 mOhm branch and seven 8 mOhm branches between two ideal nodes at a fixed 10 A: low-R branch takes 20/9 A; others 10/9 A. This isolated submodel is not added again to total PDN R.",
+      "density": "For an explicitly invented 0.01 mm² conducting area per branch, I/A is 125 A/mm² for equal CORE sharing and 222.22 A/mm² in the low-R branch. These are average densities, not local crowding fields, actual bump dimensions or allowable ratings.",
+      "noSilentFix": "A hypothetical count increase needs C04 net-map, available-site, signal, assembly, return and extraction review. This draft makes no such revision."
+    },
+    "frequencyScreen": {
+      "sweepHz": [
+        1000,
+        100000000
+      ],
+      "samples": 3001,
+      "maskOhm": 0.0075,
+      "reporting": "A sampled maximum is not a proven continuous-frequency maximum. Show the 100 MHz mask failure even if the particular 20 ns event passes. No arbitrary frequency cutoff is inferred from rise time."
+    },
+    "requiredReleaseEvidence": [
+      "Approved updated connectivity and contact-sharing results",
+      "Extracted supply/return and decap loop model with explicit reference ports",
+      "Capacitor effective C/ESR/ESL versus operating conditions",
+      "Frequency and time-domain checks over defined workloads and corners",
+      "Probe/measurement correlation with bandwidth and fixture limitations",
+      "Thermal/current-density/reliability assessment under actual technology rules"
+    ],
+    "draftSceneIdeas": [
+      "Aerial path from source to package CORE rail, then shared return highlighted separately",
+      "Split-screen same effective capacitance but different loop inductance and event response",
+      "Zoom into capacitor branch and render its equivalent R/L/C without implying vendor geometry",
+      "Overlay declared 7.5 mOhm screen and visibly show high-frequency failure",
+      "Return to unchanged C04 contact map and show 10 A/8=1.25 A >1.2 A",
+      "Finish with evidence ledger and HOLD decision rather than a fictitious qualified design"
+    ],
+    "productionState": {
+      "scriptsAuthored": false,
+      "fiveLanguageTranslation": false,
+      "TTSStarted": false,
+      "sceneRecorded": false,
+      "contentLocked": false
+    }
+  },
+  "sourceContractSha256": "2f1fdafd75811d839b8f4f61810dbf05c363475cc1a305bbaee4c9d154fadd40",
+  "reviewedAnalyticInputsSha256": {
+    "C07_ANALYTIC_SCENARIO_V35.json": "58049221bdb58092a57b0744abc44c59b111b143d7f33249b60dbb45bbf4ae35",
+    "PRIMARY_SOURCE_RESEARCH_C07_V35.json": "385358275a46e77a760e44292c4aa22fb761201179d0de9b281873a21f2ea5a2",
+    "ANALYTIC_MODEL_VALIDATION_C07_V35.json": "89deb68a7b9047d1fc0caa69a41b20b20bf901e8fb63ad8bc468917ce65f6fba",
+    "INDEPENDENT_ANALYTIC_REVIEW_C07_V35.json": "5fd53eb026f89b9666bb74abbb67d4f11e5a39b984b18cdce8ba0d51c7e7516b"
+  },
+  "sources": [
+    {
+      "id": "ti-sprac76h",
+      "publisher": "Texas Instruments",
+      "title": "Sitara Processor Power Distribution Networks: Implementation and Analysis, SPRAC76H",
+      "url": "https://www.ti.com/lit/an/sprac76h/sprac76h.pdf",
+      "supports": "Supply networks divide work across regulator, capacitors and interconnect parasitics. Capacitor position changes loop inductance; capacitance alone does not determine effectiveness. The document uses a device-specific current assumption when defining target impedance.",
+      "boundary": "No TI rail, part number, current or accepted frequency range is reused. C07 declares its own 2 A event; it does not silently apply the TI example 0.5×maximum-current convention.",
+      "sourceType": "primary",
+      "checkedOn": "2026-12-07",
+      "evidenceLocation": "Section 5 and 5.1, printed pages 11–12",
+      "access": "Previously read official source body, recorded in PRIMARY_SOURCE_RESEARCH_C07_V35.json; not reopened by this script builder."
+    },
+    {
+      "id": "altera-an574",
+      "publisher": "Altera",
+      "title": "AN 574: Printed Circuit Board Power Delivery Network Design Methodology",
+      "url": "https://cdrdv2-public.intel.com/654973/an574.pdf",
+      "supports": "A capacitor can be approximated by series C, ESR and ESL. Mounting, spreading and BGA-via inductance influence the loop seen by the load. Package and die parasitics change resonance and the frequency range addressed by board capacitors.",
+      "boundary": "This historical official source supports circuit concepts, not present device specifications. C07 lumped values are original assumptions, not extracted package parameters.",
+      "sourceType": "primary",
+      "checkedOn": "2026-12-07",
+      "evidenceLocation": "Printed pages 5–6, 8–10, 13 and 16",
+      "access": "Previously read official source body, recorded in PRIMARY_SOURCE_RESEARCH_C07_V35.json; not reopened by this script builder."
+    },
+    {
+      "id": "murata-bias-faq",
+      "publisher": "Murata Manufacturing",
+      "title": "Does capacitance change when DC voltage is applied to ceramic capacitors?",
+      "url": "https://www.murata.com/en-us/support/faqs/capacitor/ceramiccapacitor/char/0005",
+      "supports": "Effective capacitance of high-permittivity ceramic capacitors can decrease with DC bias; selection must use the actual operating conditions and relevant product characteristics.",
+      "boundary": "The C07 20 µF nominal / 10 µF effective / 5 µF sensitivity values are invented study cases, not a Murata product derating curve or universal 50% rule.",
+      "sourceType": "primary",
+      "checkedOn": "2026-12-07",
+      "evidenceLocation": "FAQ answer and DC-bias discussion",
+      "access": "Previously read official source body, recorded in PRIMARY_SOURCE_RESEARCH_C07_V35.json; not reopened by this script builder."
+    },
+    {
+      "id": "mps-impedance-mask",
+      "publisher": "Monolithic Power Systems",
+      "title": "Meeting the Impedance Mask: Strategies for PDN Design and Optimization",
+      "url": "https://www.monolithicpower.com/learning/resources/meeting-the-impedance-mask-strategies-for-pdn-design-and-optimization",
+      "supports": "An initial target impedance divides an allowed rail-ripple magnitude by the specified current-step magnitude. Different network elements address different frequency bands.",
+      "boundary": "C07 treats this ratio as a stated screening target and separately integrates one defined waveform; neither alone constitutes signoff for arbitrary switching patterns.",
+      "sourceType": "primary",
+      "checkedOn": "2026-12-07",
+      "evidenceLocation": "Defining Target Impedance and Understanding PDN Impedance",
+      "access": "Previously read official source body, recorded in PRIMARY_SOURCE_RESEARCH_C07_V35.json; not reopened by this script builder."
+    }
+  ],
+  "cues": [
+    {
+      "key": "mission",
+      "start": 0,
+      "end": 30,
+      "sourceIds": [
+        "ti-sprac76h"
+      ],
+      "originalExample": true,
+      "visual": {
+        "station": "power-overlook",
+        "subchapter": 1,
+        "shot": "fly-source-core-shared-return",
+        "diagram": {
+          "type": "lumped-pdn-circuit-teaching-reconstruction",
+          "focus": "Trace a separate PDN after C06; original model, no physical qualification",
+          "scenarioRef": "C07_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "rendered": false,
+        "routeContinuity": {
+          "arriveFrom": "C06",
+          "departTo": "dc-return"
+        }
+      },
+      "id": "c07-01",
+      "title": {
+        "en": "Follow power from source to load",
+        "zh-TW": "沿供電路線追到負載",
+        "ja": "電源から負荷までたどる",
+        "ko": "전원에서 부하까지 추적",
+        "zh-CN": "沿供电路线追到负载"
+      },
+      "shortTitle": {
+        "en": "Follow power from source to load",
+        "zh-TW": "沿供電路線追到負載",
+        "ja": "電源から負荷までたどる",
+        "ko": "전원에서 부하까지 추적",
+        "zh-CN": "沿供电路线追到负载"
+      },
+      "text": {
+        "zh-TW": "俯瞰封裝供電網路，再沿核心供電與共用回流下降。C06檢查訊號品質之後，C07把電壓損失、去耦響應與接點電流串起來。同一個原創電路將說明，為何暫態看似改善，設計仍可能必須暫緩放行。所有元件值與界線都是明示教學假設，不是抽取硬體或供應商核准設計。",
+        "zh-CN": "俯瞰封装供电网络，再沿核心供电与共用回流下降。C06检查信号品质之后，C07把电压损失、去耦响应与接点电流串起来。同一个原创电路将说明，为何瞬态看似改善，设计仍可能必须暂缓放行。所有器件值与界线都是明示教学假设，不是提取硬件或供应商核准设计。",
+        "en": "Fly over a package power network, then descend along its core supply and shared return. C07 connects voltage loss, decoupling response and contact current after C06 examined signal quality. The same original circuit will explain why a better-looking transient can still leave the design on hold. All component values and limits are declared teaching assumptions, not extracted hardware or a supplier-approved design.",
+        "ja": "パッケージ電源網を上空から眺め、コア給電と共通帰路に沿って降下します。信号品質を調べたC06に続き、C07では電圧損失、デカップリング応答、接点電流をつなげます。同じ独自回路で、過渡波形が改善しても設計が保留になる理由を説明します。部品値と限度はすべて明示した教材の仮定であり、実物からの抽出や供給元の承認済み設計ではありません。",
+        "ko": "패키지 전원망을 위에서 내려다본 뒤 코어 공급과 공통 귀환 경로를 따라 내려갑니다. C06에서 신호 품질을 확인한 데 이어 C07에서는 전압 손실, 디커플링 응답과 접점 전류를 연결합니다. 같은 독창적 회로로 과도 파형이 좋아 보여도 설계가 보류될 수 있는 이유를 설명합니다. 부품 값과 한계는 모두 명시한 교육 가정이며 실제 하드웨어 추출값이나 공급사가 승인한 설계가 아닙니다."
+      }
+    },
+    {
+      "key": "dc-return",
+      "start": 30,
+      "end": 60,
+      "sourceIds": [
+        "ti-sprac76h"
+      ],
+      "originalExample": true,
+      "visual": {
+        "station": "return-corridor",
+        "subchapter": 2,
+        "shot": "follow-shared-io-return-contribution",
+        "diagram": {
+          "type": "lumped-pdn-circuit-teaching-reconstruction",
+          "focus": "8A×2mOhm +10A×3mOhm =46mV",
+          "scenarioRef": "C07_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "rendered": false,
+        "routeContinuity": {
+          "arriveFrom": "mission",
+          "departTo": "budget-accounting"
+        }
+      },
+      "id": "c07-02",
+      "title": {
+        "en": "Count shared-return loss",
+        "zh-TW": "把共用回流壓降算進來",
+        "ja": "共通帰路の電圧降下を数える",
+        "ko": "공통 귀환 전압 강하 계산",
+        "zh-CN": "把共用回流压降算进来"
+      },
+      "shortTitle": {
+        "en": "Count shared-return loss",
+        "zh-TW": "把共用回流壓降算進來",
+        "ja": "共通帰路の電圧降下を数える",
+        "ko": "공통 귀환 전압 강하 계산",
+        "zh-CN": "把共用回流压降算进来"
+      },
+      "text": {
+        "zh-TW": "先讓核心八安培與輸入輸出兩安培，共用十安培回流。核心路徑兩毫歐姆損失十六毫伏特，共用回流三毫歐姆則損失三十。合計四十六毫伏特，若只計正向路徑，就會漏掉本例大部分損失。持續顯示電源兩端的參考點，因為供電電壓始終是相對回流參考而量測。",
+        "zh-CN": "先让核心八安培与输入输出两安培，共用十安培回流。核心路径两毫欧姆损失十六毫伏特，共用回流三毫欧姆则损失三十。合计四十六毫伏特，若只计正向路径，就会漏掉本例大部分损失。持续显示电源两端的参考点，因为供电电压始终是相对回流参考而量测。",
+        "en": "Begin with eight core amperes and two I O amperes, sharing a ten-ampere return. Two milliohms in the core path loses sixteen millivolts, and three milliohms in the shared return loses thirty. The total is forty-six millivolts; counting only the positive path would miss most of this example loss. Keep both rail reference points visible, because supply voltage is always measured against a return reference.",
+        "ja": "コア8アンペアと入出力2アンペアから始め、10アンペアの帰路を共有します。コア側の2ミリオームで16ミリボルト、共通帰路の3ミリオームで30ミリボルトを失います。合計は46ミリボルトであり、正側経路だけを数えると、この例の損失の大半を見落とします。電源電圧は常に帰路を基準に測るため、両方の基準点を画面に残します。",
+        "ko": "코어 8암페어와 입출력 2암페어로 시작해 10암페어 귀환 경로를 공유합니다. 코어 경로 2밀리옴은 16밀리볼트, 공통 귀환 경로 3밀리옴은 30밀리볼트의 손실을 만듭니다. 합계는 46밀리볼트이며 양극 경로만 계산하면 이 예제 손실의 대부분을 빠뜨립니다. 전원 전압은 항상 귀환을 기준으로 측정하므로 두 기준점을 화면에 유지합니다."
+      }
+    },
+    {
+      "key": "budget-accounting",
+      "start": 60,
+      "end": 90,
+      "sourceIds": [
+        "mps-impedance-mask"
+      ],
+      "originalExample": true,
+      "visual": {
+        "station": "budget-board",
+        "subchapter": 3,
+        "shot": "keep-baseline-and-increment-distinct",
+        "diagram": {
+          "type": "lumped-pdn-circuit-teaching-reconstruction",
+          "focus": "40=20DC+15event+5reserve;20+waveform, not24.5+waveform",
+          "scenarioRef": "C07_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "rendered": false,
+        "routeContinuity": {
+          "arriveFrom": "dc-return",
+          "departTo": "rlc-model"
+        }
+      },
+      "id": "c07-03",
+      "title": {
+        "en": "Separate baseline from incremental droop",
+        "zh-TW": "分開基準與增量壓降",
+        "ja": "基準と増分電圧降下を分ける",
+        "ko": "기준 강하와 증분 강하 구분",
+        "zh-CN": "分开基准与增量压降"
+      },
+      "shortTitle": {
+        "en": "Separate baseline from incremental droop",
+        "zh-TW": "分開基準與增量壓降",
+        "ja": "基準と増分電圧降下を分ける",
+        "ko": "기준 강하와 증분 강하 구분",
+        "zh-CN": "分开基准与增量压降"
+      },
+      "text": {
+        "zh-TW": "假設修訂後正向路徑一點二五毫歐姆、回流一毫歐姆，基準損失為二十毫伏特。另分配十五毫伏特給兩安培事件，再保留五毫伏特餘裕。事件額度除以電流變動，得到七點五毫歐姆阻抗篩選值。本例暫態是增量，因此峰值要加在二十毫伏特基準上，最終較高電流的損失早已包含在波形內。",
+        "zh-CN": "假设修订后正向路径一点二五毫欧姆、回流一毫欧姆，基准损失为二十毫伏特。另分配十五毫伏特给两安培事件，再保留五毫伏特余裕。事件额度除以电流变动，得到七点五毫欧姆阻抗筛选值。本例瞬态是增量，因此峰值要加在二十毫伏特基准上，最终较高电流的损失早已包含在波形内。",
+        "en": "Assume a revised positive path of one point two five milliohms and a one-milliohm return, giving a twenty-millivolt baseline loss. Allocate another fifteen millivolts to a two-ampere event and leave five millivolts in reserve. The event allocation divided by its current change gives a seven-point-five-milliohm impedance screen. Our transient is incremental, so add its peak to the twenty-millivolt baseline; its final higher-current loss is already included.",
+        "ja": "改訂案で正側1.25ミリオーム、帰路1ミリオームを仮定すると、基準損失は20ミリボルトです。2アンペアの事象にさらに15ミリボルトを割り当て、5ミリボルトの予備を残します。事象の電圧枠を電流変化で割ると、インピーダンスの基準は7.5ミリオームになります。過渡波形は増分なので、そのピークは20ミリボルトの基準に加え、最終高電流の追加損失はすでに波形に含まれています。",
+        "ko": "개선안의 양극 경로를 1.25밀리옴, 귀환을 1밀리옴으로 가정하면 기준 손실은 20밀리볼트입니다. 2암페어 사건에 15밀리볼트를 더 할당하고 5밀리볼트의 예비 여유를 남깁니다. 사건 전압 예산을 전류 변화로 나누면 임피던스 점검 기준은 7.5밀리옴입니다. 과도 파형은 증분이므로 피크를 20밀리볼트 기준에 더하며 최종 고전류의 추가 손실은 이미 파형에 포함되어 있습니다."
+      }
+    },
+    {
+      "key": "rlc-model",
+      "start": 90,
+      "end": 120,
+      "sourceIds": [
+        "altera-an574"
+      ],
+      "originalExample": true,
+      "visual": {
+        "station": "equivalent-circuit",
+        "subchapter": 4,
+        "shot": "trace-feeder-and-local-bank-branches",
+        "diagram": {
+          "type": "lumped-pdn-circuit-teaching-reconstruction",
+          "focus": "Rs2.25mOhm; source seriesR/L parallel with local seriesR/L/C",
+          "scenarioRef": "C07_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "rendered": false,
+        "routeContinuity": {
+          "arriveFrom": "budget-accounting",
+          "departTo": "placement-only"
+        }
+      },
+      "id": "c07-04",
+      "title": {
+        "en": "Build one consistent equivalent circuit",
+        "zh-TW": "建立一致的等效電路",
+        "ja": "一貫した等価回路を組む",
+        "ko": "일관된 등가 회로 구성",
+        "zh-CN": "建立一致的等效电路"
+      },
+      "shortTitle": {
+        "en": "Build one consistent equivalent circuit",
+        "zh-TW": "建立一致的等效電路",
+        "ja": "一貫した等価回路を組む",
+        "ko": "일관된 등가 회로 구성",
+        "zh-CN": "建立一致的等效电路"
+      },
+      "text": {
+        "zh-TW": "用饋線電阻與電感連到負載，旁邊另接包含串聯電阻、電感及電容的支路。主要電容組使用十微法有效電容與五毫歐姆電阻。讓電流在二十奈秒內增加兩安培，不使用未定義的瞬間跳變。源端回流迴路與完整電容迴路都重要，單憑電容畫得近，不能決定任何一個電感。",
+        "zh-CN": "用馈线电阻与电感连到负载，旁边另接包含串联电阻、电感及电容的支路。主要电容组使用十微法有效电容与五毫欧姆电阻。让电流在二十纳秒内增加两安培，不使用未定义的瞬间跳变。源端回流回路与完整电容回路都重要，单凭电容画得近，不能决定任何一个电感。",
+        "en": "Connect a feeder resistance and inductance to the load, with a separate series-resistance, inductance and capacitor branch beside it. The main capacitor bank has ten microfarads of effective capacitance and five milliohms of resistance. Drive a two-ampere increase over twenty nanoseconds, rather than an undefined instantaneous jump. Both the source-return loop and complete capacitor loop matter; a nearby capacitor picture alone does not determine either inductance.",
+        "ja": "給電側の抵抗とインダクタンスを負荷へつなぎ、その隣に直列抵抗、インダクタンス、コンデンサーの枝路を置きます。主なコンデンサー群は実効容量10マイクロファラド、抵抗5ミリオームです。曖昧な瞬時ジャンプではなく、20ナノ秒かけて2アンペアを増やします。電源と帰路のループもコンデンサーの全ループも重要で、近くに描いたコンデンサーだけでは、どちらのインダクタンスも決まりません。",
+        "ko": "급전 저항과 인덕턴스를 부하에 연결하고 그 옆에 직렬 저항, 인덕턴스와 커패시터 분기를 둡니다. 주요 커패시터 뱅크의 유효 정전용량은 10마이크로패럿이고 저항은 5밀리옴입니다. 정의하지 않은 순간 변화 대신 20나노초 동안 2암페어를 증가시킵니다. 전원과 귀환의 루프 및 커패시터 전체 루프가 모두 중요하며 가까이 그린 커패시터만으로 어느 인덕턴스도 결정할 수 없습니다."
+      }
+    },
+    {
+      "key": "placement-only",
+      "start": 120,
+      "end": 150,
+      "sourceIds": [
+        "altera-an574"
+      ],
+      "originalExample": true,
+      "visual": {
+        "station": "placement-bay",
+        "subchapter": 5,
+        "shot": "change-only-capacitor-loop",
+        "diagram": {
+          "type": "lumped-pdn-circuit-teaching-reconstruction",
+          "focus": "Lc2→0.1nH;18.621mV extra,38.621total;15mV allocationFAIL",
+          "scenarioRef": "C07_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "rendered": false,
+        "routeContinuity": {
+          "arriveFrom": "rlc-model",
+          "departTo": "lower-loop"
+        }
+      },
+      "id": "c07-05",
+      "title": {
+        "en": "Test the placement-only change",
+        "zh-TW": "檢查只改去耦位置的結果",
+        "ja": "配置だけを変えた結果を調べる",
+        "ko": "배치만 바꾼 결과 확인",
+        "zh-CN": "检查只改去耦位置的结果"
+      },
+      "shortTitle": {
+        "en": "Test the placement-only change",
+        "zh-TW": "檢查只改去耦位置的結果",
+        "ja": "配置だけを変えた結果を調べる",
+        "ko": "배치만 바꾼 결과 확인",
+        "zh-CN": "检查只改去耦位置的结果"
+      },
+      "text": {
+        "zh-TW": "饋線一奈亨、電容迴路兩奈亨時，額外峰值下陷約七十毫伏特。只把電容迴路降為零點一奈亨，峰值就降到約十八點六二。加上基準後，第二個總值約三十八點六二毫伏特，低於四十毫伏特上限。十八點六二毫伏特的增量超過獨立的十五毫伏特事件額度，因此這項改變尚未保住預留餘裕。",
+        "zh-CN": "馈线一纳亨、电容回路两纳亨时，额外峰值下陷约七十毫伏特。只把电容回路降为零点一纳亨，峰值就降到约十八点六二。加上基准后，第二个总值约三十八点六二毫伏特，低于四十毫伏特上限。十八点六二毫伏特的增量超过独立的十五毫伏特事件额度，因此这项改变尚未保住预留余量。",
+        "en": "With a one-nanohenry feeder and two-nanohenry capacitor loop, the extra peak droop is about seventy millivolts. Reducing only the capacitor loop to one tenth of a nanohenry lowers that peak to about eighteen point six two. Including baseline, the second total is about thirty-eight point six two millivolts, below the forty-millivolt ceiling. The eighteen-point-six-two-millivolt increment exceeds the separate fifteen-millivolt event allocation, so this change has not preserved the reserved margin.",
+        "ja": "給電線1ナノヘンリー、コンデンサーループ2ナノヘンリーでは、追加ピーク電圧低下は約70ミリボルトです。コンデンサーループだけを0.1ナノヘンリーにすると、ピークは約18.62まで下がります。基準を含めた二つ目の合計は約38.62ミリボルトで、40ミリボルト上限より小さくなります。18.62ミリボルトの増分は別の15ミリボルト事象枠を超えるため、この変更では予備余裕を守れていません。",
+        "ko": "급전선 1나노헨리와 커패시터 루프 2나노헨리에서는 추가 피크 강하가 약 70밀리볼트입니다. 커패시터 루프만 0.1나노헨리로 낮추면 피크는 약 18.62까지 줄어듭니다. 기준을 포함한 두 번째 총값은 약 38.62밀리볼트로 40밀리볼트 상한보다 작습니다. 18.62밀리볼트의 증분은 별도의 사건 예산 15밀리볼트를 초과하므로 이 변경은 예비 여유를 지키지 못했습니다."
+      }
+    },
+    {
+      "key": "lower-loop",
+      "start": 150,
+      "end": 180,
+      "sourceIds": [
+        "altera-an574"
+      ],
+      "originalExample": true,
+      "visual": {
+        "station": "candidate-bay",
+        "subchapter": 6,
+        "shot": "reduce-source-and-bank-loop-targets",
+        "diagram": {
+          "type": "lumped-pdn-circuit-teaching-reconstruction",
+          "focus": "Ls0.5nH,Lc0.05nH;13.687mV extraPASS only selected event",
+          "scenarioRef": "C07_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "rendered": false,
+        "routeContinuity": {
+          "arriveFrom": "placement-only",
+          "departTo": "frequency-mask"
+        }
+      },
+      "id": "c07-06",
+      "title": {
+        "en": "Evaluate the lower-loop candidate",
+        "zh-TW": "評估較低迴路電感候選",
+        "ja": "低ループインダクタンス案を評価",
+        "ko": "낮은 루프 인덕턴스 후보 평가",
+        "zh-CN": "评估较低回路电感候选"
+      },
+      "shortTitle": {
+        "en": "Evaluate the lower-loop candidate",
+        "zh-TW": "評估較低迴路電感候選",
+        "ja": "低ループインダクタンス案を評価",
+        "ko": "낮은 루프 인덕턴스 후보 평가",
+        "zh-CN": "评估较低回路电感候选"
+      },
+      "text": {
+        "zh-TW": "假設饋線零點五奈亨、整組電容迴路五十皮亨，有效電容保持相同。額外峰值成為十三點六九毫伏特，通過指定的事件篩選。可是把有效電容降為五微法，峰值會升到約十五點二零，超過這個額度。這些受控比較是在提出佈局與元件證據需求，並未證明現成電容或實際抽取的封裝。",
+        "zh-CN": "假设馈线零点五纳亨、整组电容回路五十皮亨，有效电容保持相同。额外峰值成为十三点六九毫伏特，通过指定的事件筛选。可是把有效电容降为五微法，峰值会升到约十五点二零，超过这个额度。这些受控比较是在提出布局与器件证据需求，并未证明现成电容或实际提取的封装。",
+        "en": "Assume a half-nanohenry feeder and a fifty-picohenry aggregate capacitor loop, keeping the same effective capacitance. The extra peak becomes thirteen point six nine millivolts, passing the specified event screen. However, reducing effective capacitance to five microfarads raises the peak to roughly fifteen point two zero and fails that allocation. These controlled comparisons request layout and component evidence; they do not prove an available capacitor or a physically extracted package.",
+        "ja": "同じ実効容量を保ち、給電線0.5ナノヘンリー、コンデンサー群全体のループ50ピコヘンリーを仮定します。追加ピークは13.69ミリボルトとなり、指定した事象基準を満たします。しかし実効容量を5マイクロファラドへ減らすと、ピークは約15.20に増え、その枠を超えます。この条件をそろえた比較は配置と部品の根拠を求めるもので、市販部品や実パッケージの抽出を証明するものではありません。",
+        "ko": "같은 유효 정전용량을 유지하고 급전선 0.5나노헨리와 전체 커패시터 뱅크 루프 50피코헨리를 가정합니다. 추가 피크는 13.69밀리볼트가 되어 지정한 사건 기준을 통과합니다. 하지만 유효 정전용량을 5마이크로패럿으로 줄이면 피크가 약 15.20으로 증가해 예산을 넘습니다. 이 조건 통제 비교는 배치와 부품의 근거를 요구하는 것이며 시판 부품이나 실제 패키지 추출을 증명하지 않습니다."
+      }
+    },
+    {
+      "key": "frequency-mask",
+      "start": 180,
+      "end": 210,
+      "sourceIds": [
+        "mps-impedance-mask"
+      ],
+      "originalExample": true,
+      "visual": {
+        "station": "mask-theatre",
+        "subchapter": 7,
+        "shot": "retain-failing-high-frequency-region",
+        "diagram": {
+          "type": "lumped-pdn-circuit-teaching-reconstruction",
+          "focus": "3001samples1kHz–100MHz;lowerloop8.247mOhm near2.222MHz,28.784mOhm at100MHz;allFAIL",
+          "scenarioRef": "C07_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "rendered": false,
+        "routeContinuity": {
+          "arriveFrom": "lower-loop",
+          "departTo": "overcurrent"
+        }
+      },
+      "id": "c07-07",
+      "title": {
+        "en": "Check the full declared frequency screen",
+        "zh-TW": "檢查完整宣告頻段",
+        "ja": "宣言した全周波数範囲を確認",
+        "ko": "선언한 전체 주파수 범위 확인",
+        "zh-CN": "检查完整宣告频段"
+      },
+      "shortTitle": {
+        "en": "Check the full declared frequency screen",
+        "zh-TW": "檢查完整宣告頻段",
+        "ja": "宣言した全周波数範囲を確認",
+        "ko": "선언한 전체 주파수 범위 확인",
+        "zh-CN": "检查完整宣告频段"
+      },
+      "text": {
+        "zh-TW": "接著用同一電路計算阻抗，不只判斷一條時間波形。較低迴路電感候選在約二點二二百萬赫附近達八點二五毫歐姆，已超過七點五篩選值。在一億赫時約為二十八點七八毫歐姆，五個案例在這裡全部失敗。因此單一宣告脈衝通過仍不足夠，三千零一個頻率取樣也不能證明每個連續頻率的極值。",
+        "zh-CN": "接着用同一电路计算阻抗，不只判断一条时间波形。较低回路电感候选在约二点二二百万赫附近达八点二五毫欧姆，已超过七点五筛选值。在一亿赫时约为二十八点七八毫欧姆，五个案例在这里全部失败。因此单一宣告脉冲通过仍不足够，三千零一个频率采样也不能证明每个连续频率的极值。",
+        "en": "Now calculate impedance from the same circuit instead of judging only one time waveform. The lower-loop candidate reaches about eight point two five milliohms near two point two two megahertz, already above the seven-point-five screen. It reaches roughly twenty-eight point seven eight milliohms at one hundred megahertz, where all five cases fail. Passing one declared pulse is therefore insufficient, and the three thousand one frequency samples do not prove every continuous-frequency extreme.",
+        "ja": "時間波形一つだけを判断せず、同じ回路からインピーダンスを計算します。低ループ候補は約2.22メガヘルツで約8.25ミリオームとなり、すでに7.5の基準を超えます。100メガヘルツでは約28.78ミリオームで、五つのケースはすべてその点で不合格です。宣言したパルス一つの合格では不十分で、3001個の周波数標本も連続周波数のすべての極値を証明しません。",
+        "ko": "시간 파형 하나만 판단하지 말고 같은 회로에서 임피던스를 계산합니다. 낮은 루프 후보는 약 2.22메가헤르츠에서 약 8.25밀리옴으로 이미 7.5 기준을 초과합니다. 100메가헤르츠에서는 약 28.78밀리옴이며 다섯 사례가 모두 그 지점에서 불합격입니다. 선언한 펄스 하나의 통과만으로는 부족하며 3001개 주파수 샘플도 연속 주파수의 모든 극값을 증명하지 못합니다."
+      }
+    },
+    {
+      "key": "overcurrent",
+      "start": 210,
+      "end": 240,
+      "sourceIds": [
+        "ti-sprac76h"
+      ],
+      "originalExample": true,
+      "visual": {
+        "station": "current-gate",
+        "subchapter": 8,
+        "shot": "check-high-steady-current-per-contact",
+        "diagram": {
+          "type": "lumped-pdn-circuit-teaching-reconstruction",
+          "focus": "CORE10/8=1.25>1.2A FAIL;VSS12/8=1.5 no margin;IO2/4=.5<.7",
+          "scenarioRef": "C07_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "rendered": false,
+        "routeContinuity": {
+          "arriveFrom": "frequency-mask",
+          "departTo": "unequal-sharing"
+        }
+      },
+      "id": "c07-08",
+      "title": {
+        "en": "Check each contact at high steady load",
+        "zh-TW": "檢查高負載穩態接點電流",
+        "ja": "高負荷定常時の接点電流を確認",
+        "ko": "고부하 정상 상태 접점 전류 확인",
+        "zh-CN": "检查高负载稳态接点电流"
+      },
+      "shortTitle": {
+        "en": "Check each contact at high steady load",
+        "zh-TW": "檢查高負載穩態接點電流",
+        "ja": "高負荷定常時の接点電流を確認",
+        "ko": "고부하 정상 상태 접점 전류 확인",
+        "zh-CN": "检查高负载稳态接点电流"
+      },
+      "text": {
+        "zh-TW": "保留C04的八個核心與八個回流接點，沒有重新分配保留或禁用位置。核心穩態十安培平均分流後，每個接點一點二五安培，超過沿用的一點二教學界線。回流十二安培讓每個回流接點恰好達一點五門檻，沒有餘裕。這些是獨立的穩態接點檢查，所以更好的暫態波形無法解除原有接點過流。",
+        "zh-CN": "保留C04的八个核心与八个回流接点，没有重新分配保留或禁用位置。核心稳态十安培平均分流后，每个接点一点二五安培，超过沿用的一点二教学界线。回流十二安培让每个回流接点恰好达一点五门槛，没有余裕。这些是独立的稳态接点检查，所以更好的瞬态波形无法解除原有接点过流。",
+        "en": "Keep the C04 map with eight core contacts and eight return contacts; no reserved or forbidden site has been reassigned. At ten steady core amperes, equal sharing gives one point two five amperes per contact, above the inherited one-point-two teaching limit. Twelve return amperes put each return contact exactly at its one-point-five threshold with no margin. These are separate steady-state contact checks, so a better transient waveform cannot clear the unchanged contact overload.",
+        "ja": "C04のコア8接点と帰路8接点を維持し、予約位置や禁止位置は割り当て直していません。コア定常電流10アンペアを均等に分けると各1.25アンペアとなり、引き継いだ教材上の1.2限度を超えます。帰路12アンペアでは各接点がちょうど1.5の境界に達し、余裕がありません。これらは別の定常接点検査なので、過渡波形が良くなっても、変更していない接点の過負荷は解消しません。",
+        "ko": "C04의 코어 접점 8개와 귀환 접점 8개를 유지하며 예약 위치나 금지 위치를 재배정하지 않았습니다. 코어 정상 전류 10암페어를 균등 분배하면 각 1.25암페어로 앞서 정한 교육용 한계 1.2를 초과합니다. 귀환 12암페어에서는 각 접점이 정확히 1.5 문턱에 도달해 여유가 없습니다. 이는 별도의 정상 상태 접점 점검이므로 과도 파형이 개선되어도 변경하지 않은 접점의 과부하는 해결되지 않습니다."
+      }
+    },
+    {
+      "key": "unequal-sharing",
+      "start": 240,
+      "end": 270,
+      "sourceIds": [
+        "ti-sprac76h"
+      ],
+      "originalExample": true,
+      "visual": {
+        "station": "parallel-paths",
+        "subchapter": 9,
+        "shot": "solve-conductance-sharing",
+        "diagram": {
+          "type": "lumped-pdn-circuit-teaching-reconstruction",
+          "focus": "1×4mOhm+7×8mOhm at10A→20/9A and10/9A;separate exercise",
+          "scenarioRef": "C07_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "rendered": false,
+        "routeContinuity": {
+          "arriveFrom": "overcurrent",
+          "departTo": "handoff"
+        }
+      },
+      "id": "c07-09",
+      "title": {
+        "en": "Solve unequal current sharing",
+        "zh-TW": "解出不平均的電流分配",
+        "ja": "不均等な電流分担を解く",
+        "ko": "불균등 전류 분배 계산",
+        "zh-CN": "解出不平均的电流分配"
+      },
+      "shortTitle": {
+        "en": "Solve unequal current sharing",
+        "zh-TW": "解出不平均的電流分配",
+        "ja": "不均等な電流分担を解く",
+        "ko": "불균등 전류 분배 계산",
+        "zh-CN": "解出不平均的电流分配"
+      },
+      "text": {
+        "zh-TW": "平均分流也是必須挑戰的假設，讓一條四毫歐姆支路與七條八毫歐姆支路並聯。兩個理想節點間總電流十安培時，低電阻支路約流二點二二安培，其他各流一點一一。若假設面積為零點零一平方毫米，較大的電流對應平均每平方毫米約二百二十二安培。平均密度不是局部擁擠計算或可靠度額定值，仍需要幾何、熱與材料證據。",
+        "zh-CN": "平均分流也是必须挑战的假设，让一条四毫欧姆支路与七条八毫欧姆支路并联。两个理想节点间总电流十安培时，低电阻支路约流二点二二安培，其他各流一点一一。若假设面积为零点零一平方毫米，较大的电流对应平均每平方毫米约二百二十二安培。平均密度不是局部拥挤计算或可靠度额定值，仍需要几何、热与材料证据。",
+        "en": "Equal sharing is another assumption to challenge: place one four-milliohm branch beside seven eight-milliohm branches. With ten amperes between two ideal nodes, the low-resistance branch carries about two point two two amperes, while each other carries one point one one. For an invented one-hundredth-square-millimetre area, that larger current averages about two hundred twenty-two amperes per square millimetre. Average density is not a local crowding calculation or a reliability rating; geometry, heat and material evidence remain necessary.",
+        "ja": "均等分流の仮定にも問いを投げ、4ミリオームの枝路一つと8ミリオームの枝路七つを並列に置きます。二つの理想ノード間の合計10アンペアに対し、低抵抗枝路は約2.22アンペア、他は各1.11アンペアを流します。面積を0.01平方ミリメートルと仮定すると、大きい電流の平均密度は1平方ミリメートル当たり約222アンペアです。平均密度は局所電流集中の計算でも信頼性の定格でもなく、形状、熱、材料の根拠が引き続き必要です。",
+        "ko": "균등 분배 가정에도 질문을 던져 4밀리옴 분기 하나와 8밀리옴 분기 일곱 개를 병렬로 둡니다. 두 이상 노드 사이 총전류가 10암페어이면 낮은 저항 분기는 약 2.22암페어, 나머지는 각각 1.11암페어를 흘립니다. 면적을 0.01제곱밀리미터로 가정하면 큰 전류의 평균 밀도는 제곱밀리미터당 약 222암페어입니다. 평균 밀도는 국부 전류 집중 계산이나 신뢰성 정격이 아니며 형상, 열과 재료의 근거가 여전히 필요합니다."
+      }
+    },
+    {
+      "key": "handoff",
+      "start": 270,
+      "end": 300,
+      "sourceIds": [
+        "ti-sprac76h"
+      ],
+      "originalExample": true,
+      "visual": {
+        "station": "release-gate",
+        "subchapter": 10,
+        "shot": "deliver-reproducible-evidence-with-line-card",
+        "diagram": {
+          "type": "lumped-pdn-circuit-teaching-reconstruction",
+          "focus": "HOLD;ports,states,models,waveforms,contact identities and unresolved evidence toC08",
+          "scenarioRef": "C07_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "rendered": false,
+        "routeContinuity": {
+          "arriveFrom": "unequal-sharing",
+          "departTo": "C08"
+        }
+      },
+      "id": "c07-10",
+      "title": {
+        "en": "Release an evidence package, not a claim",
+        "zh-TW": "交付可追溯的證據包",
+        "ja": "追跡できる根拠一式を渡す",
+        "ko": "추적 가능한 근거 묶음 인계",
+        "zh-CN": "交付可追溯的证据包"
+      },
+      "shortTitle": {
+        "en": "Release an evidence package, not a claim",
+        "zh-TW": "交付可追溯的證據包",
+        "ja": "追跡できる根拠一式を渡す",
+        "ko": "추적 가능한 근거 묶음 인계",
+        "zh-CN": "交付可追溯的证据包"
+      },
+      "text": {
+        "zh-TW": "維持暫緩放行，因為接點過流與頻域篩選失敗仍未解決。把參考端點、負載波形、有效元件假設、分流結果與可重算數值檔一起交付。未來幾何變更需經核准連線、模型抽取、熱審查與可比較的量測，才能從教材走向真實設計決定。請接續學院深入課程與畫面的官方LINE連結，帶著失敗清單前進，而不宣告缺乏證據的合格。",
+        "zh-CN": "维持暂缓放行，因为接点过流与频域筛选失败仍未解决。把参考端点、负载波形、有效器件假设、分流结果与可重算数值文件一起交付。未来几何变更需经核准连线、模型提取、热审查与可比较的量测，才能从教材走向真实设计决定。请接续学院深入课程与画面的官方LINE链接，带着失败清单前进，而不宣告缺乏证据的合格。",
+        "en": "Keep the release decision on hold: the contact overload and frequency-screen failures remain unresolved. Deliver the reference ports, load waveform, effective component assumptions, current-sharing results and reproducible numerical files together. Future geometry changes need approved connectivity, extraction, thermal review and comparable measurements before this lesson becomes a real design decision. Continue with the detailed academy lesson and the official LINE link on screen, carrying the failure list forward rather than declaring an unsupported pass.",
+        "ja": "接点過負荷と周波数基準の不合格が未解決なので、判定を保留に保ちます。基準端子、負荷波形、実効部品の仮定、分流結果、再計算可能な数値ファイルを一緒に渡します。今後の形状変更には承認済み接続、抽出、熱評価、比較可能な測定が必要で、それを経て初めて教材を実設計の判断へつなげられます。学院の詳しい授業と画面の公式LINEリンクへ進み、根拠のない合格を宣言せず、未解決項目を引き継いでください。",
+        "ko": "접점 과부하와 주파수 기준 실패가 해결되지 않았으므로 승인 판단을 보류합니다. 기준 단자, 부하 파형, 유효 부품 가정, 전류 분배 결과와 재계산 가능한 수치 파일을 함께 전달합니다. 향후 형상 변경에는 승인된 연결, 추출, 열 검토와 비교 가능한 측정이 필요하며 그 뒤에야 이 수업을 실제 설계 판단에 연결할 수 있습니다. 학원의 상세 강의와 화면의 공식 LINE 링크로 이어 가며 근거 없는 합격을 선언하지 말고 미해결 항목을 함께 가져가세요."
+      }
+    }
+  ],
+  "analyticArtifacts": {
+    "relativeTo": "C07 production root; reviewed-draft is a review copy",
+    "directory": "analytic-data/",
+    "generator": "derive-c07-pdn-v35.py",
+    "validation": "ANALYTIC_MODEL_VALIDATION_C07_V35.json",
+    "independentReview": "INDEPENDENT_ANALYTIC_REVIEW_C07_V35.json",
+    "source": "Same declared lumped circuit; independent matrix-exponential review of existing data. No measured hardware."
+  },
+  "productionContract": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "totalFrames": 7200,
+    "narration": "Five separately measured language speech tracks; authored units are not measured speech timing.",
+    "subtitles": "Each selected-language measured PCM sentence controls its text and authored English meaning; no English timeline union.",
+    "endCard": {
+      "url": "https://line.me/R/ti/p/%40530pgchc",
+      "startSeconds": 290,
+      "endSeconds": 300
+    },
+    "generated": false
+  },
+  "distribution": {
+    "shortFilm": "Only verified media enters publication workflow",
+    "longFilm": "No unverified video IDs or playback URLs",
+    "youtubeId": null
+  },
+  "contentReview": {
+    "status": "PASS",
+    "report": "review-tools/INDEPENDENT_SCRIPT_REVIEW_20261209.json",
+    "reviewedDraftSha256": "1c6a7022321e70d0127f1a64a131ba0835a8e399317d9e4b172b383d7a7c6362",
+    "chapterTextSha256": "e97ebe2b1c5f6748458dda90a17c2f2c470cafa0f8cc8e0e3bb2478ae31b9a9f",
+    "humanNativeEngineerCertified": false
+  }
+}

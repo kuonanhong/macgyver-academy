@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.755
+패키지 전원망을 위에서 내려다본 뒤 코어 공급과 공통 귀환 경로를 따라 내려갑니다.
+Fly over a package power network, then descend along its core supply and shared return.
+
+2
+00:00:06.755 --> 00:00:15.198
+C06에서 신호 품질을 확인한 데 이어 C07에서는 전압 손실, 디커플링 응답과 접점 전류를 연결합니다.
+C07 connects voltage loss, decoupling response and contact current after C06 examined signal quality.
+
+3
+00:00:15.198 --> 00:00:21.597
+같은 독창적 회로로 과도 파형이 좋아 보여도 설계가 보류될 수 있는 이유를 설명합니다.
+The same original circuit will explain why a better-looking transient can still leave the design on hold.
+
+4
+00:00:21.597 --> 00:00:30.000
+부품 값과 한계는 모두 명시한 교육 가정이며 실제 하드웨어 추출값이나 공급사가 승인한 설계가 아닙니다.
+All component values and limits are declared teaching assumptions, not extracted hardware or a supplier-approved design.
+
+5
+00:00:30.000 --> 00:00:36.675
+코어 8암페어와 입출력 2암페어로 시작해 10암페어 귀환 경로를 공유합니다.
+Begin with eight core amperes and two I O amperes, sharing a ten-ampere return.
+
+6
+00:00:36.675 --> 00:00:45.217
+코어 경로 2밀리옴은 16밀리볼트, 공통 귀환 경로 3밀리옴은 30밀리볼트의 손실을 만듭니다.
+Two milliohms in the core path loses sixteen millivolts, and three milliohms in the shared return loses thirty.
+
+7
+00:00:45.217 --> 00:00:52.247
+합계는 46밀리볼트이며 양극 경로만 계산하면 이 예제 손실의 대부분을 빠뜨립니다.
+The total is forty-six millivolts; counting only the positive path would miss most of this example loss.
+
+8
+00:00:52.247 --> 00:01:00.000
+전원 전압은 항상 귀환을 기준으로 측정하므로 두 기준점을 화면에 유지합니다.
+Keep both rail reference points visible, because supply voltage is always measured against a return reference.
+
+9
+00:01:00.000 --> 00:01:08.145
+개선안의 양극 경로를 1.25밀리옴, 귀환을 1밀리옴으로 가정하면 기준 손실은 20밀리볼트입니다.
+Assume a revised positive path of one point two five milliohms and a one-milliohm return, giving a twenty-millivolt baseline loss.
+
+10
+00:01:08.145 --> 00:01:13.971
+2암페어 사건에 15밀리볼트를 더 할당하고 5밀리볼트의 예비 여유를 남깁니다.
+Allocate another fifteen millivolts to a two-ampere event and leave five millivolts in reserve.
+
+11
+00:01:13.971 --> 00:01:20.231
+사건 전압 예산을 전류 변화로 나누면 임피던스 점검 기준은 7.5밀리옴입니다.
+The event allocation divided by its current change gives a seven-point-five-milliohm impedance screen.
+
+12
+00:01:20.231 --> 00:01:30.000
+과도 파형은 증분이므로 피크를 20밀리볼트 기준에 더하며 최종 고전류의 추가 손실은 이미 파형에 포함되어 있습니다.
+Our transient is incremental, so add its peak to the twenty-millivolt baseline; its final higher-current loss is already included.
+
+13
+00:01:30.000 --> 00:01:38.052
+급전 저항과 인덕턴스를 부하에 연결하고 그 옆에 직렬 저항, 인덕턴스와 커패시터 분기를 둡니다.
+Connect a feeder resistance and inductance to the load, with a separate series-resistance, inductance and capacitor branch beside it.
+
+14
+00:01:38.052 --> 00:01:44.111
+주요 커패시터 뱅크의 유효 정전용량은 10마이크로패럿이고 저항은 5밀리옴입니다.
+The main capacitor bank has ten microfarads of effective capacitance and five milliohms of resistance.
+
+15
+00:01:44.111 --> 00:01:49.607
+정의하지 않은 순간 변화 대신 20나노초 동안 2암페어를 증가시킵니다.
+Drive a two-ampere increase over twenty nanoseconds, rather than an undefined instantaneous jump.
+
+16
+00:01:49.607 --> 00:02:00.000
+전원과 귀환의 루프 및 커패시터 전체 루프가 모두 중요하며 가까이 그린 커패시터만으로 어느 인덕턴스도 결정할 수 없습니다.
+Both the source-return loop and complete capacitor loop matter; a nearby capacitor picture alone does not determine either inductance.
+
+17
+00:02:00.000 --> 00:02:07.469
+급전선 1나노헨리와 커패시터 루프 2나노헨리에서는 추가 피크 강하가 약 70밀리볼트입니다.
+With a one-nanohenry feeder and two-nanohenry capacitor loop, the extra peak droop is about seventy millivolts.
+
+18
+00:02:07.469 --> 00:02:13.774
+커패시터 루프만 0.1나노헨리로 낮추면 피크는 약 18.62까지 줄어듭니다.
+Reducing only the capacitor loop to one tenth of a nanohenry lowers that peak to about eighteen point six two.
+
+19
+00:02:13.774 --> 00:02:20.986
+기준을 포함한 두 번째 총값은 약 38.62밀리볼트로 40밀리볼트 상한보다 작습니다.
+Including baseline, the second total is about thirty-eight point six two millivolts, below the forty-millivolt ceiling.
+
+20
+00:02:20.986 --> 00:02:30.000
+18.62밀리볼트의 증분은 별도의 사건 예산 15밀리볼트를 초과하므로 이 변경은 예비 여유를 지키지 못했습니다.
+The eighteen-point-six-two-millivolt increment exceeds the separate fifteen-millivolt event allocation, so this change has not preserved the reserved margin.
+
+21
+00:02:30.000 --> 00:02:38.705
+같은 유효 정전용량을 유지하고 급전선 0.5나노헨리와 전체 커패시터 뱅크 루프 50피코헨리를 가정합니다.
+Assume a half-nanohenry feeder and a fifty-picohenry aggregate capacitor loop, keeping the same effective capacitance.
+
+22
+00:02:38.705 --> 00:02:44.219
+추가 피크는 13.69밀리볼트가 되어 지정한 사건 기준을 통과합니다.
+The extra peak becomes thirteen point six nine millivolts, passing the specified event screen.
+
+23
+00:02:44.219 --> 00:02:51.555
+하지만 유효 정전용량을 5마이크로패럿으로 줄이면 피크가 약 15.20으로 증가해 예산을 넘습니다.
+However, reducing effective capacitance to five microfarads raises the peak to roughly fifteen point two zero and fails that allocation.
+
+24
+00:02:51.555 --> 00:03:00.000
+이 조건 통제 비교는 배치와 부품의 근거를 요구하는 것이며 시판 부품이나 실제 패키지 추출을 증명하지 않습니다.
+These controlled comparisons request layout and component evidence; they do not prove an available capacitor or a physically extracted package.
+
+25
+00:03:00.000 --> 00:03:05.753
+시간 파형 하나만 판단하지 말고 같은 회로에서 임피던스를 계산합니다.
+Now calculate impedance from the same circuit instead of judging only one time waveform.
+
+26
+00:03:05.753 --> 00:03:13.388
+낮은 루프 후보는 약 2.22메가헤르츠에서 약 8.25밀리옴으로 이미 7.5 기준을 초과합니다.
+The lower-loop candidate reaches about eight point two five milliohms near two point two two megahertz, already above the seven-point-five screen.
+
+27
+00:03:13.388 --> 00:03:20.561
+100메가헤르츠에서는 약 28.78밀리옴이며 다섯 사례가 모두 그 지점에서 불합격입니다.
+It reaches roughly twenty-eight point seven eight milliohms at one hundred megahertz, where all five cases fail.
+
+28
+00:03:20.561 --> 00:03:30.000
+선언한 펄스 하나의 통과만으로는 부족하며 3001개 주파수 샘플도 연속 주파수의 모든 극값을 증명하지 못합니다.
+Passing one declared pulse is therefore insufficient, and the three thousand one frequency samples do not prove every continuous-frequency extreme.
+
+29
+00:03:30.000 --> 00:03:37.955
+C04의 코어 접점 8개와 귀환 접점 8개를 유지하며 예약 위치나 금지 위치를 재배정하지 않았습니다.
+Keep the C04 map with eight core contacts and eight return contacts; no reserved or forbidden site has been reassigned.
+
+30
+00:03:37.955 --> 00:03:45.856
+코어 정상 전류 10암페어를 균등 분배하면 각 1.25암페어로 앞서 정한 교육용 한계 1.2를 초과합니다.
+At ten steady core amperes, equal sharing gives one point two five amperes per contact, above the inherited one-point-two teaching limit.
+
+31
+00:03:45.856 --> 00:03:51.526
+귀환 12암페어에서는 각 접점이 정확히 1.5 문턱에 도달해 여유가 없습니다.
+Twelve return amperes put each return contact exactly at its one-point-five threshold with no margin.
+
+32
+00:03:51.526 --> 00:04:00.000
+이는 별도의 정상 상태 접점 점검이므로 과도 파형이 개선되어도 변경하지 않은 접점의 과부하는 해결되지 않습니다.
+These are separate steady-state contact checks, so a better transient waveform cannot clear the unchanged contact overload.
+
+33
+00:04:00.000 --> 00:04:06.631
+균등 분배 가정에도 질문을 던져 4밀리옴 분기 하나와 8밀리옴 분기 일곱 개를 병렬로 둡니다.
+Equal sharing is another assumption to challenge: place one four-milliohm branch beside seven eight-milliohm branches.
+
+34
+00:04:06.631 --> 00:04:15.001
+두 이상 노드 사이 총전류가 10암페어이면 낮은 저항 분기는 약 2.22암페어, 나머지는 각각 1.11암페어를 흘립니다.
+With ten amperes between two ideal nodes, the low-resistance branch carries about two point two two amperes, while each other carries one point one one.
+
+35
+00:04:15.001 --> 00:04:22.344
+면적을 0.01제곱밀리미터로 가정하면 큰 전류의 평균 밀도는 제곱밀리미터당 약 222암페어입니다.
+For an invented one-hundredth-square-millimetre area, that larger current averages about two hundred twenty-two amperes per square millimetre.
+
+36
+00:04:22.344 --> 00:04:30.000
+평균 밀도는 국부 전류 집중 계산이나 신뢰성 정격이 아니며 형상, 열과 재료의 근거가 여전히 필요합니다.
+Average density is not a local crowding calculation or a reliability rating; geometry, heat and material evidence remain necessary.
+
+37
+00:04:30.000 --> 00:04:35.443
+접점 과부하와 주파수 기준 실패가 해결되지 않았으므로 승인 판단을 보류합니다.
+Keep the release decision on hold: the contact overload and frequency-screen failures remain unresolved.
+
+38
+00:04:35.443 --> 00:04:42.887
+기준 단자, 부하 파형, 유효 부품 가정, 전류 분배 결과와 재계산 가능한 수치 파일을 함께 전달합니다.
+Deliver the reference ports, load waveform, effective component assumptions, current-sharing results and reproducible numerical files together.
+
+39
+00:04:42.887 --> 00:04:52.280
+향후 형상 변경에는 승인된 연결, 추출, 열 검토와 비교 가능한 측정이 필요하며 그 뒤에야 이 수업을 실제 설계 판단에 연결할 수 있습니다.
+Future geometry changes need approved connectivity, extraction, thermal review and comparable measurements before this lesson becomes a real design decision.
+
+40
+00:04:52.280 --> 00:05:00.000
+학원의 상세 강의와 화면의 공식 LINE 링크로 이어 가며 근거 없는 합격을 선언하지 말고 미해결 항목을 함께 가져가세요.
+Continue with the detailed academy lesson and the official LINE link on screen, carrying the failure list forward rather than declaring an unsupported pass.

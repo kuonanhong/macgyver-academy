@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.509
+Fly over a package power network, then descend along its core supply and shared return.
+
+2
+00:00:06.509 --> 00:00:15.429
+C07 connects voltage loss, decoupling response and contact current after C06 examined signal quality.
+
+3
+00:00:15.429 --> 00:00:21.671
+The same original circuit will explain why a better-looking transient can still leave the design on hold.
+
+4
+00:00:21.671 --> 00:00:30.000
+All component values and limits are declared teaching assumptions, not extracted hardware or a supplier-approved design.
+
+5
+00:00:30.000 --> 00:00:36.031
+Begin with eight core amperes and two I O amperes, sharing a ten-ampere return.
+
+6
+00:00:36.031 --> 00:00:43.489
+Two milliohms in the core path loses sixteen millivolts, and three milliohms in the shared return loses thirty.
+
+7
+00:00:43.489 --> 00:00:50.763
+The total is forty-six millivolts; counting only the positive path would miss most of this example loss.
+
+8
+00:00:50.763 --> 00:01:00.000
+Keep both rail reference points visible, because supply voltage is always measured against a return reference.
+
+9
+00:01:00.000 --> 00:01:08.554
+Assume a revised positive path of one point two five milliohms and a one-milliohm return, giving a twenty-millivolt baseline loss.
+
+10
+00:01:08.554 --> 00:01:14.158
+Allocate another fifteen millivolts to a two-ampere event and leave five millivolts in reserve.
+
+11
+00:01:14.158 --> 00:01:20.241
+The event allocation divided by its current change gives a seven-point-five-milliohm impedance screen.
+
+12
+00:01:20.241 --> 00:01:30.000
+Our transient is incremental, so add its peak to the twenty-millivolt baseline; its final higher-current loss is already included.
+
+13
+00:01:30.000 --> 00:01:38.442
+Connect a feeder resistance and inductance to the load, with a separate series-resistance, inductance and capacitor branch beside it.
+
+14
+00:01:38.442 --> 00:01:44.964
+The main capacitor bank has ten microfarads of effective capacitance and five milliohms of resistance.
+
+15
+00:01:44.964 --> 00:01:51.286
+Drive a two-ampere increase over twenty nanoseconds, rather than an undefined instantaneous jump.
+
+16
+00:01:51.286 --> 00:02:00.000
+Both the source-return loop and complete capacitor loop matter; a nearby capacitor picture alone does not determine either inductance.
+
+17
+00:02:00.000 --> 00:02:07.062
+With a one-nanohenry feeder and two-nanohenry capacitor loop, the extra peak droop is about seventy millivolts.
+
+18
+00:02:07.062 --> 00:02:13.356
+Reducing only the capacitor loop to one tenth of a nanohenry lowers that peak to about eighteen point six two.
+
+19
+00:02:13.356 --> 00:02:20.676
+Including baseline, the second total is about thirty-eight point six two millivolts, below the forty-millivolt ceiling.
+
+20
+00:02:20.676 --> 00:02:30.000
+The eighteen-point-six-two-millivolt increment exceeds the separate fifteen-millivolt event allocation, so this change has not preserved the reserved margin.
+
+21
+00:02:30.000 --> 00:02:37.510
+Assume a half-nanohenry feeder and a fifty-picohenry aggregate capacitor loop, keeping the same effective capacitance.
+
+22
+00:02:37.510 --> 00:02:43.262
+The extra peak becomes thirteen point six nine millivolts, passing the specified event screen.
+
+23
+00:02:43.262 --> 00:02:51.404
+However, reducing effective capacitance to five microfarads raises the peak to roughly fifteen point two zero and fails that allocation.
+
+24
+00:02:51.404 --> 00:03:00.000
+These controlled comparisons request layout and component evidence; they do not prove an available capacitor or a physically extracted package.
+
+25
+00:03:00.000 --> 00:03:05.830
+Now calculate impedance from the same circuit instead of judging only one time waveform.
+
+26
+00:03:05.830 --> 00:03:14.300
+The lower-loop candidate reaches about eight point two five milliohms near two point two two megahertz, already above the seven-point-five screen.
+
+27
+00:03:14.300 --> 00:03:20.947
+It reaches roughly twenty-eight point seven eight milliohms at one hundred megahertz, where all five cases fail.
+
+28
+00:03:20.947 --> 00:03:30.000
+Passing one declared pulse is therefore insufficient, and the three thousand one frequency samples do not prove every continuous-frequency extreme.
+
+29
+00:03:30.000 --> 00:03:37.766
+Keep the C04 map with eight core contacts and eight return contacts; no reserved or forbidden site has been reassigned.
+
+30
+00:03:37.766 --> 00:03:46.264
+At ten steady core amperes, equal sharing gives one point two five amperes per contact, above the inherited one-point-two teaching limit.
+
+31
+00:03:46.264 --> 00:03:52.321
+Twelve return amperes put each return contact exactly at its one-point-five threshold with no margin.
+
+32
+00:03:52.321 --> 00:04:00.000
+These are separate steady-state contact checks, so a better transient waveform cannot clear the unchanged contact overload.
+
+33
+00:04:00.000 --> 00:04:06.483
+Equal sharing is another assumption to challenge: place one four-milliohm branch beside seven eight-milliohm branches.
+
+34
+00:04:06.483 --> 00:04:14.734
+With ten amperes between two ideal nodes, the low-resistance branch carries about two point two two amperes, while each other carries one point one one.
+
+35
+00:04:14.734 --> 00:04:22.045
+For an invented one-hundredth-square-millimetre area, that larger current averages about two hundred twenty-two amperes per square millimetre.
+
+36
+00:04:22.045 --> 00:04:30.000
+Average density is not a local crowding calculation or a reliability rating; geometry, heat and material evidence remain necessary.
+
+37
+00:04:30.000 --> 00:04:35.863
+Keep the release decision on hold: the contact overload and frequency-screen failures remain unresolved.
+
+38
+00:04:35.863 --> 00:04:43.656
+Deliver the reference ports, load waveform, effective component assumptions, current-sharing results and reproducible numerical files together.
+
+39
+00:04:43.656 --> 00:04:52.036
+Future geometry changes need approved connectivity, extraction, thermal review and comparable measurements before this lesson becomes a real design decision.
+
+40
+00:04:52.036 --> 00:05:00.000
+Continue with the detailed academy lesson and the official LINE link on screen, carrying the failure list forward rather than declaring an unsupported pass.

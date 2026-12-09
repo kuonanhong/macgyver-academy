@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.284
+俯瞰封装供电网络，再沿核心供电与共用回流下降。
+Fly over a package power network, then descend along its core supply and shared return.
+
+2
+00:00:05.284 --> 00:00:13.180
+C06检查信号品质之后，C07把电压损失、去耦响应与接点电流串起来。
+C07 connects voltage loss, decoupling response and contact current after C06 examined signal quality.
+
+3
+00:00:13.180 --> 00:00:20.126
+同一个原创电路将说明，为何瞬态看似改善，设计仍可能必须暂缓放行。
+The same original circuit will explain why a better-looking transient can still leave the design on hold.
+
+4
+00:00:20.126 --> 00:00:30.000
+所有器件值与界线都是明示教学假设，不是提取硬件或供应商核准设计。
+All component values and limits are declared teaching assumptions, not extracted hardware or a supplier-approved design.
+
+5
+00:00:30.000 --> 00:00:36.007
+先让核心八安培与输入输出两安培，共用十安培回流。
+Begin with eight core amperes and two I O amperes, sharing a ten-ampere return.
+
+6
+00:00:36.007 --> 00:00:43.210
+核心路径两毫欧姆损失十六毫伏特，共用回流三毫欧姆则损失三十。
+Two milliohms in the core path loses sixteen millivolts, and three milliohms in the shared return loses thirty.
+
+7
+00:00:43.210 --> 00:00:49.994
+合计四十六毫伏特，若只计正向路径，就会漏掉本例大部分损失。
+The total is forty-six millivolts; counting only the positive path would miss most of this example loss.
+
+8
+00:00:49.994 --> 00:01:00.000
+持续显示电源两端的参考点，因为供电电压始终是相对回流参考而量测。
+Keep both rail reference points visible, because supply voltage is always measured against a return reference.
+
+9
+00:01:00.000 --> 00:01:07.645
+假设修订后正向路径一点二五毫欧姆、回流一毫欧姆，基准损失为二十毫伏特。
+Assume a revised positive path of one point two five milliohms and a one-milliohm return, giving a twenty-millivolt baseline loss.
+
+10
+00:01:07.645 --> 00:01:12.879
+另分配十五毫伏特给两安培事件，再保留五毫伏特余裕。
+Allocate another fifteen millivolts to a two-ampere event and leave five millivolts in reserve.
+
+11
+00:01:12.879 --> 00:01:18.059
+事件额度除以电流变动，得到七点五毫欧姆阻抗筛选值。
+The event allocation divided by its current change gives a seven-point-five-milliohm impedance screen.
+
+12
+00:01:18.059 --> 00:01:30.000
+本例瞬态是增量，因此峰值要加在二十毫伏特基准上，最终较高电流的损失早已包含在波形内。
+Our transient is incremental, so add its peak to the twenty-millivolt baseline; its final higher-current loss is already included.
+
+13
+00:01:30.000 --> 00:01:37.966
+用馈线电阻与电感连到负载，旁边另接包含串联电阻、电感及电容的支路。
+Connect a feeder resistance and inductance to the load, with a separate series-resistance, inductance and capacitor branch beside it.
+
+14
+00:01:37.966 --> 00:01:42.905
+主要电容组使用十微法有效电容与五毫欧姆电阻。
+The main capacitor bank has ten microfarads of effective capacitance and five milliohms of resistance.
+
+15
+00:01:42.905 --> 00:01:48.919
+让电流在二十纳秒内增加两安培，不使用未定义的瞬间跳变。
+Drive a two-ampere increase over twenty nanoseconds, rather than an undefined instantaneous jump.
+
+16
+00:01:48.919 --> 00:02:00.000
+源端回流回路与完整电容回路都重要，单凭电容画得近，不能决定任何一个电感。
+Both the source-return loop and complete capacitor loop matter; a nearby capacitor picture alone does not determine either inductance.
+
+17
+00:02:00.000 --> 00:02:06.413
+馈线一纳亨、电容回路两纳亨时，额外峰值下陷约七十毫伏特。
+With a one-nanohenry feeder and two-nanohenry capacitor loop, the extra peak droop is about seventy millivolts.
+
+18
+00:02:06.413 --> 00:02:11.763
+只把电容回路降为零点一纳亨，峰值就降到约十八点六二。
+Reducing only the capacitor loop to one tenth of a nanohenry lowers that peak to about eighteen point six two.
+
+19
+00:02:11.763 --> 00:02:18.536
+加上基准后，第二个总值约三十八点六二毫伏特，低于四十毫伏特上限。
+Including baseline, the second total is about thirty-eight point six two millivolts, below the forty-millivolt ceiling.
+
+20
+00:02:18.536 --> 00:02:30.000
+十八点六二毫伏特的增量超过独立的十五毫伏特事件额度，因此这项改变尚未保住预留余量。
+The eighteen-point-six-two-millivolt increment exceeds the separate fifteen-millivolt event allocation, so this change has not preserved the reserved margin.
+
+21
+00:02:30.000 --> 00:02:37.110
+假设馈线零点五纳亨、整组电容回路五十皮亨，有效电容保持相同。
+Assume a half-nanohenry feeder and a fifty-picohenry aggregate capacitor loop, keeping the same effective capacitance.
+
+22
+00:02:37.110 --> 00:02:42.508
+额外峰值成为十三点六九毫伏特，通过指定的事件筛选。
+The extra peak becomes thirteen point six nine millivolts, passing the specified event screen.
+
+23
+00:02:42.508 --> 00:02:49.254
+可是把有效电容降为五微法，峰值会升到约十五点二零，超过这个额度。
+However, reducing effective capacitance to five microfarads raises the peak to roughly fifteen point two zero and fails that allocation.
+
+24
+00:02:49.254 --> 00:03:00.000
+这些受控比较是在提出布局与器件证据需求，并未证明现成电容或实际提取的封装。
+These controlled comparisons request layout and component evidence; they do not prove an available capacitor or a physically extracted package.
+
+25
+00:03:00.000 --> 00:03:05.301
+接着用同一电路计算阻抗，不只判断一条时间波形。
+Now calculate impedance from the same circuit instead of judging only one time waveform.
+
+26
+00:03:05.301 --> 00:03:13.618
+较低回路电感候选在约二点二二百万赫附近达八点二五毫欧姆，已超过七点五筛选值。
+The lower-loop candidate reaches about eight point two five milliohms near two point two two megahertz, already above the seven-point-five screen.
+
+27
+00:03:13.618 --> 00:03:19.433
+在一亿赫时约为二十八点七八毫欧姆，五个案例在这里全部失败。
+It reaches roughly twenty-eight point seven eight milliohms at one hundred megahertz, where all five cases fail.
+
+28
+00:03:19.433 --> 00:03:30.000
+因此单一宣告脉冲通过仍不足够，三千零一个频率采样也不能证明每个连续频率的极值。
+Passing one declared pulse is therefore insufficient, and the three thousand one frequency samples do not prove every continuous-frequency extreme.
+
+29
+00:03:30.000 --> 00:03:37.249
+保留C04的八个核心与八个回流接点，没有重新分配保留或禁用位置。
+Keep the C04 map with eight core contacts and eight return contacts; no reserved or forbidden site has been reassigned.
+
+30
+00:03:37.249 --> 00:03:45.015
+核心稳态十安培平均分流后，每个接点一点二五安培，超过沿用的一点二教学界线。
+At ten steady core amperes, equal sharing gives one point two five amperes per contact, above the inherited one-point-two teaching limit.
+
+31
+00:03:45.015 --> 00:03:50.418
+回流十二安培让每个回流接点恰好达一点五门槛，没有余裕。
+Twelve return amperes put each return contact exactly at its one-point-five threshold with no margin.
+
+32
+00:03:50.418 --> 00:04:00.000
+这些是独立的稳态接点检查，所以更好的瞬态波形无法解除原有接点过流。
+These are separate steady-state contact checks, so a better transient waveform cannot clear the unchanged contact overload.
+
+33
+00:04:00.000 --> 00:04:06.051
+平均分流也是必须挑战的假设，让一条四毫欧姆支路与七条八毫欧姆支路并联。
+Equal sharing is another assumption to challenge: place one four-milliohm branch beside seven eight-milliohm branches.
+
+34
+00:04:06.051 --> 00:04:12.212
+两个理想节点间总电流十安培时，低电阻支路约流二点二二安培，其他各流一点一一。
+With ten amperes between two ideal nodes, the low-resistance branch carries about two point two two amperes, while each other carries one point one one.
+
+35
+00:04:12.212 --> 00:04:18.196
+若假设面积为零点零一平方毫米，较大的电流对应平均每平方毫米约二百二十二安培。
+For an invented one-hundredth-square-millimetre area, that larger current averages about two hundred twenty-two amperes per square millimetre.
+
+36
+00:04:18.196 --> 00:04:30.000
+平均密度不是局部拥挤计算或可靠度额定值，仍需要几何、热与材料证据。
+Average density is not a local crowding calculation or a reliability rating; geometry, heat and material evidence remain necessary.
+
+37
+00:04:30.000 --> 00:04:34.277
+维持暂缓放行，因为接点过流与频域筛选失败仍未解决。
+Keep the release decision on hold: the contact overload and frequency-screen failures remain unresolved.
+
+38
+00:04:34.277 --> 00:04:39.807
+把参考端点、负载波形、有效器件假设、分流结果与可重算数值文件一起交付。
+Deliver the reference ports, load waveform, effective component assumptions, current-sharing results and reproducible numerical files together.
+
+39
+00:04:39.807 --> 00:04:46.272
+未来几何变更需经核准连线、模型提取、热审查与可比较的量测，才能从教材走向真实设计决定。
+Future geometry changes need approved connectivity, extraction, thermal review and comparable measurements before this lesson becomes a real design decision.
+
+40
+00:04:46.272 --> 00:05:00.000
+请接续学院深入课程与画面的官方LINE链接，带着失败清单前进，而不宣告缺乏证据的合格。
+Continue with the detailed academy lesson and the official LINE link on screen, carrying the failure list forward rather than declaring an unsupported pass.
