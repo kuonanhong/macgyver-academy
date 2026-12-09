@@ -787,10 +787,10 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
         "ko"
       ],
       "longLesson": {
-        "status": "local_verified",
+        "status": "verified",
         "durationSeconds": 900,
-        "youtubeId": null,
-        "youtubeStatus": "pending_quota",
+        "youtubeId": "LOyL891CTf8",
+        "youtubeStatus": "verified",
         "bundleStatus": "PUBLIC_VERIFIED",
         "bundleUrl": "https://github.com/kuonanhong/macgyver-academy/releases/download/packaging-process-v35/C01-long_15min_V34.zip",
         "bundleSha256": "a6c9f88d1c710dd1cc579443b3a965b1783bc7fa7b116a591b6bb192775a7178",
@@ -902,13 +902,13 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
         "manifestUrl": "assets/packaging-films-v35/C02/verification.json"
       },
       "longLesson": {
-        "status": "local_verified",
+        "status": "verified",
         "durationSeconds": 900,
         "sha256": "2e8e5c6383853c5483daf5fda6d926123ebd2ef2ada9a7d0810d9ead3498f5c4",
         "bytes": 157128810,
-        "publicationStatus": "not_published",
-        "youtubeStatus": "pending",
-        "youtubeId": null
+        "publicationStatus": "published",
+        "youtubeStatus": "verified",
+        "youtubeId": "9yGljH999rQ"
       }
     },
     {
@@ -1009,13 +1009,13 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
         "manifestUrl": "assets/packaging-films-v35/C03/verification.json"
       },
       "longLesson": {
-        "status": "local_verified",
+        "status": "verified",
         "durationSeconds": 900,
         "sha256": "c27d9a57276056429864ff0bab4a84eb797ab46111af8a89ffc74ae034875ff6",
         "bytes": 157623868,
-        "publicationStatus": "not_published",
-        "youtubeStatus": "pending",
-        "youtubeId": null
+        "publicationStatus": "published",
+        "youtubeStatus": "verified",
+        "youtubeId": "sqaaW-817gM"
       }
     },
     {
@@ -1112,13 +1112,13 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
         "manifestUrl": "assets/packaging-films-v35/C04/verification.json"
       },
       "longLesson": {
-        "status": "local_verified",
+        "status": "verified",
         "durationSeconds": 900,
         "sha256": "477878d0030f522cf805f54c594419ddf93fd9bfde5dd0e5414e7806013e81db",
         "bytes": 157843327,
-        "publicationStatus": "not_published",
-        "youtubeStatus": "pending",
-        "youtubeId": null
+        "publicationStatus": "published",
+        "youtubeStatus": "verified",
+        "youtubeId": "ZsYWmicS7iY"
       }
     },
     {
@@ -1215,13 +1215,13 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
         "manifestUrl": "assets/packaging-films-v35/C05/verification.json"
       },
       "longLesson": {
-        "status": "local_verified",
+        "status": "verified",
         "durationSeconds": 900,
         "sha256": "03132f158614604a577fcca00ddbea5bc4d820c74a80740fa2a782d75b7ae59b",
         "bytes": 134528270,
-        "publicationStatus": "not_published",
-        "youtubeStatus": "pending",
-        "youtubeId": null
+        "publicationStatus": "published",
+        "youtubeStatus": "verified",
+        "youtubeId": "ZKQ3CQoYnP8"
       }
     },
     {
