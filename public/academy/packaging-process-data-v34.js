@@ -23,16 +23,16 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
     "index": "complete",
     "bilingualSummaries": "complete",
     "fullNarrationScripts": "in_progress",
-    "fiveMinuteProcessFilmsProduced": 7,
+    "fiveMinuteProcessFilmsProduced": 8,
     "fiveMinuteProcessFilmsPlanned": 120,
     "existingOverviewFilms": 6,
     "existingOverviewsAreProcessFilms": false,
-    "fullNarrationScriptsWritten": 7,
-    "fifteenMinuteProcessFilmsLocallyVerified": 6
+    "fullNarrationScriptsWritten": 8,
+    "fifteenMinuteProcessFilmsLocallyVerified": 7
   },
   "scope": {
-    "zh-TW": "這是120項不重複的教學工序與工程活動目錄，含設計、製造操作和檢驗測試；不是聲稱某條產線恰好有120個製造站。已公開C01、C02、C03、C04、C05、C06、C07共7部五分鐘五語影片，其餘113項尚未連結公開完成片。十五分鐘長片的本機驗證與公開方式依各項標示；六部架構總覽另列。",
-    "en": "This catalogue contains 120 distinct teaching processes and engineering activities, not a claim that one factory route has exactly 120 stations. C01, C02, C03, C04, C05, C06, C07 provide 7 published five-minute films in five languages; the remaining 113 entries do not yet link to completed published films. Each item identifies its fifteen-minute lesson verification and distribution. The six architecture overviews are separate."
+    "zh-TW": "這是120項不重複的教學工序與工程活動目錄，含設計、製造操作和檢驗測試；不是聲稱某條產線恰好有120個製造站。已公開C01、C02、C03、C04、C05、C06、C07、C08共8部五分鐘五語影片，其餘112項尚未連結公開完成片。十五分鐘長片的本機驗證與公開方式依各項標示；六部架構總覽另列。",
+    "en": "This catalogue contains 120 distinct teaching processes and engineering activities, not a claim that one factory route has exactly 120 stations. C01, C02, C03, C04, C05, C06, C07, C08 provide 8 published five-minute films in five languages; the remaining 112 entries do not yet link to completed published films. Each item identifies its fifteen-minute lesson verification and distribution. The six architecture overviews are separate."
   },
   "routing": {
     "commonBranch": "common",
@@ -1478,12 +1478,60 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
         "https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/digital-design-signoff/Integrity-3D-IC-DS-v1.pdf"
       ],
       "plannedDurationSeconds": 300,
-      "videoStatus": "not_produced",
-      "videoUrl": null,
-      "scriptStatus": "summary_only",
+      "videoStatus": "produced",
+      "videoUrl": "https://github.com/kuonanhong/macgyver-academy/releases/download/packaging-process-v35/C08.mp4",
+      "scriptStatus": "complete",
       "applicability": {
         "zh-TW": "按本教學分支與核准產品路線適用。",
         "en": "Applicable within this teaching branch and the qualified product route."
+      },
+      "playerUrl": "packaging-film-v35.html?film=C08",
+      "filmLanguages": [
+        "zh-TW",
+        "zh-CN",
+        "en",
+        "ja",
+        "ko"
+      ],
+      "filmVerification": {
+        "status": "PASS",
+        "id": "C08",
+        "durationSeconds": 300,
+        "frames": 7200,
+        "sha256": "fdc50101065261616dfc2431b478c35d450c2526c04504d269cb5b71499a144e",
+        "bytes": 19293720,
+        "audioTracks": 5,
+        "subtitleTracks": 5,
+        "speechAlignedSentences": 200,
+        "scriptSha256": "26ad29e8ff01ffc4f836892acfbe139a2c66b858f2fa84ab5d5b65c4d7d137fe",
+        "hostVerification": {
+          "status": "PUBLIC_VERIFIED",
+          "method": "Parent verified GitHub Release asset API digest/size against local final files; this builder independently checks the proof against those exact files."
+        },
+        "endCard": {
+          "url": "https://line.me/R/ti/p/%40530pgchc",
+          "startSeconds": 290,
+          "endSeconds": 300,
+          "rectangle": {
+            "x": 1038,
+            "y": 246,
+            "width": 210,
+            "height": 289
+          },
+          "verified": true,
+          "method": "Actual exact-index decoded film frames inspected by macOS Vision VNDetectBarcodesRequest"
+        },
+        "manifestUrl": "assets/packaging-films-v35/C08/verification.json"
+      },
+      "longLesson": {
+        "status": "in_production",
+        "durationSeconds": 900,
+        "youtubeStatus": "pending",
+        "youtubeId": null
+      },
+      "handoffNote": {
+        "zh-TW": "本片為三個等溫節點的第一階段教學，交付可重算的穩態、單次脈衝與週期負載判讀；五分鐘導覽成片完成不等於完整熱流程或硬體驗證完成。上方「操作／產出」保留本工序的完整學習目標：空間熱點與三維熱場仍待進階建模、實測和驗證。C07 電氣 HOLD 未解除。",
+        "en": "This film covers the first stage with three isothermal nodes: reproducible steady, single-pulse and periodic-load reasoning. A completed five-minute guide does not complete the full thermal workflow or hardware validation. The operation/output fields above retain the full learning objectives: spatial hotspots and three-dimensional thermal fields still require advanced modelling, measurement and validation. C07 electrical HOLD remains."
       }
     },
     {

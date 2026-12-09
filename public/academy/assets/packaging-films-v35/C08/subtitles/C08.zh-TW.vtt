@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.302
+從上方辨認晶粒節點A與B、共用均熱體S，以及通往環境的熱出口。
+From above, identify die nodes A and B, their shared spreader S, and the ambient heat outlet.
+
+2
+00:00:06.302 --> 00:00:12.700
+只有三個節點儲熱，每個節點代表一個均勻溫度，不是已解出的晶粒內熱點分布。
+Only three nodes store heat; each represents one uniform temperature, not a resolved hotspot field inside a die.
+
+3
+00:00:12.700 --> 00:00:20.024
+在這個原創教學熱網路內比較穩態、單次脈衝與重複脈衝，尚未量測任何硬體溫度。
+Compare steady operation, one pulse and repeated pulses within this original teaching network; no hardware temperatures have been measured.
+
+4
+00:00:20.024 --> 00:00:30.000
+C07的電氣HOLD仍然有效，熱計算不能解除接點電流或阻抗的失敗。
+C07 electrical HOLD remains in force; a thermal calculation cannot clear its contact-current or impedance failures.
+
+5
+00:00:30.000 --> 00:00:37.306
+假設A沉積八瓦熱功率、B四瓦，這是新的熱分析假設，並非換算C07電流。
+Assign eight watts of deposited heat to A and four to B; these are new assumptions, not converted C07 currents.
+
+6
+00:00:37.306 --> 00:00:44.399
+這次計算把環境固定在攝氏25度，所有熱阻、熱容與功率數值都是教學假設。
+Hold ambient at 25 degrees Celsius for this run; every resistance, heat capacity and power value is a teaching assumption.
+
+7
+00:00:44.399 --> 00:00:50.192
+把A攝氏85度與B80度設為假想篩選線，不能當成產品額定值。
+Use 85 degrees for A and 80 for B as hypothetical screening limits, never as product ratings.
+
+8
+00:00:50.192 --> 00:01:00.000
+脈衝必須從既有十二瓦熱平衡出發，不是把所有節點重設為環境溫度。
+Start the pulse from the existing twelve-watt thermal equilibrium, rather than restarting all nodes at ambient.
+
+9
+00:01:00.000 --> 00:01:09.608
+沿A到S、B到S、A到B、S到環境追蹤熱阻，依序為每瓦1.5、二、八與二克耳文。
+Follow resistances A to S, B to S, A to B, and S to ambient: 1.5, two, eight and two kelvins per watt.
+
+10
+00:01:09.608 --> 00:01:15.895
+A、B、S的熱容依序為每克耳文0.08、0.04與十焦耳。
+The respective heat capacities of A, B and S are 0.08, 0.04 and ten joules per kelvin.
+
+11
+00:01:15.895 --> 00:01:21.707
+熱阻支路傳熱，熱容儲存能量，儲熱並不增加穩態的散熱出口。
+Resistive branches conduct heat while heat capacities store energy; storage creates no extra steady heat outlet.
+
+12
+00:01:21.707 --> 00:01:30.000
+把橫向熱流的正方向定為A到B，算出負值則代表熱流朝向A。
+Define positive lateral heat flow from A toward B; a negative calculated value means heat travels toward A.
+
+13
+00:01:30.000 --> 00:01:36.819
+解導熱矩陣G乘溫升等於沉積功率，再加回一次環境溫度，取得本例以攝氏表示的節點溫度。
+Solve conductance matrix G times temperature rise equals deposited power, then add ambient once to obtain node temperature on the stated Celsius scale.
+
+14
+00:01:36.819 --> 00:01:42.439
+基準溫度約為A攝氏60.4783度、B57.6957度、S49度。
+The baseline temperatures are approximately 60.4783 degrees Celsius at A, 57.6957 at B, and 49 at S.
+
+15
+00:01:42.439 --> 00:01:48.495
+十二瓦排向環境，恰好等於十二瓦輸入，內部傳熱應相消，不能再算成額外損失。
+Twelve watts leave for ambient, matching the twelve-watt input; internal transfers must cancel rather than become extra losses.
+
+16
+00:01:48.495 --> 00:02:00.000
+把相同總熱功率移到A或B會改變節點溫度，因此只知道封裝總瓦數還不夠。
+Moving the same total heat between A and B changes their temperatures, so total package watts alone cannot predict either node.
+
+17
+00:02:00.000 --> 00:02:06.355
+從零到半秒，把A由八瓦提高到十六瓦，B維持四瓦，之後將A恢復原功率。
+From zero to half a second, raise A from eight to sixteen watts while B stays at four, then restore A.
+
+18
+00:02:06.355 --> 00:02:12.593
+理想功率階躍改變升溫速率，有限熱容使溫度保持連續，並沒有衝擊式能量輸入。
+This ideal power step changes the heating rate; finite heat capacities keep temperatures continuous without an impulsive energy input.
+
+19
+00:02:12.593 --> 00:02:18.912
+A在半秒約達攝氏71.0310度，持續高功率的穩態則達86.9130度。
+A reaches approximately 71.0310 degrees Celsius at half a second, compared with 86.9130 under sustained high power.
+
+20
+00:02:18.912 --> 00:02:30.000
+兩者的高負載功率相同，持續時間不同，短脈衝的結果不能核准連續運轉。
+The pulse and sustained case have equal high power but different duration; the brief result cannot qualify continuous operation.
+
+21
+00:02:30.000 --> 00:02:35.620
+額外脈衝提供八瓦乘半秒，也就是四焦耳，必須和基準熱量分開記帳。
+The additional pulse contributes eight watts for half a second, or four joules, separate from baseline heat.
+
+22
+00:02:35.620 --> 00:02:42.151
+B約在0.5039秒、S約在0.9138秒達到最高溫，都晚於額外功率停止的時刻。
+B peaks around 0.5039 seconds and S around 0.9138 seconds, after the added power has already stopped.
+
+23
+00:02:42.151 --> 00:02:47.611
+到120秒，額外排熱加剩餘儲熱仍等於四焦耳，剩餘能量並不是零。
+At 120 seconds, additional heat discharged plus remaining stored energy still equals four joules; the remaining energy is not zero.
+
+24
+00:02:47.611 --> 00:03:00.000
+先檢查各節點的流入與流出熱量，再判斷是否降溫，停止額外功率不會讓每個節點立刻冷卻。
+Check each node’s incoming and outgoing heat before expecting cooling; ending the extra power does not instantly cool every node.
+
+25
+00:03:00.000 --> 00:03:05.101
+每兩秒重複半秒高負載，佔空比為百分之25。
+Repeat half a second of high power every two seconds, giving a 25 percent duty cycle.
+
+26
+00:03:05.101 --> 00:03:12.115
+找出結束溫度等於開始溫度的週期，不要每次都重設為第一個脈衝的初始狀態。
+Find a cycle whose ending temperatures equal its starting temperatures; do not reset to the first pulse’s initial state.
+
+27
+00:03:12.115 --> 00:03:19.166
+平均總功率為十四瓦，在這個固定係數線性模型內，它決定的是週期平均溫度。
+Average total power is fourteen watts, which determines cycle-average temperatures only within this constant linear model.
+
+28
+00:03:19.166 --> 00:03:30.000
+A的週期最高溫約為攝氏74.8328度，因此平均溫度計算不能取代最高溫檢查。
+A’s periodic peak is approximately 74.8328 degrees Celsius, so an average-temperature calculation must not replace the peak check.
+
+29
+00:03:30.000 --> 00:03:35.111
+散熱候選方案只把S到環境的熱阻，由每瓦二克耳文改成1.2克耳文。
+For the cooling candidate, change only S-to-ambient resistance from two to 1.2 kelvins per watt.
+
+30
+00:03:35.111 --> 00:03:40.766
+在攝氏25度環境與基準功率下，A約為50.8783度，比原模型降低9.6克耳文。
+At 25-degree ambient and baseline power, A becomes approximately 50.8783 degrees Celsius, a reduction of 9.6 kelvins.
+
+31
+00:03:40.766 --> 00:03:47.305
+若把候選改放在攝氏35度環境，A變成60.8783度，看似比原模型的60.4783度還熱。
+Put that candidate at 35-degree ambient and A becomes 60.8783, apparently warmer than the original at 60.4783.
+
+32
+00:03:47.305 --> 00:04:00.000
+這種排序混用了邊界條件，判斷設計優劣前，必須使用相同環境並定義環境參考位置。
+That ranking mixes boundaries; compare identical ambient conditions and define where ambient is referenced before judging the design.
+
+33
+00:04:00.000 --> 00:04:06.253
+在攝氏25度環境與持續高負載下，候選的A達70.9130度，只通過已宣告的熱篩選。
+At 25-degree ambient under sustained high power, the candidate’s A reaches 70.9130 degrees Celsius, passing only the declared thermal screen.
+
+34
+00:04:06.253 --> 00:04:11.773
+另一個角落案例採攝氏35度環境，提高內部與出口熱阻，並增加百分之十的沉積功率。
+The separate corner uses 35-degree ambient, increased internal and outlet resistances, and ten percent more deposited power.
+
+35
+00:04:11.773 --> 00:04:17.269
+此角落得到A約攝氏96.9252度、B82.2330度，都超過教學篩選線。
+That corner reaches approximately 96.9252 degrees Celsius at A and 82.2330 at B, exceeding both teaching limits.
+
+36
+00:04:17.269 --> 00:04:30.000
+整體結論維持HOLD，標稱候選通過，既不能涵蓋這個角落，也不能解除C07電氣失敗。
+Keep the overall decision on HOLD; a nominal candidate pass neither covers this corner nor resolves C07 electrical failures.
+
+37
+00:04:30.000 --> 00:04:36.228
+交付方程、單位、功率、初始狀態、邊界與可重算數值檔，讓另一位學徒檢查同一案例。
+Hand over equations, units, powers, initial states, boundaries and reproducible numerical files, so another learner can check the same case.
+
+38
+00:04:36.228 --> 00:04:42.115
+這裡建立的是數學一致性，實測驗證、詳細界面、空間溫度場與溫度相關回授仍待補齊。
+Mathematical consistency is established here; measured validation, detailed interfaces, spatial fields and temperature-dependent feedback remain outstanding.
+
+39
+00:04:42.115 --> 00:04:46.844
+C09研究熱機應力與翹曲，但這三個均勻溫度不能認證局部應力或裂紋。
+C09 studies thermal stress and warpage, but these three uniform temperatures cannot certify local stresses or cracks.
+
+40
+00:04:46.844 --> 00:05:00.000
+保留HOLD結論，透過片尾LINE QR code向郭南宏官方帳號提問，指出你的比較改變了哪項假設。
+Keep HOLD visible and use the final LINE QR code to ask Guo Nan-Hong’s official account which assumption your comparison changes.

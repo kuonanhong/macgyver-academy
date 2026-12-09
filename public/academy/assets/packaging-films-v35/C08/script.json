@@ -1,0 +1,1947 @@
+{
+  "schemaVersion": 1,
+  "id": "C08",
+  "processId": "C08",
+  "mode": "short",
+  "version": "35.0.0",
+  "title": {
+    "zh-TW": "建立穩態與瞬態熱模型",
+    "zh-CN": "建立稳态与瞬态热模型",
+    "en": "Build steady and transient thermal models",
+    "ja": "定常および過渡熱モデルを構築",
+    "ko": "정상 및 과도 열 모델 구축"
+  },
+  "youtubeBilingualTitle": "C08｜穩態與瞬態熱模型｜Steady and transient thermal models｜5 min",
+  "youtubeTitle": {
+    "zh-TW": "C08｜穩態與瞬態熱模型：平均不等於最高溫｜5分鐘課程",
+    "zh-CN": "C08｜稳态与瞬态热模型：平均不等于最高温｜5分钟课程",
+    "en": "C08 | Thermal models: average is not peak | 5-minute lesson",
+    "ja": "C08｜熱モデル：平均と最高温度を区別｜5分授業",
+    "ko": "C08｜열 모델: 평균과 최고 온도 구분｜5분 수업"
+  },
+  "metadataSummary": {
+    "zh-TW": "以三個等溫節點連接沉積功率、熱阻、熱容與固定環境，逐步比較穩態、單次與週期脈衝、能量帳和同邊界散熱方案；所有數值為教學假設，角落失敗與C07電氣HOLD保留，尚無實測或完整空間熱點場。",
+    "zh-CN": "以三个等温节点连接沉积功率、热阻、热容与固定环境，逐步比较稳态、单次与周期脉冲、能量账和同边界散热方案；所有数值为教学假设，角落失败与C07电气HOLD保留，尚无实测或完整空间热点场。",
+    "en": "Three uniform-temperature nodes connect deposited heat, resistances, capacities and fixed ambient. Compare steady, single-pulse and periodic responses, energy accounting and equal-boundary cooling. Values are teaching assumptions; corner failures and C07 electrical HOLD remain, without measurements or a resolved spatial hotspot field.",
+    "ja": "三つの等温節点で発熱、熱抵抗、熱容量、固定周囲温度をつなぎ、定常、単発・周期パルス、熱収支、同じ境界条件の冷却案を比較します。値は教材の仮定で、コーナー不合格とC07の電気的HOLDを残し、実測や空間ホットスポット場はありません。",
+    "ko": "세 등온 노드로 발열, 열저항, 열용량, 고정 주변 온도를 연결하고 정상 상태, 단일 및 주기 펄스, 열 수지와 동일 경계의 냉각안을 비교합니다. 값은 교육용 가정이며 코너 실패와 C07 전기적 HOLD를 유지하고 실측이나 공간 핫스폿 분포는 없습니다."
+  },
+  "durationSeconds": 300,
+  "chapterDurationSeconds": 30,
+  "activityType": "design",
+  "languages": [
+    "zh-TW",
+    "zh-CN",
+    "en",
+    "ja",
+    "ko"
+  ],
+  "status": {
+    "script": "reviewed_ready_for_measured_tts",
+    "narrationTiming": "not_measured",
+    "film": "not_produced",
+    "publication": "not_published"
+  },
+  "scope": {
+    "zh-TW": "三等溫節點精簡熱模型的第一階段教學；原創假設、非實測或校準產品模型，未完成空間熱點場，真實設計與C07電氣結論仍HOLD。",
+    "en": "First-stage three-isothermal-node compact thermal teaching model with original assumptions; not measured or calibrated hardware, no resolved spatial hotspot field, and real-design plus C07 electrical HOLD remains."
+  },
+  "reviewStatement": "AI-authored and AI-translated teaching material. Independent AI technical, translation and sentence-meaning review passed; this is not native-language engineer certification. Measured narration, rendered visual evidence and final films remain separate production gates.",
+  "roadmapBinding": {
+    "id": "C08",
+    "title": {
+      "zh-TW": "建立穩態與瞬態熱模型",
+      "zh-CN": "建立稳态与瞬态热模型",
+      "en": "Build steady and transient thermal models",
+      "ja": "定常および過渡熱モデルを構築",
+      "ko": "정상 및 과도 열 모델 구축"
+    },
+    "prerequisiteIds": [
+      "C07"
+    ],
+    "next": [
+      "C09"
+    ],
+    "source": "MacGyver_Engineering_Academy_v32/public/academy/assets/packaging-process-v34/roadmap.json",
+    "sourceSha256": "8830bc7784ccb9f72f93603b36c5c44f13cf264a1d1d02ec76d58ea1092ef148",
+    "nextTitle": {
+      "zh-TW": "預測熱機應力與翹曲",
+      "en": "Predict stress and warpage"
+    },
+    "excludedNextScope": "C09 needs materials and spatial temperature evidence; three uniform node values do not certify local stresses, warpage or cracks."
+  },
+  "scenario": {
+    "physicalContract": {
+      "nodes": [
+        "A isothermal die-region node",
+        "B isothermal die-region node",
+        "S common spreader node"
+      ],
+      "reference": "Fixed ambient per scenario; physical heat exits only S-to-ambient in this teaching network.",
+      "parameters": "All R/C/power/limits declared hypothetical; not taken from supplier data or geometry extraction.",
+      "integrationWithC07": "Receive a future loss map and unresolved electrical issues. This standalone thermal power profile is not C07 nanosecond load converted into heat."
+    },
+    "analyticResults": {
+      "status": "PASS_NUMERICAL_SPEC_DRAFT_NOT_REVIEWED_NOT_FILM",
+      "modelType": "Original three-isothermal-node linear thermal network; not a calibrated product model or full temperature field.",
+      "parameters": {
+        "R_A_to_S_K_per_W": 1.5,
+        "R_B_to_S_K_per_W": 2.0,
+        "R_A_to_B_K_per_W": 8.0,
+        "R_S_to_ambient_K_per_W": 2.0,
+        "C_A_J_per_K": 0.08,
+        "C_B_J_per_K": 0.04,
+        "C_S_J_per_K": 10.0,
+        "ambient_degC": 25.0
+      },
+      "parameterProvenance": "All R/C/power/boundary/limit numbers are declared teaching assumptions; no supplier device values are claimed.",
+      "equations": {
+        "state": "C d(theta)/dt = P - G theta, theta = [T_A-T_ambient,T_B-T_ambient,T_S-T_ambient]; ambient constant within each run.",
+        "A": "C_A dT_A/dt = P_A - (T_A-T_S)/R_AS - (T_A-T_B)/R_AB",
+        "B": "C_B dT_B/dt = P_B - (T_B-T_S)/R_BS + (T_A-T_B)/R_AB",
+        "S": "C_S dT_S/dt = (T_A-T_S)/R_AS + (T_B-T_S)/R_BS - (T_S-T_ambient)/R_Sa"
+      },
+      "conductanceMatrixWPerK": [
+        [
+          0.7916666666666666,
+          -0.125,
+          -0.6666666666666666
+        ],
+        [
+          -0.125,
+          0.625,
+          -0.5
+        ],
+        [
+          -0.6666666666666666,
+          -0.5,
+          1.6666666666666665
+        ]
+      ],
+      "heatCapacitiesJPerK": [
+        0.08,
+        0.04,
+        10.0
+      ],
+      "positiveModalDecayRatesPerSecond": [
+        0.04940404480390804,
+        9.24383935526313,
+        16.394256599932962
+      ],
+      "modalTimeConstantsSeconds": [
+        20.24125765348056,
+        0.10818015778591325,
+        0.06099697134203018
+      ],
+      "thermalResistanceMatrixKPerW": [
+        [
+          3.304347826086957,
+          2.260869565217392,
+          2.0000000000000004
+        ],
+        [
+          2.2608695652173916,
+          3.6521739130434785,
+          2.0000000000000004
+        ],
+        [
+          2.0000000000000004,
+          2.0000000000000004,
+          2.0000000000000004
+        ]
+      ],
+      "transferMatrixMeaning": "G inverse maps nodal heat powers to steady temperature rises; its A-B cross coefficient is not the8 K/W A-B branch resistance.",
+      "peakSearchMethod": "Piecewise derivative sign bracketing on a dense time grid, bisection of stationary points and segment endpoints; numerical peak identification, not a formal proof of all continuous-time extrema.",
+      "baseline": {
+        "inputPowerW": [
+          8.0,
+          4.0,
+          0.0
+        ],
+        "temperaturesDegC": [
+          60.47826086956522,
+          57.69565217391305,
+          49.00000000000001
+        ],
+        "heatFlowsW_AtoS_BtoS_AtoB_StoAmbient": [
+          7.652173913043474,
+          4.34782608695652,
+          0.3478260869565215,
+          12.000000000000004
+        ],
+        "nodalBalanceResidualW": [
+          3.552713678800501e-15,
+          0.0,
+          -7.105427357601002e-15
+        ],
+        "nodeLimitsDegC": {
+          "A": 85,
+          "B": 80
+        },
+        "analyticalScreen": [
+          "PASS",
+          "PASS"
+        ]
+      },
+      "sustainedHigh": {
+        "inputPowerW": [
+          16.0,
+          4.0,
+          0.0
+        ],
+        "temperaturesDegC": [
+          86.91304347826087,
+          75.78260869565219,
+          65.0
+        ],
+        "heatFlowsW_AtoS_BtoS_AtoB_StoAmbient": [
+          14.608695652173916,
+          5.39130434782609,
+          1.391304347826087,
+          20.000000000000004
+        ],
+        "nodalBalanceResidualW": [
+          0.0,
+          -3.552713678800501e-15,
+          1.4210854715202004e-14
+        ],
+        "nodeLimitsDegC": {
+          "A": 85,
+          "B": 80
+        },
+        "analyticalScreen": [
+          "FAIL",
+          "PASS"
+        ]
+      },
+      "singlePulse": {
+        "definition": "A=16 W and B=4 W for 0<=t<0.5 s; A returns to8 W at0.5 s. Initial state is the12 W baseline steady state, not ambient.",
+        "at0_5SecondsDegC": [
+          71.03098065314435,
+          59.97338295686989,
+          49.30329961619763
+        ],
+        "peaksOver120Seconds": [
+          {
+            "node": "A",
+            "timeSeconds": 0.5,
+            "temperatureDegC": 71.03098065314435
+          },
+          {
+            "node": "B",
+            "timeSeconds": 0.5039164451883773,
+            "temperatureDegC": 59.97565342802938
+          },
+          {
+            "node": "S",
+            "timeSeconds": 0.9138401947039344,
+            "temperatureDegC": 49.38258665175627
+          }
+        ],
+        "initialDerivativesKPerS": [
+          100.00000000000004,
+          0.0,
+          -7.105427357601002e-16
+        ],
+        "first0_5SecondAbsoluteEnergyBalance": {
+          "inputJ": 10.0,
+          "ambientHeatJ": 6.031677024019265,
+          "storedEnergyChangeJ": 3.9683229759808047,
+          "residualJ": -6.972200594645983e-14
+        },
+        "incremental120SecondEnergyBalance": {
+          "additionalHeatInputJ": 4.0,
+          "incrementalAmbientHeatOver120sJ": 3.989156515557397,
+          "remainingStoredEnergyAt120sJ": 0.010843484443150829,
+          "residualJ": -5.479713904854577e-13
+        }
+      },
+      "periodic": {
+        "onSeconds": 0.5,
+        "periodSeconds": 2.0,
+        "dutyCycle": 0.25,
+        "averagePowerW": [
+          10.0,
+          4.0,
+          0.0
+        ],
+        "cycleStartDegC": [
+          64.37512498976133,
+          61.58713962937522,
+          52.874759733776905
+        ],
+        "pulseEndDegC": [
+          74.83275477162314,
+          63.769916239310064,
+          53.083517530739314
+        ],
+        "cycleAverageDegC": [
+          67.08695652173915,
+          62.21739130434784,
+          53.00000000000002
+        ],
+        "peaksInOneSteadyCycle": [
+          {
+            "node": "A",
+            "timeSeconds": 0.5,
+            "temperatureDegC": 74.83275477162314
+          },
+          {
+            "node": "B",
+            "timeSeconds": 0.5032668084536741,
+            "temperatureDegC": 63.771513276830554
+          },
+          {
+            "node": "S",
+            "timeSeconds": 0.6535715725914097,
+            "temperatureDegC": 53.11879594190748
+          }
+        ]
+      },
+      "dutyCycleSweep": [
+        {
+          "dutyCycle": 0.1,
+          "onSeconds": 0.2,
+          "periodSeconds": 2.0,
+          "averagePowerTotalW": 12.8,
+          "meanTemperatureDegC": [
+            63.12173913043479,
+            59.50434782608696,
+            50.60000000000001
+          ],
+          "peakTemperatureDegC": {
+            "A": 70.88216045076607,
+            "B": 60.75092062232137,
+            "S": 50.65302017411611
+          }
+        },
+        {
+          "dutyCycle": 0.25,
+          "onSeconds": 0.5,
+          "periodSeconds": 2.0,
+          "averagePowerTotalW": 14.0,
+          "meanTemperatureDegC": [
+            67.08695652173915,
+            62.21739130434784,
+            53.00000000000002
+          ],
+          "peakTemperatureDegC": {
+            "A": 74.83275477162314,
+            "B": 63.771513276830554,
+            "S": 53.11879594190748
+          }
+        },
+        {
+          "dutyCycle": 0.5,
+          "onSeconds": 1.0,
+          "periodSeconds": 2.0,
+          "averagePowerTotalW": 16.0,
+          "meanTemperatureDegC": [
+            73.69565217391306,
+            66.73913043478262,
+            57.000000000000014
+          ],
+          "peakTemperatureDegC": {
+            "A": 79.0209428099273,
+            "B": 67.90213002425213,
+            "S": 57.16708961384701
+          }
+        }
+      ],
+      "slabExample": {
+        "thickness_m": 5e-05,
+        "conductivity_W_per_mK": 2.0,
+        "area_m2": 0.0001,
+        "estimatedResistance_K_per_W": 0.25,
+        "scope": "Independent assumed uniform slab only; excludes contact/spreading resistance and does not derive the1.5 K/W network branch."
+      },
+      "sameTotal12WDifferentPowerMaps": {
+        "allA": {
+          "inputPowerW": [
+            12.0,
+            0.0,
+            0.0
+          ],
+          "temperaturesDegC": [
+            64.6521739130435,
+            52.1304347826087,
+            49.000000000000014
+          ],
+          "heatFlowsW_AtoS_BtoS_AtoB_StoAmbient": [
+            10.434782608695654,
+            1.565217391304346,
+            1.5652173913043486,
+            12.000000000000005
+          ],
+          "nodalBalanceResidualW": [
+            0.0,
+            5.329070518200751e-15,
+            0.0
+          ],
+          "nodeLimitsDegC": {
+            "A": 85,
+            "B": 80
+          },
+          "analyticalScreen": [
+            "PASS",
+            "PASS"
+          ]
+        },
+        "allB": {
+          "inputPowerW": [
+            0.0,
+            12.0,
+            0.0
+          ],
+          "temperaturesDegC": [
+            52.1304347826087,
+            68.82608695652175,
+            49.00000000000001
+          ],
+          "heatFlowsW_AtoS_BtoS_AtoB_StoAmbient": [
+            2.0869565217391277,
+            9.913043478260867,
+            -2.0869565217391304,
+            12.000000000000004
+          ],
+          "nodalBalanceResidualW": [
+            3.552713678800501e-15,
+            0.0,
+            -7.105427357601002e-15
+          ],
+          "nodeLimitsDegC": {
+            "A": 85,
+            "B": 80
+          },
+          "analyticalScreen": [
+            "PASS",
+            "PASS"
+          ]
+        }
+      },
+      "comparison": {
+        "baseline25C_Rsa2": {
+          "inputPowerW": [
+            8.0,
+            4.0,
+            0.0
+          ],
+          "temperaturesDegC": [
+            60.47826086956522,
+            57.69565217391305,
+            49.00000000000001
+          ],
+          "heatFlowsW_AtoS_BtoS_AtoB_StoAmbient": [
+            7.652173913043474,
+            4.34782608695652,
+            0.3478260869565215,
+            12.000000000000004
+          ],
+          "nodalBalanceResidualW": [
+            3.552713678800501e-15,
+            0.0,
+            -7.105427357601002e-15
+          ],
+          "nodeLimitsDegC": {
+            "A": 85,
+            "B": 80
+          },
+          "analyticalScreen": [
+            "PASS",
+            "PASS"
+          ]
+        },
+        "candidate25C_Rsa1_2": {
+          "inputPowerW": [
+            8.0,
+            4.0,
+            0.0
+          ],
+          "temperaturesDegC": [
+            50.87826086956522,
+            48.09565217391304,
+            39.4
+          ],
+          "heatFlowsW_AtoS_BtoS_AtoB_StoAmbient": [
+            7.652173913043479,
+            4.3478260869565215,
+            0.34782608695652195,
+            12.0
+          ],
+          "nodalBalanceResidualW": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nodeLimitsDegC": {
+            "A": 85,
+            "B": 80
+          },
+          "analyticalScreen": [
+            "PASS",
+            "PASS"
+          ]
+        },
+        "candidate35C_Rsa1_2_UnfairBoundary": {
+          "inputPowerW": [
+            8.0,
+            4.0,
+            0.0
+          ],
+          "temperaturesDegC": [
+            60.87826086956522,
+            58.09565217391304,
+            49.4
+          ],
+          "heatFlowsW_AtoS_BtoS_AtoB_StoAmbient": [
+            7.652173913043479,
+            4.3478260869565215,
+            0.34782608695652195,
+            12.0
+          ],
+          "nodalBalanceResidualW": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nodeLimitsDegC": {
+            "A": 85,
+            "B": 80
+          },
+          "analyticalScreen": [
+            "PASS",
+            "PASS"
+          ]
+        },
+        "candidateSustainedHigh25C": {
+          "inputPowerW": [
+            16.0,
+            4.0,
+            0.0
+          ],
+          "temperaturesDegC": [
+            70.91304347826087,
+            59.78260869565217,
+            49.0
+          ],
+          "heatFlowsW_AtoS_BtoS_AtoB_StoAmbient": [
+            14.608695652173916,
+            5.391304347826086,
+            1.3913043478260878,
+            20.0
+          ],
+          "nodalBalanceResidualW": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nodeLimitsDegC": {
+            "A": 85,
+            "B": 80
+          },
+          "analyticalScreen": [
+            "PASS",
+            "PASS"
+          ]
+        }
+      },
+      "declaredCorner": {
+        "parameters": {
+          "R_A_to_S_K_per_W": 1.8,
+          "R_B_to_S_K_per_W": 2.4,
+          "R_A_to_B_K_per_W": 9.6,
+          "R_S_to_ambient_K_per_W": 1.5,
+          "C_A_J_per_K": 0.072,
+          "C_B_J_per_K": 0.036,
+          "C_S_J_per_K": 9.0,
+          "ambient_degC": 35.0
+        },
+        "powerScale": 1.1,
+        "result": {
+          "inputPowerW": [
+            17.6,
+            4.4,
+            0.0
+          ],
+          "temperaturesDegC": [
+            96.92521739130436,
+            82.23304347826087,
+            68.0
+          ],
+          "heatFlowsW_AtoS_BtoS_AtoB_StoAmbient": [
+            16.069565217391304,
+            5.930434782608695,
+            1.5304347826086961,
+            22.000000000000004
+          ],
+          "nodalBalanceResidualW": [
+            3.552713678800501e-15,
+            -1.7763568394002505e-15,
+            0.0
+          ],
+          "nodeLimitsDegC": {
+            "A": 85,
+            "B": 80
+          },
+          "analyticalScreen": [
+            "FAIL",
+            "FAIL"
+          ]
+        }
+      },
+      "numericalChecks": {
+        "steadyEnergyResidualW": 7.105427357601002e-15,
+        "pulseEnergyResidualJ": -6.972200594645983e-14,
+        "coolEnergyResidualJ": -4.978240042419202e-13,
+        "incrementalEnergyResidualJ": -5.479713904854577e-13,
+        "periodicReturnResidualK": 3.552713678800501e-15,
+        "periodicAverageVsAveragePowerResidualK": 1.4210854715202004e-14,
+        "independentRK4Step1msVsSpectralK": 2.7704061267286306e-11,
+        "independentRK4Step0_5msVsSpectralK": 1.6981971384666394e-12,
+        "thermalMatrixReciprocityResidualKPerW": 4.440892098500626e-16,
+        "ambientShift10KResidualK": 0.0
+      },
+      "decision": "HOLD_FOR_REAL_DESIGN: nominal sustained-high screen fails A; candidate passes at nominal25C but declared corner fails. C07 electrical HOLD remains unresolved independently.",
+      "limitations": [
+        "No intradie hotspot field, CFD, geometry extraction or measured thermal impedance.",
+        "Constant coefficients ignore temperature-dependent conductivity, leakage feedback, radiation nonlinearity and changing fan/flow conditions.",
+        "No 85C/80C rating is asserted for any real product; both are lesson screening limits.",
+        "A thermal analytical PASS does not resolve C07 contact-overload or100MHz impedance failures.",
+        "Power is heat deposited in each node; no unqualified equivalence to C07 supply power or duplicate rail-loss term."
+      ]
+    },
+    "scopeAcceptance": "Root accepted compact three-isothermal-node teaching stage on 2026-12-09; this does not complete the broader spatial-field/hotspot roadmap objective."
+  },
+  "sourceContractSha256": "313d9e2fbcbdd9f13fed5b2a88a006f02b28aadfff800f597e99791cddbc752f",
+  "reviewedAnalyticInputsSha256": {
+    "../c08-thermal-model-spec-v35.py": "2e665aacd5093977345b2a7cccf0f7bf4562894753c33cfd8949968866b8d041",
+    "../C08_NUMERICAL_SPEC_RESULTS.json": "f0ca7b7348907c5d0390fee56a5dd7ca37fe3d25da57f6b2465c66f15dd6706f",
+    "../C08_SINGLE_PULSE_TEMPERATURES.csv": "e0b2e040a558692c6024f74b1e0824e728404d3505c8bab7d41bba117365ad19",
+    "../build-c08-research-spec-v35.py": "bc66b71ad8af2f846275044f7a685c902c2993f3a08168b235dc30ff9b29d5ba",
+    "../C08_RESEARCH_MODEL_SPEC_V35.json": "bb2141eb1b82d13de8c901d646d69de82d3f3a1bece530d96c9b2d031af91ed4",
+    "../C08_RESEARCH_MODEL_SPEC_V35.html": "164fd6b698888ef1fa7ce0401ab90042e2527dd849311872cbd003bb8539120f",
+    "../PRIMARY_SOURCE_RESEARCH_C08_V35.json": "f1a970ca35d3fab36460b4ae5a630a73ec4aa4ea2a93a5dad10bc571db9bd113",
+    "../../independent-review-20261209/INDEPENDENT_MODEL_SPEC_REVIEW_C08_20261209.json": "99d57bd77f8fefe4ca642cab1991f2353307e10472629b21ad2348aca388fdba",
+    "../../ROOT_PRIMARY_SOURCE_REVIEW_20261209.json": "3538056b8f609612964c24bfb774320421c7aa54f3d9e779cf7ef1a27fa78d9a",
+    "../../ROOT_COMPACT_MODEL_ACCEPTANCE_20261209.json": "1cf8b255d59197a0a460f36fef042ae2f717f4dc9f36a533408b37b810cd4947"
+  },
+  "sources": [
+    {
+      "id": "ase-thermal",
+      "title": "ASE Stress and Thermal Lab",
+      "url": "https://ase.aseglobal.com/lab-services/stress-and-thermal-lab/",
+      "publisher": "ASE",
+      "readSections": [
+        "Modeling and Simulation",
+        "Measurement"
+      ],
+      "summary": "ASE lists hotspot, pulsed-power and compact-model analyses, with separate thermal measurement services. This supports teaching a workflow that connects prediction to comparable measurements. The page does not supply this lesson’s resistance, heat-capacity, power or temperature-limit numbers.",
+      "useInC08": "Industry workflow and the distinction between simulated predictions and measured validation.",
+      "doesNotSupport": [
+        "Our numerical parameters",
+        "Any ASE endorsement",
+        "A calibrated model of a real package"
+      ],
+      "accessedDate": "2026-12-09",
+      "accessMethod": "Public web source opened and relevant text read; no authenticated API.",
+      "verbatimQuotedWords": 0
+    },
+    {
+      "id": "cadence-integrity",
+      "title": "Integrity 3D-IC Platform Datasheet",
+      "url": "https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/digital-design-signoff/Integrity-3D-IC-DS-v1.pdf",
+      "publisher": "Cadence",
+      "readSections": [
+        "PDF page4, Thermal Analysis Flow Through Celsius Thermal Solver"
+      ],
+      "summary": "The datasheet describes steady/transient solid conduction using FEA and convection/radiation analysis using CFD in a 3D-IC workflow. C08 explains why its three-node network is a smaller analytical teaching model and cannot claim a full spatial field or equivalence to that solver.",
+      "useInC08": "Escalation from an inspectable compact network to geometry and boundary-aware analysis.",
+      "doesNotSupport": [
+        "Results from Cadence software for our model",
+        "A production signoff",
+        "Geometry-derived branch values"
+      ],
+      "accessedDate": "2026-12-09",
+      "accessMethod": "Public web source opened and relevant text read; no authenticated API.",
+      "verbatimQuotedWords": 0
+    },
+    {
+      "id": "ti-spra953d",
+      "title": "Semiconductor and IC Package Thermal Metrics, SPRA953D",
+      "url": "https://www.ti.com/lit/an/spra953d/spra953d.pdf",
+      "publisher": "Texas Instruments",
+      "revision": "D, March2024",
+      "readSections": [
+        "PDF pages2–3, RthetaJA and boundary/test-board dependence",
+        "PDF page7, interface slab estimate",
+        "PDF page8, PsiJT distinction"
+      ],
+      "summary": "Junction-to-ambient metrics depend on package, board and boundary conditions. A material slab estimate excludes contact resistance. PsiJT is a characterization parameter, not a true path thermal resistance. C08 therefore keeps test conditions explicit, uses a separate illustrative slab calculation and avoids assigning a datasheet scalar directly to the three-node network.",
+      "useInC08": "Fair comparisons, metric misuse and the limited meaning of t/(kA).",
+      "doesNotSupport": [
+        "Universal RthetaJA for all mounting conditions",
+        "Our85/80C lesson thresholds as product ratings",
+        "Our R/C values"
+      ],
+      "accessedDate": "2026-12-09",
+      "accessMethod": "Public web source opened and relevant text read; no authenticated API.",
+      "verbatimQuotedWords": 0
+    },
+    {
+      "id": "nexperia-an11261",
+      "title": "AN11261 RC Thermal Models",
+      "url": "https://assets.nexperia.com/documents/application-note/AN11261.pdf",
+      "publisher": "Nexperia",
+      "revision": "5.0, 2021-03-18",
+      "readSections": [
+        "PDF page3, pulse response and thermal/electrical analogy",
+        "PDF pages4–5, Foster and Cauer meaning and connections"
+      ],
+      "summary": "The note explains transient thermal response through RC analogies and superposition. Foster coefficients are fitted and internal nodes cannot simply be treated as geometric layers; suitable Cauer representations support physical network connections. C08 uses its own explicitly defined nodal energy equations, not a copied supplier network. A device-specific time-to-equilibrium example is not treated as a universal one-second rule.",
+      "useInC08": "Thermal units, storage, pulse response and model-class limits.",
+      "doesNotSupport": [
+        "A one-second steady-state rule for this system",
+        "Our branch values as a Nexperia device model",
+        "Unqualified physical meaning of fitted Foster nodes"
+      ],
+      "accessedDate": "2026-12-09",
+      "accessMethod": "Public web source opened and relevant text read; no authenticated API.",
+      "verbatimQuotedWords": 0
+    },
+    {
+      "id": "nexperia-ian50019",
+      "title": "IAN50019 Thermal boundary condition study on MOSFET packages and PCB substrates",
+      "url": "https://www.nexperia.com/applications/interactive-app-notes/IAN50019_Power_MOSFET_thermal_boundary_conditions_study",
+      "publisher": "Nexperia",
+      "readSections": [
+        "2.2 Junction to ambient",
+        "Boundary-condition study",
+        "Measured versus calibrated simulated structure-function comparison"
+      ],
+      "summary": "The study shows that heat transfer continues through the mounting base, board and environment, so a lower local package resistance alone need not rank system temperatures correctly. It compares measurements and calibrated simulations. C08 takes the boundary-condition lesson without adopting its product results or claiming comparable calibration.",
+      "useInC08": "Controlled mounting/ambient comparisons and the calibration evidence still missing.",
+      "doesNotSupport": [
+        "Our model being calibrated",
+        "Numerical transfer from those MOSFET packages to this dual-die example"
+      ],
+      "accessedDate": "2026-12-09",
+      "accessMethod": "Public web source opened and relevant text read; no authenticated API.",
+      "verbatimQuotedWords": 0
+    }
+  ],
+  "cues": [
+    {
+      "key": "thermal-route",
+      "start": 0,
+      "end": 30,
+      "sourceIds": [
+        "ase-thermal",
+        "cadence-integrity"
+      ],
+      "originalExample": true,
+      "sourceBoundary": "Official sources support concepts and workflow; numerical values are original declared assumptions, not extracted source data.",
+      "numericalBindings": [
+        {
+          "file": "../C08_NUMERICAL_SPEC_RESULTS.json",
+          "jsonPath": "parameters",
+          "value": {
+            "R_A_to_S_K_per_W": 1.5,
+            "R_B_to_S_K_per_W": 2.0,
+            "R_A_to_B_K_per_W": 8.0,
+            "R_S_to_ambient_K_per_W": 2.0,
+            "C_A_J_per_K": 0.08,
+            "C_B_J_per_K": 0.04,
+            "C_S_J_per_K": 10.0,
+            "ambient_degC": 25.0
+          }
+        },
+        {
+          "file": "../C08_NUMERICAL_SPEC_RESULTS.json",
+          "jsonPath": "limitations",
+          "value": [
+            "No intradie hotspot field, CFD, geometry extraction or measured thermal impedance.",
+            "Constant coefficients ignore temperature-dependent conductivity, leakage feedback, radiation nonlinearity and changing fan/flow conditions.",
+            "No 85C/80C rating is asserted for any real product; both are lesson screening limits.",
+            "A thermal analytical PASS does not resolve C07 contact-overload or100MHz impedance failures.",
+            "Power is heat deposited in each node; no unqualified equivalence to C07 supply power or duplicate rail-loss term."
+          ]
+        }
+      ],
+      "visual": {
+        "station": "thermal-thermal-route",
+        "subchapter": 1,
+        "shot": "planned-model-overlook-to-thermal-route",
+        "diagram": {
+          "type": "three-isothermal-node-thermal-teaching-reconstruction",
+          "focus": [
+            "辨認A、B、共用spreader和環境四個角色；只有三個有限熱容節點。",
+            "把C07電氣HOLD保留，熱模型不是供電放行。",
+            "只承諾三個節點溫度，不能把色塊稱為晶粒內熱點場。",
+            "定義本片任務：同條件下比較穩態、單脈衝與重複脈衝。"
+          ],
+          "scenarioRef": "C08_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "rendered": false,
+        "spatialTemperatureField": false,
+        "routeContinuity": {
+          "arriveFrom": "C07",
+          "departTo": "power-and-boundary"
+        }
+      },
+      "id": "c08-01",
+      "title": {
+        "zh-TW": "從功率走到熱出口",
+        "en": "Follow heat from power to ambient",
+        "ja": "発熱から外気への経路をたどる",
+        "ko": "발열에서 주변 환경까지 열 경로 추적",
+        "zh-CN": "从功率走到热出口"
+      },
+      "shortTitle": {
+        "zh-TW": "從功率走到熱出口",
+        "en": "Follow heat from power to ambient",
+        "ja": "発熱から外気への経路をたどる",
+        "ko": "발열에서 주변 환경까지 열 경로 추적",
+        "zh-CN": "从功率走到热出口"
+      },
+      "text": {
+        "zh-TW": "從上方辨認晶粒節點A與B、共用均熱體S，以及通往環境的熱出口。只有三個節點儲熱，每個節點代表一個均勻溫度，不是已解出的晶粒內熱點分布。在這個原創教學熱網路內比較穩態、單次脈衝與重複脈衝，尚未量測任何硬體溫度。C07的電氣HOLD仍然有效，熱計算不能解除接點電流或阻抗的失敗。",
+        "zh-CN": "从上方辨认裸片节点A与B、共用均热体S，以及通往环境的热出口。只有三个节点储热，每个节点代表一个均匀温度，不是已解出的裸片内热点分布。在这个原创教学热网络内比较稳态、单次脉冲与重复脉冲，尚未量测任何硬件温度。C07的电气HOLD仍然有效，热计算不能解除接点电流或阻抗的失败。",
+        "en": "From above, identify die nodes A and B, their shared spreader S, and the ambient heat outlet. Only three nodes store heat; each represents one uniform temperature, not a resolved hotspot field inside a die. Compare steady operation, one pulse and repeated pulses within this original teaching network; no hardware temperatures have been measured. C07 electrical HOLD remains in force; a thermal calculation cannot clear its contact-current or impedance failures.",
+        "ja": "上方からダイ節点AとB、共通のヒートスプレッダS、周囲への放熱出口を確認します。熱を蓄えるのは三つの節点だけで、各節点は一様な温度を表し、ダイ内部のホットスポット分布を解いたものではありません。この独自の教材用熱回路で定常動作、単発パルス、反復パルスを比較しますが、実機温度は測定していません。C07の電気的なHOLDは継続し、熱計算で接点電流やインピーダンスの不合格を解消することはできません。",
+        "ko": "위에서 다이 노드 A와 B, 공통 열 확산체 S, 주변 환경으로 향하는 방열 출구를 확인합니다. 열을 저장하는 노드는 세 개뿐이며 각 노드는 균일한 온도 하나를 나타내므로 다이 내부의 핫스폿 분포를 계산한 것은 아닙니다. 이 독창적 교육용 열 회로에서 정상 운전, 단일 펄스, 반복 펄스를 비교하며 실제 하드웨어 온도는 측정하지 않았습니다. C07의 전기적 HOLD는 유지되며 열 계산으로 접점 전류나 임피던스의 실패를 해소할 수 없습니다."
+      }
+    },
+    {
+      "key": "power-and-boundary",
+      "start": 30,
+      "end": 60,
+      "sourceIds": [
+        "ase-thermal",
+        "ti-spra953d"
+      ],
+      "originalExample": true,
+      "sourceBoundary": "Official sources support concepts and workflow; numerical values are original declared assumptions, not extracted source data.",
+      "numericalBindings": [
+        {
+          "file": "../C08_NUMERICAL_SPEC_RESULTS.json",
+          "jsonPath": "baseline",
+          "value": {
+            "inputPowerW": [
+              8.0,
+              4.0,
+              0.0
+            ],
+            "temperaturesDegC": [
+              60.47826086956522,
+              57.69565217391305,
+              49.00000000000001
+            ],
+            "heatFlowsW_AtoS_BtoS_AtoB_StoAmbient": [
+              7.652173913043474,
+              4.34782608695652,
+              0.3478260869565215,
+              12.000000000000004
+            ],
+            "nodalBalanceResidualW": [
+              3.552713678800501e-15,
+              0.0,
+              -7.105427357601002e-15
+            ],
+            "nodeLimitsDegC": {
+              "A": 85,
+              "B": 80
+            },
+            "analyticalScreen": [
+              "PASS",
+              "PASS"
+            ]
+          }
+        },
+        {
+          "file": "../C08_NUMERICAL_SPEC_RESULTS.json",
+          "jsonPath": "parameters",
+          "value": {
+            "R_A_to_S_K_per_W": 1.5,
+            "R_B_to_S_K_per_W": 2.0,
+            "R_A_to_B_K_per_W": 8.0,
+            "R_S_to_ambient_K_per_W": 2.0,
+            "C_A_J_per_K": 0.08,
+            "C_B_J_per_K": 0.04,
+            "C_S_J_per_K": 10.0,
+            "ambient_degC": 25.0
+          }
+        }
+      ],
+      "visual": {
+        "station": "thermal-power-and-boundary",
+        "subchapter": 2,
+        "shot": "planned-model-overlook-to-power-and-boundary",
+        "diagram": {
+          "type": "three-isothermal-node-thermal-teaching-reconstruction",
+          "focus": [
+            "A/B基準沉積熱功率為8/4W，並非直接從C07電流換算。",
+            "環境25C且每次計算固定；候選35C是另一獨立條件。",
+            "A85C、B80C只是課程篩選線，不是產品額定值。",
+            "確認初始狀態是基準熱平衡，不能從環境溫度重新起跑。"
+          ],
+          "scenarioRef": "C08_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "rendered": false,
+        "spatialTemperatureField": false,
+        "routeContinuity": {
+          "arriveFrom": "thermal-route",
+          "departTo": "thermal-network"
+        }
+      },
+      "id": "c08-02",
+      "title": {
+        "zh-TW": "寫清楚功率地圖與環境",
+        "en": "Declare power map and ambient",
+        "ja": "発熱分布と周囲温度を明示する",
+        "ko": "발열 분포와 주변 온도 명시",
+        "zh-CN": "写清楚功率地图与环境"
+      },
+      "shortTitle": {
+        "zh-TW": "寫清楚功率地圖與環境",
+        "en": "Declare power map and ambient",
+        "ja": "発熱分布と周囲温度を明示する",
+        "ko": "발열 분포와 주변 온도 명시",
+        "zh-CN": "写清楚功率地图与环境"
+      },
+      "text": {
+        "zh-TW": "假設A沉積八瓦熱功率、B四瓦，這是新的熱分析假設，並非換算C07電流。這次計算把環境固定在攝氏25度，所有熱阻、熱容與功率數值都是教學假設。把A攝氏85度與B80度設為假想篩選線，不能當成產品額定值。脈衝必須從既有十二瓦熱平衡出發，不是把所有節點重設為環境溫度。",
+        "zh-CN": "假设A沉积八瓦热功率、B四瓦，这是新的热分析假设，并非换算C07电流。这次计算把环境固定在摄氏25度，所有热阻、热容与功率数值都是教学假设。把A摄氏85度与B80度设为假想筛选线，不能当成产品额定值。脉冲必须从既有十二瓦热平衡出发，不是把所有节点重设为环境温度。",
+        "en": "Assign eight watts of deposited heat to A and four to B; these are new assumptions, not converted C07 currents. Hold ambient at 25 degrees Celsius for this run; every resistance, heat capacity and power value is a teaching assumption. Use 85 degrees for A and 80 for B as hypothetical screening limits, never as product ratings. Start the pulse from the existing twelve-watt thermal equilibrium, rather than restarting all nodes at ambient.",
+        "ja": "Aに八ワット、Bに四ワットの発熱を与えますが、これは新しい仮定でありC07の電流を換算したものではありません。この計算の周囲温度は摂氏25度に固定し、熱抵抗、熱容量、発熱電力はすべて教材の仮定とします。Aの85度とBの80度は仮の判定限界であり、製品の定格として扱ってはいけません。パルスは既存の十二ワットの熱平衡から開始し、全節点を周囲温度へ戻してはいけません。",
+        "ko": "A에 8와트, B에 4와트의 열을 발생시키며 이는 새로운 가정으로 C07 전류를 환산한 값이 아닙니다. 이 계산에서는 주변 온도를 섭씨 25도로 고정하고 모든 열저항, 열용량, 발열 전력은 교육용 가정으로 둡니다. A의 85도와 B의 80도는 가상의 판정 한계이며 제품 정격으로 취급해서는 안 됩니다. 펄스는 기존 12와트 열 평형 상태에서 시작하며 모든 노드를 주변 온도로 초기화하지 않습니다."
+      }
+    },
+    {
+      "key": "thermal-network",
+      "start": 60,
+      "end": 90,
+      "sourceIds": [
+        "nexperia-an11261"
+      ],
+      "originalExample": true,
+      "sourceBoundary": "Official sources support concepts and workflow; numerical values are original declared assumptions, not extracted source data.",
+      "numericalBindings": [
+        {
+          "file": "../C08_NUMERICAL_SPEC_RESULTS.json",
+          "jsonPath": "conductanceMatrixWPerK",
+          "value": [
+            [
+              0.7916666666666666,
+              -0.125,
+              -0.6666666666666666
+            ],
+            [
+              -0.125,
+              0.625,
+              -0.5
+            ],
+            [
+              -0.6666666666666666,
+              -0.5,
+              1.6666666666666665
+            ]
+          ]
+        },
+        {
+          "file": "../C08_NUMERICAL_SPEC_RESULTS.json",
+          "jsonPath": "heatCapacitiesJPerK",
+          "value": [
+            0.08,
+            0.04,
+            10.0
+          ]
+        }
+      ],
+      "visual": {
+        "station": "thermal-thermal-network",
+        "subchapter": 3,
+        "shot": "planned-model-overlook-to-thermal-network",
+        "diagram": {
+          "type": "three-isothermal-node-thermal-teaching-reconstruction",
+          "focus": [
+            "R_AS1.5、R_BS2、R_AB8、R_Sa2K/W全部為教學假設。",
+            "C_A0.08、C_B0.04、C_S10J/K代表節點儲熱。",
+            "熱阻支路導熱，熱容儲熱；熱容不是另一條穩態散熱路。",
+            "指認q_AB方向並保留負號可能代表B流向A。"
+          ],
+          "scenarioRef": "C08_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "rendered": false,
+        "spatialTemperatureField": false,
+        "routeContinuity": {
+          "arriveFrom": "power-and-boundary",
+          "departTo": "steady-balance"
+        }
+      },
+      "id": "c08-03",
+      "title": {
+        "zh-TW": "建立三節點熱網路",
+        "en": "Build the three-node thermal network",
+        "ja": "三節点の熱回路を組む",
+        "ko": "세 노드 열 회로 구성",
+        "zh-CN": "建立三节点热网络"
+      },
+      "shortTitle": {
+        "zh-TW": "建立三節點熱網路",
+        "en": "Build the three-node thermal network",
+        "ja": "三節点の熱回路を組む",
+        "ko": "세 노드 열 회로 구성",
+        "zh-CN": "建立三节点热网络"
+      },
+      "text": {
+        "zh-TW": "沿A到S、B到S、A到B、S到環境追蹤熱阻，依序為每瓦1.5、二、八與二克耳文。A、B、S的熱容依序為每克耳文0.08、0.04與十焦耳。熱阻支路傳熱，熱容儲存能量，儲熱並不增加穩態的散熱出口。把橫向熱流的正方向定為A到B，算出負值則代表熱流朝向A。",
+        "zh-CN": "沿A到S、B到S、A到B、S到环境追踪热阻，依序为每瓦1.5、二、八与二开尔文。A、B、S的热容依序为每开尔文0.08、0.04与十焦耳。热阻支路传热，热容储存能量，储热并不增加稳态的散热出口。把横向热流的正方向定为A到B，算出负值则代表热流朝向A。",
+        "en": "Follow resistances A to S, B to S, A to B, and S to ambient: 1.5, two, eight and two kelvins per watt. The respective heat capacities of A, B and S are 0.08, 0.04 and ten joules per kelvin. Resistive branches conduct heat while heat capacities store energy; storage creates no extra steady heat outlet. Define positive lateral heat flow from A toward B; a negative calculated value means heat travels toward A.",
+        "ja": "AからS、BからS、AからB、Sから周囲への熱抵抗は、順に一ワット当たり1.5、二、八、二ケルビンです。A、B、Sの熱容量は順に一ケルビン当たり0.08、0.04、十ジュールです。抵抗枝は熱を伝え、熱容量はエネルギーを蓄えますが、蓄熱によって定常放熱の出口が増えるわけではありません。横方向熱流の正方向をAからBと定め、計算値が負なら熱はAへ流れます。",
+        "ko": "A에서 S, B에서 S, A에서 B, S에서 주변 환경으로 향하는 열저항은 순서대로 와트당 1.5, 2, 8, 2켈빈입니다. A, B, S의 열용량은 각각 켈빈당 0.08, 0.04, 10줄입니다. 저항 분기는 열을 전달하고 열용량은 에너지를 저장하며 열 저장이 정상 상태의 방열 출구를 추가하지는 않습니다. 횡방향 열 흐름의 양의 방향을 A에서 B로 정하며 계산값이 음수이면 열이 A로 흐릅니다."
+      }
+    },
+    {
+      "key": "steady-balance",
+      "start": 90,
+      "end": 120,
+      "sourceIds": [
+        "nexperia-an11261"
+      ],
+      "originalExample": true,
+      "sourceBoundary": "Official sources support concepts and workflow; numerical values are original declared assumptions, not extracted source data.",
+      "numericalBindings": [
+        {
+          "file": "../C08_NUMERICAL_SPEC_RESULTS.json",
+          "jsonPath": "baseline",
+          "value": {
+            "inputPowerW": [
+              8.0,
+              4.0,
+              0.0
+            ],
+            "temperaturesDegC": [
+              60.47826086956522,
+              57.69565217391305,
+              49.00000000000001
+            ],
+            "heatFlowsW_AtoS_BtoS_AtoB_StoAmbient": [
+              7.652173913043474,
+              4.34782608695652,
+              0.3478260869565215,
+              12.000000000000004
+            ],
+            "nodalBalanceResidualW": [
+              3.552713678800501e-15,
+              0.0,
+              -7.105427357601002e-15
+            ],
+            "nodeLimitsDegC": {
+              "A": 85,
+              "B": 80
+            },
+            "analyticalScreen": [
+              "PASS",
+              "PASS"
+            ]
+          }
+        },
+        {
+          "file": "../C08_NUMERICAL_SPEC_RESULTS.json",
+          "jsonPath": "sameTotal12WDifferentPowerMaps",
+          "value": {
+            "allA": {
+              "inputPowerW": [
+                12.0,
+                0.0,
+                0.0
+              ],
+              "temperaturesDegC": [
+                64.6521739130435,
+                52.1304347826087,
+                49.000000000000014
+              ],
+              "heatFlowsW_AtoS_BtoS_AtoB_StoAmbient": [
+                10.434782608695654,
+                1.565217391304346,
+                1.5652173913043486,
+                12.000000000000005
+              ],
+              "nodalBalanceResidualW": [
+                0.0,
+                5.329070518200751e-15,
+                0.0
+              ],
+              "nodeLimitsDegC": {
+                "A": 85,
+                "B": 80
+              },
+              "analyticalScreen": [
+                "PASS",
+                "PASS"
+              ]
+            },
+            "allB": {
+              "inputPowerW": [
+                0.0,
+                12.0,
+                0.0
+              ],
+              "temperaturesDegC": [
+                52.1304347826087,
+                68.82608695652175,
+                49.00000000000001
+              ],
+              "heatFlowsW_AtoS_BtoS_AtoB_StoAmbient": [
+                2.0869565217391277,
+                9.913043478260867,
+                -2.0869565217391304,
+                12.000000000000004
+              ],
+              "nodalBalanceResidualW": [
+                3.552713678800501e-15,
+                0.0,
+                -7.105427357601002e-15
+              ],
+              "nodeLimitsDegC": {
+                "A": 85,
+                "B": 80
+              },
+              "analyticalScreen": [
+                "PASS",
+                "PASS"
+              ]
+            }
+          }
+        }
+      ],
+      "visual": {
+        "station": "thermal-steady-balance",
+        "subchapter": 4,
+        "shot": "planned-model-overlook-to-steady-balance",
+        "diagram": {
+          "type": "three-isothermal-node-thermal-teaching-reconstruction",
+          "focus": [
+            "解Gtheta=P，環境只在最後加回一次。",
+            "基準A60.4783C、B57.6957C、S49C。",
+            "流向環境12W恰等於總熱功率，內部耦合熱流不重複算。",
+            "同總12W改變A/B分布仍會改變各節點溫度。"
+          ],
+          "scenarioRef": "C08_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "rendered": false,
+        "spatialTemperatureField": false,
+        "routeContinuity": {
+          "arriveFrom": "thermal-network",
+          "departTo": "single-pulse"
+        }
+      },
+      "id": "c08-04",
+      "title": {
+        "zh-TW": "先解穩態並查能量平衡",
+        "en": "Solve steady state and check energy",
+        "ja": "定常状態を解き熱収支を確認する",
+        "ko": "정상 상태와 열 수지 확인",
+        "zh-CN": "先解稳态并查能量平衡"
+      },
+      "shortTitle": {
+        "zh-TW": "先解穩態並查能量平衡",
+        "en": "Solve steady state and check energy",
+        "ja": "定常状態を解き熱収支を確認する",
+        "ko": "정상 상태와 열 수지 확인",
+        "zh-CN": "先解稳态并查能量平衡"
+      },
+      "text": {
+        "zh-TW": "解導熱矩陣G乘溫升等於沉積功率，再加回一次環境溫度，取得本例以攝氏表示的節點溫度。基準溫度約為A攝氏60.4783度、B57.6957度、S49度。十二瓦排向環境，恰好等於十二瓦輸入，內部傳熱應相消，不能再算成額外損失。把相同總熱功率移到A或B會改變節點溫度，因此只知道封裝總瓦數還不夠。",
+        "zh-CN": "解导热矩阵G乘温升等于沉积功率，再加回一次环境温度，取得本例以摄氏表示的节点温度。基准温度约为A摄氏60.4783度、B57.6957度、S49度。十二瓦排向环境，恰好等于十二瓦输入，内部传热应相消，不能再算成额外损失。把相同总热功率移到A或B会改变节点温度，因此只知道封装总瓦数还不够。",
+        "en": "Solve conductance matrix G times temperature rise equals deposited power, then add ambient once to obtain node temperature on the stated Celsius scale. The baseline temperatures are approximately 60.4783 degrees Celsius at A, 57.6957 at B, and 49 at S. Twelve watts leave for ambient, matching the twelve-watt input; internal transfers must cancel rather than become extra losses. Moving the same total heat between A and B changes their temperatures, so total package watts alone cannot predict either node.",
+        "ja": "コンダクタンス行列Gと温度上昇の積が発熱電力に等しい式を解き、周囲温度を一度だけ加え、この例では摂氏で示す節点温度を求めます。基準温度はAが約摂氏60.4783度、Bが57.6957度、Sが49度です。周囲へ出る十二ワットは入力十二ワットと一致し、内部の熱移動は相殺して余分な損失として数えません。同じ総発熱をAとBの間で移すと各温度が変わるため、パッケージ全体のワット数だけでは各節点温度を予測できません。",
+        "ko": "열 컨덕턴스 행렬 G와 온도 상승의 곱이 발열 전력과 같다는 식을 풀고 주변 온도를 한 번 더해 이 예제에서 섭씨로 표시하는 노드 온도를 구합니다. 기준 온도는 A가 약 섭씨 60.4783도, B가 57.6957도, S가 49도입니다. 주변 환경으로 나가는 12와트는 입력 12와트와 일치하며 내부 열 전달은 상쇄되어야 하고 추가 손실로 세지 않습니다. 같은 총 발열을 A와 B 사이에서 옮기면 각 온도가 바뀌므로 패키지 총 와트 수만으로는 각 노드 온도를 예측할 수 없습니다."
+      }
+    },
+    {
+      "key": "single-pulse",
+      "start": 120,
+      "end": 150,
+      "sourceIds": [
+        "nexperia-an11261"
+      ],
+      "originalExample": true,
+      "sourceBoundary": "Official sources support concepts and workflow; numerical values are original declared assumptions, not extracted source data.",
+      "numericalBindings": [
+        {
+          "file": "../C08_NUMERICAL_SPEC_RESULTS.json",
+          "jsonPath": "singlePulse",
+          "value": {
+            "definition": "A=16 W and B=4 W for 0<=t<0.5 s; A returns to8 W at0.5 s. Initial state is the12 W baseline steady state, not ambient.",
+            "at0_5SecondsDegC": [
+              71.03098065314435,
+              59.97338295686989,
+              49.30329961619763
+            ],
+            "peaksOver120Seconds": [
+              {
+                "node": "A",
+                "timeSeconds": 0.5,
+                "temperatureDegC": 71.03098065314435
+              },
+              {
+                "node": "B",
+                "timeSeconds": 0.5039164451883773,
+                "temperatureDegC": 59.97565342802938
+              },
+              {
+                "node": "S",
+                "timeSeconds": 0.9138401947039344,
+                "temperatureDegC": 49.38258665175627
+              }
+            ],
+            "initialDerivativesKPerS": [
+              100.00000000000004,
+              0.0,
+              -7.105427357601002e-16
+            ],
+            "first0_5SecondAbsoluteEnergyBalance": {
+              "inputJ": 10.0,
+              "ambientHeatJ": 6.031677024019265,
+              "storedEnergyChangeJ": 3.9683229759808047,
+              "residualJ": -6.972200594645983e-14
+            },
+            "incremental120SecondEnergyBalance": {
+              "additionalHeatInputJ": 4.0,
+              "incrementalAmbientHeatOver120sJ": 3.989156515557397,
+              "remainingStoredEnergyAt120sJ": 0.010843484443150829,
+              "residualJ": -5.479713904854577e-13
+            }
+          }
+        },
+        {
+          "file": "../C08_NUMERICAL_SPEC_RESULTS.json",
+          "jsonPath": "sustainedHigh",
+          "value": {
+            "inputPowerW": [
+              16.0,
+              4.0,
+              0.0
+            ],
+            "temperaturesDegC": [
+              86.91304347826087,
+              75.78260869565219,
+              65.0
+            ],
+            "heatFlowsW_AtoS_BtoS_AtoB_StoAmbient": [
+              14.608695652173916,
+              5.39130434782609,
+              1.391304347826087,
+              20.000000000000004
+            ],
+            "nodalBalanceResidualW": [
+              0.0,
+              -3.552713678800501e-15,
+              1.4210854715202004e-14
+            ],
+            "nodeLimitsDegC": {
+              "A": 85,
+              "B": 80
+            },
+            "analyticalScreen": [
+              "FAIL",
+              "PASS"
+            ]
+          }
+        }
+      ],
+      "visual": {
+        "station": "thermal-single-pulse",
+        "subchapter": 5,
+        "shot": "planned-model-overlook-to-single-pulse",
+        "diagram": {
+          "type": "three-isothermal-node-thermal-teaching-reconstruction",
+          "focus": [
+            "A在0至0.5s改為16W，B保持4W，之後回到基準。",
+            "這是理想功率階躍，溫度連續，沒有無限能量或瞬間溫度跳變。",
+            "A在0.5s約71.0310C，不等同持續高負載86.9130C。",
+            "比較負載持續時間，不能只看相同峰值功率。"
+          ],
+          "scenarioRef": "C08_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "rendered": false,
+        "spatialTemperatureField": false,
+        "routeContinuity": {
+          "arriveFrom": "steady-balance",
+          "departTo": "heat-storage"
+        }
+      },
+      "id": "c08-05",
+      "title": {
+        "zh-TW": "以同一模型承受半秒脈衝",
+        "en": "Apply the half-second pulse",
+        "ja": "半秒の発熱パルスを加える",
+        "ko": "반초 발열 펄스 인가",
+        "zh-CN": "以同一模型承受半秒脉冲"
+      },
+      "shortTitle": {
+        "zh-TW": "以同一模型承受半秒脈衝",
+        "en": "Apply the half-second pulse",
+        "ja": "半秒の発熱パルスを加える",
+        "ko": "반초 발열 펄스 인가",
+        "zh-CN": "以同一模型承受半秒脉冲"
+      },
+      "text": {
+        "zh-TW": "從零到半秒，把A由八瓦提高到十六瓦，B維持四瓦，之後將A恢復原功率。理想功率階躍改變升溫速率，有限熱容使溫度保持連續，並沒有衝擊式能量輸入。A在半秒約達攝氏71.0310度，持續高功率的穩態則達86.9130度。兩者的高負載功率相同，持續時間不同，短脈衝的結果不能核准連續運轉。",
+        "zh-CN": "从零到半秒，把A由八瓦提高到十六瓦，B维持四瓦，之后将A恢复原功率。理想功率阶跃改变升温速率，有限热容使温度保持连续，并没有冲击式能量输入。A在半秒约达摄氏71.0310度，持续高功率的稳态则达86.9130度。两者的高负载功率相同，持续时间不同，短脉冲的结果不能核准连续运转。",
+        "en": "From zero to half a second, raise A from eight to sixteen watts while B stays at four, then restore A. This ideal power step changes the heating rate; finite heat capacities keep temperatures continuous without an impulsive energy input. A reaches approximately 71.0310 degrees Celsius at half a second, compared with 86.9130 under sustained high power. The pulse and sustained case have equal high power but different duration; the brief result cannot qualify continuous operation.",
+        "ja": "零秒から半秒までAを八ワットから十六ワットへ上げ、Bは四ワットに保ち、その後Aを元に戻します。理想的な電力ステップは温度変化率を変えますが、有限の熱容量により温度は連続で、衝撃的なエネルギー入力はありません。Aは半秒で約摂氏71.0310度となり、高電力を継続した場合の86.9130度とは異なります。パルスと継続負荷は高電力値が同じでも時間が異なり、短時間の結果で連続運転を認定することはできません。",
+        "ko": "0초부터 반초까지 A를 8와트에서 16와트로 높이고 B는 4와트로 유지한 뒤 A를 원래 전력으로 되돌립니다. 이상적인 전력 계단은 온도 변화율을 바꾸지만 유한한 열용량 때문에 온도는 연속이며 충격적인 에너지 입력은 없습니다. A는 반초에 약 섭씨 71.0310도에 도달하며 고전력을 계속 유지할 때의 86.9130도와 다릅니다. 펄스와 지속 부하는 높은 전력값이 같아도 지속 시간이 다르므로 짧은 결과로 연속 운전을 승인할 수 없습니다."
+      }
+    },
+    {
+      "key": "heat-storage",
+      "start": 150,
+      "end": 180,
+      "sourceIds": [
+        "nexperia-an11261"
+      ],
+      "originalExample": true,
+      "sourceBoundary": "Official sources support concepts and workflow; numerical values are original declared assumptions, not extracted source data.",
+      "numericalBindings": [
+        {
+          "file": "../C08_NUMERICAL_SPEC_RESULTS.json",
+          "jsonPath": "singlePulse.incremental120SecondEnergyBalance",
+          "value": {
+            "additionalHeatInputJ": 4.0,
+            "incrementalAmbientHeatOver120sJ": 3.989156515557397,
+            "remainingStoredEnergyAt120sJ": 0.010843484443150829,
+            "residualJ": -5.479713904854577e-13
+          }
+        },
+        {
+          "file": "../C08_NUMERICAL_SPEC_RESULTS.json",
+          "jsonPath": "singlePulse.peaksOver120Seconds",
+          "value": [
+            {
+              "node": "A",
+              "timeSeconds": 0.5,
+              "temperatureDegC": 71.03098065314435
+            },
+            {
+              "node": "B",
+              "timeSeconds": 0.5039164451883773,
+              "temperatureDegC": 59.97565342802938
+            },
+            {
+              "node": "S",
+              "timeSeconds": 0.9138401947039344,
+              "temperatureDegC": 49.38258665175627
+            }
+          ]
+        }
+      ],
+      "visual": {
+        "station": "thermal-heat-storage",
+        "subchapter": 6,
+        "shot": "planned-model-overlook-to-heat-storage",
+        "diagram": {
+          "type": "three-isothermal-node-thermal-teaching-reconstruction",
+          "focus": [
+            "額外輸入8W×0.5s=4J，不把基準12W重複列為事件熱量。",
+            "B峰值在脈衝結束後約0.5039s，S約0.9138s。",
+            "驗算額外排熱加剩餘儲熱等於4J。",
+            "停止額外輸入並不代表每個節點立即降溫。"
+          ],
+          "scenarioRef": "C08_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "rendered": false,
+        "spatialTemperatureField": false,
+        "routeContinuity": {
+          "arriveFrom": "single-pulse",
+          "departTo": "periodic-peak"
+        }
+      },
+      "id": "c08-06",
+      "title": {
+        "zh-TW": "追蹤延遲熱流與四焦耳",
+        "en": "Track delayed heat and four joules",
+        "ja": "遅れて流れる熱と四ジュールを追う",
+        "ko": "지연되는 열 흐름과 4줄 추적",
+        "zh-CN": "追踪延迟热流与四焦耳"
+      },
+      "shortTitle": {
+        "zh-TW": "追蹤延遲熱流與四焦耳",
+        "en": "Track delayed heat and four joules",
+        "ja": "遅れて流れる熱と四ジュールを追う",
+        "ko": "지연되는 열 흐름과 4줄 추적",
+        "zh-CN": "追踪延迟热流与四焦耳"
+      },
+      "text": {
+        "zh-TW": "額外脈衝提供八瓦乘半秒，也就是四焦耳，必須和基準熱量分開記帳。B約在0.5039秒、S約在0.9138秒達到最高溫，都晚於額外功率停止的時刻。到120秒，額外排熱加剩餘儲熱仍等於四焦耳，剩餘能量並不是零。先檢查各節點的流入與流出熱量，再判斷是否降溫，停止額外功率不會讓每個節點立刻冷卻。",
+        "zh-CN": "额外脉冲提供八瓦乘半秒，也就是四焦耳，必须和基准热量分开记账。B约在0.5039秒、S约在0.9138秒达到最高温，都晚于额外功率停止的时刻。到120秒，额外排热加剩余储热仍等于四焦耳，剩余能量并不是零。先检查各节点的流入与流出热量，再判断是否降温，停止额外功率不会让每个节点立刻冷却。",
+        "en": "The additional pulse contributes eight watts for half a second, or four joules, separate from baseline heat. B peaks around 0.5039 seconds and S around 0.9138 seconds, after the added power has already stopped. At 120 seconds, additional heat discharged plus remaining stored energy still equals four joules; the remaining energy is not zero. Check each node’s incoming and outgoing heat before expecting cooling; ending the extra power does not instantly cool every node.",
+        "ja": "追加パルスは八ワットを半秒間与えるため四ジュールとなり、基準の熱とは別に計上します。追加電力が止まった後も、Bは約0.5039秒、Sは約0.9138秒で最高温度になります。120秒で追加の排熱と残留蓄熱を足すと四ジュールとなり、残留エネルギーは零ではありません。冷却を予想する前に各節点の流入熱と流出熱を確認し、追加電力の停止で全節点が即座に冷えるとは考えません。",
+        "ko": "추가 펄스는 8와트를 반초 동안 공급하므로 4줄이며 기준 열과 별도로 계산합니다. 추가 전력이 멈춘 뒤에도 B는 약 0.5039초, S는 약 0.9138초에 최고 온도에 도달합니다. 120초에서 추가 방출 열과 남은 저장 에너지를 더하면 4줄이며 잔여 에너지는 0이 아닙니다. 냉각을 예상하기 전에 각 노드의 유입 및 유출 열을 확인해야 하며 추가 전력이 멈춰도 모든 노드가 즉시 식는 것은 아닙니다."
+      }
+    },
+    {
+      "key": "periodic-peak",
+      "start": 180,
+      "end": 210,
+      "sourceIds": [
+        "nexperia-an11261"
+      ],
+      "originalExample": true,
+      "sourceBoundary": "Official sources support concepts and workflow; numerical values are original declared assumptions, not extracted source data.",
+      "numericalBindings": [
+        {
+          "file": "../C08_NUMERICAL_SPEC_RESULTS.json",
+          "jsonPath": "periodic",
+          "value": {
+            "onSeconds": 0.5,
+            "periodSeconds": 2.0,
+            "dutyCycle": 0.25,
+            "averagePowerW": [
+              10.0,
+              4.0,
+              0.0
+            ],
+            "cycleStartDegC": [
+              64.37512498976133,
+              61.58713962937522,
+              52.874759733776905
+            ],
+            "pulseEndDegC": [
+              74.83275477162314,
+              63.769916239310064,
+              53.083517530739314
+            ],
+            "cycleAverageDegC": [
+              67.08695652173915,
+              62.21739130434784,
+              53.00000000000002
+            ],
+            "peaksInOneSteadyCycle": [
+              {
+                "node": "A",
+                "timeSeconds": 0.5,
+                "temperatureDegC": 74.83275477162314
+              },
+              {
+                "node": "B",
+                "timeSeconds": 0.5032668084536741,
+                "temperatureDegC": 63.771513276830554
+              },
+              {
+                "node": "S",
+                "timeSeconds": 0.6535715725914097,
+                "temperatureDegC": 53.11879594190748
+              }
+            ]
+          }
+        }
+      ],
+      "visual": {
+        "station": "thermal-periodic-peak",
+        "subchapter": 7,
+        "shot": "planned-model-overlook-to-periodic-peak",
+        "diagram": {
+          "type": "three-isothermal-node-thermal-teaching-reconstruction",
+          "focus": [
+            "每2s重複0.5s高負載，佔空比25%。",
+            "先求週期固定點，不把第一次脈衝當週期穩態。",
+            "平均總功率14W只能給平均節點溫度。",
+            "週期A峰值約74.8328C，須另外判讀最高溫。"
+          ],
+          "scenarioRef": "C08_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "rendered": false,
+        "spatialTemperatureField": false,
+        "routeContinuity": {
+          "arriveFrom": "heat-storage",
+          "departTo": "fair-comparison"
+        }
+      },
+      "id": "c08-07",
+      "title": {
+        "zh-TW": "分開週期平均與最高溫",
+        "en": "Separate periodic mean from peak",
+        "ja": "周期平均と最高温度を分ける",
+        "ko": "주기 평균과 최고 온도 구분",
+        "zh-CN": "分开周期平均与最高温"
+      },
+      "shortTitle": {
+        "zh-TW": "分開週期平均與最高溫",
+        "en": "Separate periodic mean from peak",
+        "ja": "周期平均と最高温度を分ける",
+        "ko": "주기 평균과 최고 온도 구분",
+        "zh-CN": "分开周期平均与最高温"
+      },
+      "text": {
+        "zh-TW": "每兩秒重複半秒高負載，佔空比為百分之25。找出結束溫度等於開始溫度的週期，不要每次都重設為第一個脈衝的初始狀態。平均總功率為十四瓦，在這個固定係數線性模型內，它決定的是週期平均溫度。A的週期最高溫約為攝氏74.8328度，因此平均溫度計算不能取代最高溫檢查。",
+        "zh-CN": "每两秒重复半秒高负载，占空比为百分之25。找出结束温度等于开始温度的周期，不要每次都重设为第一个脉冲的初始状态。平均总功率为十四瓦，在这个固定系数线性模型内，它决定的是周期平均温度。A的周期最高温约为摄氏74.8328度，因此平均温度计算不能取代最高温检查。",
+        "en": "Repeat half a second of high power every two seconds, giving a 25 percent duty cycle. Find a cycle whose ending temperatures equal its starting temperatures; do not reset to the first pulse’s initial state. Average total power is fourteen watts, which determines cycle-average temperatures only within this constant linear model. A’s periodic peak is approximately 74.8328 degrees Celsius, so an average-temperature calculation must not replace the peak check.",
+        "ja": "二秒ごとに半秒の高電力を繰り返すと、デューティ比は25パーセントです。終了温度と開始温度が一致する周期を求め、最初の単発パルスの初期状態に毎回戻してはいけません。平均総電力は十四ワットで、この係数一定の線形モデルでは周期平均温度を決めます。Aの周期最高温度は約摂氏74.8328度であり、平均温度の計算を最高温度の確認の代わりにはできません。",
+        "ko": "2초마다 반초의 고전력을 반복하면 듀티비는 25퍼센트입니다. 종료 온도와 시작 온도가 같은 주기를 구하며 매번 첫 단일 펄스의 초기 상태로 되돌리지 않습니다. 평균 총 전력은 14와트이며 계수가 일정한 이 선형 모델에서는 주기 평균 온도를 결정합니다. A의 주기 최고 온도는 약 섭씨 74.8328도이므로 평균 온도 계산이 최고 온도 검사를 대신할 수 없습니다."
+      }
+    },
+    {
+      "key": "fair-comparison",
+      "start": 210,
+      "end": 240,
+      "sourceIds": [
+        "ti-spra953d",
+        "nexperia-ian50019"
+      ],
+      "originalExample": true,
+      "sourceBoundary": "Official sources support concepts and workflow; numerical values are original declared assumptions, not extracted source data.",
+      "numericalBindings": [
+        {
+          "file": "../C08_NUMERICAL_SPEC_RESULTS.json",
+          "jsonPath": "comparison",
+          "value": {
+            "baseline25C_Rsa2": {
+              "inputPowerW": [
+                8.0,
+                4.0,
+                0.0
+              ],
+              "temperaturesDegC": [
+                60.47826086956522,
+                57.69565217391305,
+                49.00000000000001
+              ],
+              "heatFlowsW_AtoS_BtoS_AtoB_StoAmbient": [
+                7.652173913043474,
+                4.34782608695652,
+                0.3478260869565215,
+                12.000000000000004
+              ],
+              "nodalBalanceResidualW": [
+                3.552713678800501e-15,
+                0.0,
+                -7.105427357601002e-15
+              ],
+              "nodeLimitsDegC": {
+                "A": 85,
+                "B": 80
+              },
+              "analyticalScreen": [
+                "PASS",
+                "PASS"
+              ]
+            },
+            "candidate25C_Rsa1_2": {
+              "inputPowerW": [
+                8.0,
+                4.0,
+                0.0
+              ],
+              "temperaturesDegC": [
+                50.87826086956522,
+                48.09565217391304,
+                39.4
+              ],
+              "heatFlowsW_AtoS_BtoS_AtoB_StoAmbient": [
+                7.652173913043479,
+                4.3478260869565215,
+                0.34782608695652195,
+                12.0
+              ],
+              "nodalBalanceResidualW": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "nodeLimitsDegC": {
+                "A": 85,
+                "B": 80
+              },
+              "analyticalScreen": [
+                "PASS",
+                "PASS"
+              ]
+            },
+            "candidate35C_Rsa1_2_UnfairBoundary": {
+              "inputPowerW": [
+                8.0,
+                4.0,
+                0.0
+              ],
+              "temperaturesDegC": [
+                60.87826086956522,
+                58.09565217391304,
+                49.4
+              ],
+              "heatFlowsW_AtoS_BtoS_AtoB_StoAmbient": [
+                7.652173913043479,
+                4.3478260869565215,
+                0.34782608695652195,
+                12.0
+              ],
+              "nodalBalanceResidualW": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "nodeLimitsDegC": {
+                "A": 85,
+                "B": 80
+              },
+              "analyticalScreen": [
+                "PASS",
+                "PASS"
+              ]
+            },
+            "candidateSustainedHigh25C": {
+              "inputPowerW": [
+                16.0,
+                4.0,
+                0.0
+              ],
+              "temperaturesDegC": [
+                70.91304347826087,
+                59.78260869565217,
+                49.0
+              ],
+              "heatFlowsW_AtoS_BtoS_AtoB_StoAmbient": [
+                14.608695652173916,
+                5.391304347826086,
+                1.3913043478260878,
+                20.0
+              ],
+              "nodalBalanceResidualW": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "nodeLimitsDegC": {
+                "A": 85,
+                "B": 80
+              },
+              "analyticalScreen": [
+                "PASS",
+                "PASS"
+              ]
+            }
+          }
+        }
+      ],
+      "visual": {
+        "station": "thermal-fair-comparison",
+        "subchapter": 8,
+        "shot": "planned-model-overlook-to-fair-comparison",
+        "diagram": {
+          "type": "three-isothermal-node-thermal-teaching-reconstruction",
+          "focus": [
+            "候選只把R_Sa改成1.2K/W，其餘網路固定。",
+            "25C下候選基準A50.8783C，比原模型低9.6K。",
+            "若候選改在35C，A60.8783C，直接和原25C的60.4783C比較會誤排序。",
+            "標明環境位置與條件，不能用不同邊界宣稱優劣。"
+          ],
+          "scenarioRef": "C08_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "rendered": false,
+        "spatialTemperatureField": false,
+        "routeContinuity": {
+          "arriveFrom": "periodic-peak",
+          "departTo": "candidate-and-corner"
+        }
+      },
+      "id": "c08-08",
+      "title": {
+        "zh-TW": "在同一環境比較散熱方案",
+        "en": "Compare cooling at the same ambient",
+        "ja": "同じ周囲温度で冷却案を比較する",
+        "ko": "동일 주변 온도에서 냉각안 비교",
+        "zh-CN": "在同一环境比较散热方案"
+      },
+      "shortTitle": {
+        "zh-TW": "在同一環境比較散熱方案",
+        "en": "Compare cooling at the same ambient",
+        "ja": "同じ周囲温度で冷却案を比較する",
+        "ko": "동일 주변 온도에서 냉각안 비교",
+        "zh-CN": "在同一环境比较散热方案"
+      },
+      "text": {
+        "zh-TW": "散熱候選方案只把S到環境的熱阻，由每瓦二克耳文改成1.2克耳文。在攝氏25度環境與基準功率下，A約為50.8783度，比原模型降低9.6克耳文。若把候選改放在攝氏35度環境，A變成60.8783度，看似比原模型的60.4783度還熱。這種排序混用了邊界條件，判斷設計優劣前，必須使用相同環境並定義環境參考位置。",
+        "zh-CN": "散热候选方案只把S到环境的热阻，由每瓦二开尔文改成1.2开尔文。在摄氏25度环境与基准功率下，A约为50.8783度，比原模型降低9.6开尔文。若把候选改放在摄氏35度环境，A变成60.8783度，看似比原模型的60.4783度还热。这种排序混用了边界条件，判断设计优劣前，必须使用相同环境并定义环境参考位置。",
+        "en": "For the cooling candidate, change only S-to-ambient resistance from two to 1.2 kelvins per watt. At 25-degree ambient and baseline power, A becomes approximately 50.8783 degrees Celsius, a reduction of 9.6 kelvins. Put that candidate at 35-degree ambient and A becomes 60.8783, apparently warmer than the original at 60.4783. That ranking mixes boundaries; compare identical ambient conditions and define where ambient is referenced before judging the design.",
+        "ja": "冷却候補では、Sから周囲への熱抵抗だけを一ワット当たり二から1.2ケルビンへ変えます。周囲25度と基準電力ではAが約摂氏50.8783度となり、元のモデルから9.6ケルビン低下します。候補だけを周囲35度に置くとAは60.8783度となり、元の60.4783度より高く見えます。その順位は異なる境界条件を混ぜているため、同じ周囲条件で比較し、周囲温度の基準位置を定めてから評価します。",
+        "ko": "냉각 후보에서는 S에서 주변 환경으로 향하는 열저항만 와트당 2켈빈에서 1.2켈빈으로 바꿉니다. 주변 25도와 기준 전력에서 A는 약 섭씨 50.8783도로 원래 모델보다 9.6켈빈 낮아집니다. 후보만 주변 35도에 두면 A는 60.8783도가 되어 원래의 60.4783도보다 높아 보입니다. 이 순위는 서로 다른 경계 조건을 섞은 것이므로 같은 주변 조건에서 비교하고 주변 온도의 기준 위치를 정의한 뒤 평가해야 합니다."
+      }
+    },
+    {
+      "key": "candidate-and-corner",
+      "start": 240,
+      "end": 270,
+      "sourceIds": [
+        "ti-spra953d"
+      ],
+      "originalExample": true,
+      "sourceBoundary": "Official sources support concepts and workflow; numerical values are original declared assumptions, not extracted source data.",
+      "numericalBindings": [
+        {
+          "file": "../C08_NUMERICAL_SPEC_RESULTS.json",
+          "jsonPath": "comparison.candidateSustainedHigh25C",
+          "value": {
+            "inputPowerW": [
+              16.0,
+              4.0,
+              0.0
+            ],
+            "temperaturesDegC": [
+              70.91304347826087,
+              59.78260869565217,
+              49.0
+            ],
+            "heatFlowsW_AtoS_BtoS_AtoB_StoAmbient": [
+              14.608695652173916,
+              5.391304347826086,
+              1.3913043478260878,
+              20.0
+            ],
+            "nodalBalanceResidualW": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "nodeLimitsDegC": {
+              "A": 85,
+              "B": 80
+            },
+            "analyticalScreen": [
+              "PASS",
+              "PASS"
+            ]
+          }
+        },
+        {
+          "file": "../C08_NUMERICAL_SPEC_RESULTS.json",
+          "jsonPath": "declaredCorner",
+          "value": {
+            "parameters": {
+              "R_A_to_S_K_per_W": 1.8,
+              "R_B_to_S_K_per_W": 2.4,
+              "R_A_to_B_K_per_W": 9.6,
+              "R_S_to_ambient_K_per_W": 1.5,
+              "C_A_J_per_K": 0.072,
+              "C_B_J_per_K": 0.036,
+              "C_S_J_per_K": 9.0,
+              "ambient_degC": 35.0
+            },
+            "powerScale": 1.1,
+            "result": {
+              "inputPowerW": [
+                17.6,
+                4.4,
+                0.0
+              ],
+              "temperaturesDegC": [
+                96.92521739130436,
+                82.23304347826087,
+                68.0
+              ],
+              "heatFlowsW_AtoS_BtoS_AtoB_StoAmbient": [
+                16.069565217391304,
+                5.930434782608695,
+                1.5304347826086961,
+                22.000000000000004
+              ],
+              "nodalBalanceResidualW": [
+                3.552713678800501e-15,
+                -1.7763568394002505e-15,
+                0.0
+              ],
+              "nodeLimitsDegC": {
+                "A": 85,
+                "B": 80
+              },
+              "analyticalScreen": [
+                "FAIL",
+                "FAIL"
+              ]
+            }
+          }
+        }
+      ],
+      "visual": {
+        "station": "thermal-candidate-and-corner",
+        "subchapter": 9,
+        "shot": "planned-model-overlook-to-candidate-and-corner",
+        "diagram": {
+          "type": "three-isothermal-node-thermal-teaching-reconstruction",
+          "focus": [
+            "候選在25C持續高負載A70.9130C，僅通過宣告的熱篩選。",
+            "角落另列35C、R增大與功率增加10%，不得混入標稱模型。",
+            "角落A96.9252C、B82.2330C均超過教學篩選線。",
+            "整體仍HOLD；此結果也不會解除C07電氣FAIL。"
+          ],
+          "scenarioRef": "C08_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "rendered": false,
+        "spatialTemperatureField": false,
+        "routeContinuity": {
+          "arriveFrom": "fair-comparison",
+          "departTo": "evidence-handoff"
+        }
+      },
+      "id": "c08-09",
+      "title": {
+        "zh-TW": "保留候選通過與角落失敗",
+        "en": "Keep nominal pass and corner failure",
+        "ja": "公称条件の合格とコーナー不合格を残す",
+        "ko": "공칭 조건 통과와 코너 실패 보존",
+        "zh-CN": "保留候选通过与角落失败"
+      },
+      "shortTitle": {
+        "zh-TW": "保留候選通過與角落失敗",
+        "en": "Keep nominal pass and corner failure",
+        "ja": "公称条件の合格とコーナー不合格を残す",
+        "ko": "공칭 조건 통과와 코너 실패 보존",
+        "zh-CN": "保留候选通过与角落失败"
+      },
+      "text": {
+        "zh-TW": "在攝氏25度環境與持續高負載下，候選的A達70.9130度，只通過已宣告的熱篩選。另一個角落案例採攝氏35度環境，提高內部與出口熱阻，並增加百分之十的沉積功率。此角落得到A約攝氏96.9252度、B82.2330度，都超過教學篩選線。整體結論維持HOLD，標稱候選通過，既不能涵蓋這個角落，也不能解除C07電氣失敗。",
+        "zh-CN": "在摄氏25度环境与持续高负载下，候选的A达70.9130度，只通过已宣告的热筛选。另一个角落案例采摄氏35度环境，提高内部与出口热阻，并增加百分之十的沉积功率。此角落得到A约摄氏96.9252度、B82.2330度，都超过教学筛选线。整体结论维持HOLD，标称候选通过，既不能涵盖这个角落，也不能解除C07电气失败。",
+        "en": "At 25-degree ambient under sustained high power, the candidate’s A reaches 70.9130 degrees Celsius, passing only the declared thermal screen. The separate corner uses 35-degree ambient, increased internal and outlet resistances, and ten percent more deposited power. That corner reaches approximately 96.9252 degrees Celsius at A and 82.2330 at B, exceeding both teaching limits. Keep the overall decision on HOLD; a nominal candidate pass neither covers this corner nor resolves C07 electrical failures.",
+        "ja": "周囲25度で高電力を継続すると候補のAは摂氏70.9130度となり、明示した熱判定だけに合格します。別のコーナー条件では周囲35度、増加した内部と出口の熱抵抗、十パーセント多い発熱を使います。その条件ではAが約摂氏96.9252度、Bが82.2330度となり、両方の教材用限界を超えます。全体判断はHOLDのままで、公称条件の合格はこのコーナーを保証せず、C07の電気的不合格も解消しません。",
+        "ko": "주변 25도에서 고전력을 지속하면 후보의 A는 섭씨 70.9130도로 명시한 열 판정만 통과합니다. 별도의 코너 조건에서는 주변 35도, 증가한 내부 및 출구 열저항, 10퍼센트 늘어난 발열을 사용합니다. 이 조건에서 A는 약 섭씨 96.9252도, B는 82.2330도로 두 교육용 한계를 모두 초과합니다. 전체 판단은 HOLD를 유지하며 공칭 조건의 통과가 이 코너를 보장하거나 C07의 전기적 실패를 해소하지는 않습니다."
+      }
+    },
+    {
+      "key": "evidence-handoff",
+      "start": 270,
+      "end": 300,
+      "sourceIds": [
+        "ase-thermal",
+        "cadence-integrity"
+      ],
+      "originalExample": true,
+      "sourceBoundary": "Official sources support concepts and workflow; numerical values are original declared assumptions, not extracted source data.",
+      "numericalBindings": [
+        {
+          "file": "../C08_NUMERICAL_SPEC_RESULTS.json",
+          "jsonPath": "numericalChecks",
+          "value": {
+            "steadyEnergyResidualW": 7.105427357601002e-15,
+            "pulseEnergyResidualJ": -6.972200594645983e-14,
+            "coolEnergyResidualJ": -4.978240042419202e-13,
+            "incrementalEnergyResidualJ": -5.479713904854577e-13,
+            "periodicReturnResidualK": 3.552713678800501e-15,
+            "periodicAverageVsAveragePowerResidualK": 1.4210854715202004e-14,
+            "independentRK4Step1msVsSpectralK": 2.7704061267286306e-11,
+            "independentRK4Step0_5msVsSpectralK": 1.6981971384666394e-12,
+            "thermalMatrixReciprocityResidualKPerW": 4.440892098500626e-16,
+            "ambientShift10KResidualK": 0.0
+          }
+        },
+        {
+          "file": "../C08_NUMERICAL_SPEC_RESULTS.json",
+          "jsonPath": "decision",
+          "value": "HOLD_FOR_REAL_DESIGN: nominal sustained-high screen fails A; candidate passes at nominal25C but declared corner fails. C07 electrical HOLD remains unresolved independently."
+        },
+        {
+          "file": "../C08_NUMERICAL_SPEC_RESULTS.json",
+          "jsonPath": "limitations",
+          "value": [
+            "No intradie hotspot field, CFD, geometry extraction or measured thermal impedance.",
+            "Constant coefficients ignore temperature-dependent conductivity, leakage feedback, radiation nonlinearity and changing fan/flow conditions.",
+            "No 85C/80C rating is asserted for any real product; both are lesson screening limits.",
+            "A thermal analytical PASS does not resolve C07 contact-overload or100MHz impedance failures.",
+            "Power is heat deposited in each node; no unqualified equivalence to C07 supply power or duplicate rail-loss term."
+          ]
+        }
+      ],
+      "visual": {
+        "station": "thermal-evidence-handoff",
+        "subchapter": 10,
+        "shot": "planned-model-overlook-to-evidence-handoff",
+        "diagram": {
+          "type": "three-isothermal-node-thermal-teaching-reconstruction",
+          "focus": [
+            "交付方程、單位、功率地圖、初始狀態、邊界和數值檔。",
+            "區分數學檢核通過、假設篩選結果與尚未完成的物理驗證。",
+            "列出實測、材料界面、幾何抽取、CFD及熱回授的缺項。",
+            "最後10秒預留官方LINE QR；影片及網址尚未製作。"
+          ],
+          "scenarioRef": "C08_SCENE_CONTRACT_V35.json#scenario"
+        },
+        "labelsAreIllustrationsNotMeasurement": true,
+        "rendered": false,
+        "spatialTemperatureField": false,
+        "routeContinuity": {
+          "arriveFrom": "candidate-and-corner",
+          "departTo": "C09"
+        }
+      },
+      "id": "c08-10",
+      "title": {
+        "zh-TW": "交付可重算而有限的結論",
+        "en": "Hand off reproducible bounded evidence",
+        "ja": "再計算可能で範囲を限定した根拠を渡す",
+        "ko": "재계산 가능한 한정된 근거 인계",
+        "zh-CN": "交付可重算而有限的结论"
+      },
+      "shortTitle": {
+        "zh-TW": "交付可重算而有限的結論",
+        "en": "Hand off reproducible bounded evidence",
+        "ja": "再計算可能で範囲を限定した根拠を渡す",
+        "ko": "재계산 가능한 한정된 근거 인계",
+        "zh-CN": "交付可重算而有限的结论"
+      },
+      "text": {
+        "zh-TW": "交付方程、單位、功率、初始狀態、邊界與可重算數值檔，讓另一位學徒檢查同一案例。這裡建立的是數學一致性，實測驗證、詳細界面、空間溫度場與溫度相關回授仍待補齊。C09研究熱機應力與翹曲，但這三個均勻溫度不能認證局部應力或裂紋。保留HOLD結論，透過片尾LINE QR code向郭南宏官方帳號提問，指出你的比較改變了哪項假設。",
+        "zh-CN": "交付方程、单位、功率、初始状态、边界与可重算数值文件，让另一位学徒检查同一案例。这里建立的是数学一致性，实测验证、详细界面、空间温度场与温度相关反馈仍待补齐。C09研究热机械应力与翘曲，但这三个均匀温度不能认证局部应力或裂纹。保留HOLD结论，透过片尾LINE QR code向郭南宏官方帐号提问，指出你的比较改变了哪项假设。",
+        "en": "Hand over equations, units, powers, initial states, boundaries and reproducible numerical files, so another learner can check the same case. Mathematical consistency is established here; measured validation, detailed interfaces, spatial fields and temperature-dependent feedback remain outstanding. C09 studies thermal stress and warpage, but these three uniform temperatures cannot certify local stresses or cracks. Keep HOLD visible and use the final LINE QR code to ask Guo Nan-Hong’s official account which assumption your comparison changes.",
+        "ja": "式、単位、電力、初期状態、境界条件、再計算可能な数値ファイルを渡し、別の学習者が同じケースを確認できるようにします。ここで確認したのは数学的な整合性であり、実測検証、詳細な界面、空間温度場、温度依存のフィードバックは未対応です。C09では熱応力と反りを扱いますが、この三つの一様温度だけで局所応力や亀裂を認定することはできません。HOLDを残し、最後のLINE QRコードから郭南宏の公式アカウントへ、比較でどの仮定を変えたか質問してください。",
+        "ko": "방정식, 단위, 전력, 초기 상태, 경계 조건, 재계산 가능한 수치 파일을 전달해 다른 학습자도 같은 사례를 확인하게 합니다. 여기서 확인한 것은 수학적 일관성이며 실측 검증, 상세 계면, 공간 온도장, 온도 의존 피드백은 아직 남아 있습니다. C09에서는 열응력과 휨을 다루지만 이 세 균일 온도만으로 국부 응력이나 균열을 인증할 수는 없습니다. HOLD를 유지하고 마지막 LINE QR 코드로 궈난훙 공식 계정에 비교에서 어떤 가정을 바꿨는지 질문해 보세요."
+      }
+    }
+  ],
+  "analyticArtifacts": {
+    "relativeTo": "This full-script-20261209 draft directory; ../ means unchanged reviewed-draft model/spec directory.",
+    "generator": "../c08-thermal-model-spec-v35.py",
+    "validation": "../C08_NUMERICAL_SPEC_RESULTS.json",
+    "independentReview": "../../independent-review-20261209/INDEPENDENT_MODEL_SPEC_REVIEW_C08_20261209.json",
+    "csv": "../C08_SINGLE_PULSE_TEMPERATURES.csv",
+    "source": "Original declared linear thermal network, independently recomputed; no measured hardware."
+  },
+  "productionContract": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "totalFrames": 7200,
+    "narration": "Five separately measured language speech tracks are future work; authored units are not measured speech timing.",
+    "subtitles": "Each selected-language measured PCM sentence must control its text and authored English meaning; no English timeline union.",
+    "endCard": {
+      "url": "https://line.me/R/ti/p/%40530pgchc",
+      "label": "郭南宏 LINE 官方帳號 @530pgchc",
+      "startSeconds": 290,
+      "endSeconds": 300,
+      "rendered": false
+    },
+    "generated": false
+  },
+  "distribution": {
+    "shortFilm": "Only verified media enters publication workflow",
+    "longFilm": "No unverified video IDs or playback URLs",
+    "youtubeId": null
+  },
+  "contentReview": {
+    "status": "PASS",
+    "report": "independent-review-20261209/INDEPENDENT_FULL_SCRIPT_REVIEW_C08_20261209.json",
+    "reportSha256": "cd2068e8eed43935eefcdbadcdd5d82d52b24042b8b5e3d5c0779e17d8c9d236",
+    "reviewedDraftSha256": "99f6a7d96108fdfbf3e7fa3c6d0a8e3da35b1eb075cc62ece5c2ed2426e3f71c",
+    "chapterTextSha256": "6eb2ad3164b13cabc77b54a56a2176b9a07ca4183428c1d9d84bd04ab5427258",
+    "humanNativeEngineerCertified": false
+  },
+  "analyticReferenceBase": "reviewed-draft/full-script-20261209/",
+  "analyticReferencePolicy": "Resolve reviewedAnalyticInputsSha256 keys, analyticArtifacts relative paths and every cue numericalBindings[].file against analyticReferenceBase from the C08 production root; original reviewed references and all cue content are preserved. C08_SCENE_CONTRACT_V35.json is copied unchanged and its analytic references use this same provenance base."
+}

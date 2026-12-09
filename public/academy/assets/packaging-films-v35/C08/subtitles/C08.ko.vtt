@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.181
+위에서 다이 노드 A와 B, 공통 열 확산체 S, 주변 환경으로 향하는 방열 출구를 확인합니다.
+From above, identify die nodes A and B, their shared spreader S, and the ambient heat outlet.
+
+2
+00:00:07.181 --> 00:00:14.993
+열을 저장하는 노드는 세 개뿐이며 각 노드는 균일한 온도 하나를 나타내므로 다이 내부의 핫스폿 분포를 계산한 것은 아닙니다.
+Only three nodes store heat; each represents one uniform temperature, not a resolved hotspot field inside a die.
+
+3
+00:00:14.993 --> 00:00:23.115
+이 독창적 교육용 열 회로에서 정상 운전, 단일 펄스, 반복 펄스를 비교하며 실제 하드웨어 온도는 측정하지 않았습니다.
+Compare steady operation, one pulse and repeated pulses within this original teaching network; no hardware temperatures have been measured.
+
+4
+00:00:23.115 --> 00:00:30.000
+C07의 전기적 HOLD는 유지되며 열 계산으로 접점 전류나 임피던스의 실패를 해소할 수 없습니다.
+C07 electrical HOLD remains in force; a thermal calculation cannot clear its contact-current or impedance failures.
+
+5
+00:00:30.000 --> 00:00:37.770
+A에 8와트, B에 4와트의 열을 발생시키며 이는 새로운 가정으로 C07 전류를 환산한 값이 아닙니다.
+Assign eight watts of deposited heat to A and four to B; these are new assumptions, not converted C07 currents.
+
+6
+00:00:37.770 --> 00:00:46.155
+이 계산에서는 주변 온도를 섭씨 25도로 고정하고 모든 열저항, 열용량, 발열 전력은 교육용 가정으로 둡니다.
+Hold ambient at 25 degrees Celsius for this run; every resistance, heat capacity and power value is a teaching assumption.
+
+7
+00:00:46.155 --> 00:00:53.019
+A의 85도와 B의 80도는 가상의 판정 한계이며 제품 정격으로 취급해서는 안 됩니다.
+Use 85 degrees for A and 80 for B as hypothetical screening limits, never as product ratings.
+
+8
+00:00:53.019 --> 00:01:00.000
+펄스는 기존 12와트 열 평형 상태에서 시작하며 모든 노드를 주변 온도로 초기화하지 않습니다.
+Start the pulse from the existing twelve-watt thermal equilibrium, rather than restarting all nodes at ambient.
+
+9
+00:01:00.000 --> 00:01:10.075
+A에서 S, B에서 S, A에서 B, S에서 주변 환경으로 향하는 열저항은 순서대로 와트당 1.5, 2, 8, 2켈빈입니다.
+Follow resistances A to S, B to S, A to B, and S to ambient: 1.5, two, eight and two kelvins per watt.
+
+10
+00:01:10.075 --> 00:01:16.315
+A, B, S의 열용량은 각각 켈빈당 0.08, 0.04, 10줄입니다.
+The respective heat capacities of A, B and S are 0.08, 0.04 and ten joules per kelvin.
+
+11
+00:01:16.315 --> 00:01:23.616
+저항 분기는 열을 전달하고 열용량은 에너지를 저장하며 열 저장이 정상 상태의 방열 출구를 추가하지는 않습니다.
+Resistive branches conduct heat while heat capacities store energy; storage creates no extra steady heat outlet.
+
+12
+00:01:23.616 --> 00:01:30.000
+횡방향 열 흐름의 양의 방향을 A에서 B로 정하며 계산값이 음수이면 열이 A로 흐릅니다.
+Define positive lateral heat flow from A toward B; a negative calculated value means heat travels toward A.
+
+13
+00:01:30.000 --> 00:01:38.549
+열 컨덕턴스 행렬 G와 온도 상승의 곱이 발열 전력과 같다는 식을 풀고 주변 온도를 한 번 더해 이 예제에서 섭씨로 표시하는 노드 온도를 구합니다.
+Solve conductance matrix G times temperature rise equals deposited power, then add ambient once to obtain node temperature on the stated Celsius scale.
+
+14
+00:01:38.549 --> 00:01:45.412
+기준 온도는 A가 약 섭씨 60.4783도, B가 57.6957도, S가 49도입니다.
+The baseline temperatures are approximately 60.4783 degrees Celsius at A, 57.6957 at B, and 49 at S.
+
+15
+00:01:45.412 --> 00:01:51.676
+주변 환경으로 나가는 12와트는 입력 12와트와 일치하며 내부 열 전달은 상쇄되어야 하고 추가 손실로 세지 않습니다.
+Twelve watts leave for ambient, matching the twelve-watt input; internal transfers must cancel rather than become extra losses.
+
+16
+00:01:51.676 --> 00:02:00.000
+같은 총 발열을 A와 B 사이에서 옮기면 각 온도가 바뀌므로 패키지 총 와트 수만으로는 각 노드 온도를 예측할 수 없습니다.
+Moving the same total heat between A and B changes their temperatures, so total package watts alone cannot predict either node.
+
+17
+00:02:00.000 --> 00:02:07.309
+0초부터 반초까지 A를 8와트에서 16와트로 높이고 B는 4와트로 유지한 뒤 A를 원래 전력으로 되돌립니다.
+From zero to half a second, raise A from eight to sixteen watts while B stays at four, then restore A.
+
+18
+00:02:07.309 --> 00:02:15.013
+이상적인 전력 계단은 온도 변화율을 바꾸지만 유한한 열용량 때문에 온도는 연속이며 충격적인 에너지 입력은 없습니다.
+This ideal power step changes the heating rate; finite heat capacities keep temperatures continuous without an impulsive energy input.
+
+19
+00:02:15.013 --> 00:02:22.668
+A는 반초에 약 섭씨 71.0310도에 도달하며 고전력을 계속 유지할 때의 86.9130도와 다릅니다.
+A reaches approximately 71.0310 degrees Celsius at half a second, compared with 86.9130 under sustained high power.
+
+20
+00:02:22.668 --> 00:02:30.000
+펄스와 지속 부하는 높은 전력값이 같아도 지속 시간이 다르므로 짧은 결과로 연속 운전을 승인할 수 없습니다.
+The pulse and sustained case have equal high power but different duration; the brief result cannot qualify continuous operation.
+
+21
+00:02:30.000 --> 00:02:36.317
+추가 펄스는 8와트를 반초 동안 공급하므로 4줄이며 기준 열과 별도로 계산합니다.
+The additional pulse contributes eight watts for half a second, or four joules, separate from baseline heat.
+
+22
+00:02:36.317 --> 00:02:44.553
+추가 전력이 멈춘 뒤에도 B는 약 0.5039초, S는 약 0.9138초에 최고 온도에 도달합니다.
+B peaks around 0.5039 seconds and S around 0.9138 seconds, after the added power has already stopped.
+
+23
+00:02:44.553 --> 00:02:51.246
+120초에서 추가 방출 열과 남은 저장 에너지를 더하면 4줄이며 잔여 에너지는 0이 아닙니다.
+At 120 seconds, additional heat discharged plus remaining stored energy still equals four joules; the remaining energy is not zero.
+
+24
+00:02:51.246 --> 00:03:00.000
+냉각을 예상하기 전에 각 노드의 유입 및 유출 열을 확인해야 하며 추가 전력이 멈춰도 모든 노드가 즉시 식는 것은 아닙니다.
+Check each node’s incoming and outgoing heat before expecting cooling; ending the extra power does not instantly cool every node.
+
+25
+00:03:00.000 --> 00:03:05.734
+2초마다 반초의 고전력을 반복하면 듀티비는 25퍼센트입니다.
+Repeat half a second of high power every two seconds, giving a 25 percent duty cycle.
+
+26
+00:03:05.734 --> 00:03:13.026
+종료 온도와 시작 온도가 같은 주기를 구하며 매번 첫 단일 펄스의 초기 상태로 되돌리지 않습니다.
+Find a cycle whose ending temperatures equal its starting temperatures; do not reset to the first pulse’s initial state.
+
+27
+00:03:13.026 --> 00:03:20.396
+평균 총 전력은 14와트이며 계수가 일정한 이 선형 모델에서는 주기 평균 온도를 결정합니다.
+Average total power is fourteen watts, which determines cycle-average temperatures only within this constant linear model.
+
+28
+00:03:20.396 --> 00:03:30.000
+A의 주기 최고 온도는 약 섭씨 74.8328도이므로 평균 온도 계산이 최고 온도 검사를 대신할 수 없습니다.
+A’s periodic peak is approximately 74.8328 degrees Celsius, so an average-temperature calculation must not replace the peak check.
+
+29
+00:03:30.000 --> 00:03:36.864
+냉각 후보에서는 S에서 주변 환경으로 향하는 열저항만 와트당 2켈빈에서 1.2켈빈으로 바꿉니다.
+For the cooling candidate, change only S-to-ambient resistance from two to 1.2 kelvins per watt.
+
+30
+00:03:36.864 --> 00:03:44.178
+주변 25도와 기준 전력에서 A는 약 섭씨 50.8783도로 원래 모델보다 9.6켈빈 낮아집니다.
+At 25-degree ambient and baseline power, A becomes approximately 50.8783 degrees Celsius, a reduction of 9.6 kelvins.
+
+31
+00:03:44.178 --> 00:03:51.563
+후보만 주변 35도에 두면 A는 60.8783도가 되어 원래의 60.4783도보다 높아 보입니다.
+Put that candidate at 35-degree ambient and A becomes 60.8783, apparently warmer than the original at 60.4783.
+
+32
+00:03:51.563 --> 00:04:00.000
+이 순위는 서로 다른 경계 조건을 섞은 것이므로 같은 주변 조건에서 비교하고 주변 온도의 기준 위치를 정의한 뒤 평가해야 합니다.
+That ranking mixes boundaries; compare identical ambient conditions and define where ambient is referenced before judging the design.
+
+33
+00:04:00.000 --> 00:04:07.726
+주변 25도에서 고전력을 지속하면 후보의 A는 섭씨 70.9130도로 명시한 열 판정만 통과합니다.
+At 25-degree ambient under sustained high power, the candidate’s A reaches 70.9130 degrees Celsius, passing only the declared thermal screen.
+
+34
+00:04:07.726 --> 00:04:14.766
+별도의 코너 조건에서는 주변 35도, 증가한 내부 및 출구 열저항, 10퍼센트 늘어난 발열을 사용합니다.
+The separate corner uses 35-degree ambient, increased internal and outlet resistances, and ten percent more deposited power.
+
+35
+00:04:14.766 --> 00:04:22.586
+이 조건에서 A는 약 섭씨 96.9252도, B는 82.2330도로 두 교육용 한계를 모두 초과합니다.
+That corner reaches approximately 96.9252 degrees Celsius at A and 82.2330 at B, exceeding both teaching limits.
+
+36
+00:04:22.586 --> 00:04:30.000
+전체 판단은 HOLD를 유지하며 공칭 조건의 통과가 이 코너를 보장하거나 C07의 전기적 실패를 해소하지는 않습니다.
+Keep the overall decision on HOLD; a nominal candidate pass neither covers this corner nor resolves C07 electrical failures.
+
+37
+00:04:30.000 --> 00:04:38.786
+방정식, 단위, 전력, 초기 상태, 경계 조건, 재계산 가능한 수치 파일을 전달해 다른 학습자도 같은 사례를 확인하게 합니다.
+Hand over equations, units, powers, initial states, boundaries and reproducible numerical files, so another learner can check the same case.
+
+38
+00:04:38.786 --> 00:04:46.734
+여기서 확인한 것은 수학적 일관성이며 실측 검증, 상세 계면, 공간 온도장, 온도 의존 피드백은 아직 남아 있습니다.
+Mathematical consistency is established here; measured validation, detailed interfaces, spatial fields and temperature-dependent feedback remain outstanding.
+
+39
+00:04:46.734 --> 00:04:52.766
+C09에서는 열응력과 휨을 다루지만 이 세 균일 온도만으로 국부 응력이나 균열을 인증할 수는 없습니다.
+C09 studies thermal stress and warpage, but these three uniform temperatures cannot certify local stresses or cracks.
+
+40
+00:04:52.766 --> 00:05:00.000
+HOLD를 유지하고 마지막 LINE QR 코드로 궈난훙 공식 계정에 비교에서 어떤 가정을 바꿨는지 질문해 보세요.
+Keep HOLD visible and use the final LINE QR code to ask Guo Nan-Hong’s official account which assumption your comparison changes.

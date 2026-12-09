@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.589
+上方からダイ節点AとB、共通のヒートスプレッダS、周囲への放熱出口を確認します。
+From above, identify die nodes A and B, their shared spreader S, and the ambient heat outlet.
+
+2
+00:00:05.589 --> 00:00:12.412
+熱を蓄えるのは三つの節点だけで、各節点は一様な温度を表し、ダイ内部のホットスポット分布を解いたものではありません。
+Only three nodes store heat; each represents one uniform temperature, not a resolved hotspot field inside a die.
+
+3
+00:00:12.412 --> 00:00:19.040
+この独自の教材用熱回路で定常動作、単発パルス、反復パルスを比較しますが、実機温度は測定していません。
+Compare steady operation, one pulse and repeated pulses within this original teaching network; no hardware temperatures have been measured.
+
+4
+00:00:19.040 --> 00:00:30.000
+C07の電気的なHOLDは継続し、熱計算で接点電流やインピーダンスの不合格を解消することはできません。
+C07 electrical HOLD remains in force; a thermal calculation cannot clear its contact-current or impedance failures.
+
+5
+00:00:30.000 --> 00:00:37.030
+Aに八ワット、Bに四ワットの発熱を与えますが、これは新しい仮定でありC07の電流を換算したものではありません。
+Assign eight watts of deposited heat to A and four to B; these are new assumptions, not converted C07 currents.
+
+6
+00:00:37.030 --> 00:00:43.706
+この計算の周囲温度は摂氏25度に固定し、熱抵抗、熱容量、発熱電力はすべて教材の仮定とします。
+Hold ambient at 25 degrees Celsius for this run; every resistance, heat capacity and power value is a teaching assumption.
+
+7
+00:00:43.706 --> 00:00:49.105
+Aの85度とBの80度は仮の判定限界であり、製品の定格として扱ってはいけません。
+Use 85 degrees for A and 80 for B as hypothetical screening limits, never as product ratings.
+
+8
+00:00:49.105 --> 00:01:00.000
+パルスは既存の十二ワットの熱平衡から開始し、全節点を周囲温度へ戻してはいけません。
+Start the pulse from the existing twelve-watt thermal equilibrium, rather than restarting all nodes at ambient.
+
+9
+00:01:00.000 --> 00:01:06.707
+AからS、BからS、AからB、Sから周囲への熱抵抗は、順に一ワット当たり1.5、二、八、二ケルビンです。
+Follow resistances A to S, B to S, A to B, and S to ambient: 1.5, two, eight and two kelvins per watt.
+
+10
+00:01:06.707 --> 00:01:11.780
+A、B、Sの熱容量は順に一ケルビン当たり0.08、0.04、十ジュールです。
+The respective heat capacities of A, B and S are 0.08, 0.04 and ten joules per kelvin.
+
+11
+00:01:11.780 --> 00:01:18.291
+抵抗枝は熱を伝え、熱容量はエネルギーを蓄えますが、蓄熱によって定常放熱の出口が増えるわけではありません。
+Resistive branches conduct heat while heat capacities store energy; storage creates no extra steady heat outlet.
+
+12
+00:01:18.291 --> 00:01:30.000
+横方向熱流の正方向をAからBと定め、計算値が負なら熱はAへ流れます。
+Define positive lateral heat flow from A toward B; a negative calculated value means heat travels toward A.
+
+13
+00:01:30.000 --> 00:01:38.712
+コンダクタンス行列Gと温度上昇の積が発熱電力に等しい式を解き、周囲温度を一度だけ加え、この例では摂氏で示す節点温度を求めます。
+Solve conductance matrix G times temperature rise equals deposited power, then add ambient once to obtain node temperature on the stated Celsius scale.
+
+14
+00:01:38.712 --> 00:01:44.819
+基準温度はAが約摂氏60.4783度、Bが57.6957度、Sが49度です。
+The baseline temperatures are approximately 60.4783 degrees Celsius at A, 57.6957 at B, and 49 at S.
+
+15
+00:01:44.819 --> 00:01:50.573
+周囲へ出る十二ワットは入力十二ワットと一致し、内部の熱移動は相殺して余分な損失として数えません。
+Twelve watts leave for ambient, matching the twelve-watt input; internal transfers must cancel rather than become extra losses.
+
+16
+00:01:50.573 --> 00:02:00.000
+同じ総発熱をAとBの間で移すと各温度が変わるため、パッケージ全体のワット数だけでは各節点温度を予測できません。
+Moving the same total heat between A and B changes their temperatures, so total package watts alone cannot predict either node.
+
+17
+00:02:00.000 --> 00:02:06.239
+零秒から半秒までAを八ワットから十六ワットへ上げ、Bは四ワットに保ち、その後Aを元に戻します。
+From zero to half a second, raise A from eight to sixteen watts while B stays at four, then restore A.
+
+18
+00:02:06.239 --> 00:02:13.409
+理想的な電力ステップは温度変化率を変えますが、有限の熱容量により温度は連続で、衝撃的なエネルギー入力はありません。
+This ideal power step changes the heating rate; finite heat capacities keep temperatures continuous without an impulsive energy input.
+
+19
+00:02:13.409 --> 00:02:20.819
+Aは半秒で約摂氏71.0310度となり、高電力を継続した場合の86.9130度とは異なります。
+A reaches approximately 71.0310 degrees Celsius at half a second, compared with 86.9130 under sustained high power.
+
+20
+00:02:20.819 --> 00:02:30.000
+パルスと継続負荷は高電力値が同じでも時間が異なり、短時間の結果で連続運転を認定することはできません。
+The pulse and sustained case have equal high power but different duration; the brief result cannot qualify continuous operation.
+
+21
+00:02:30.000 --> 00:02:35.604
+追加パルスは八ワットを半秒間与えるため四ジュールとなり、基準の熱とは別に計上します。
+The additional pulse contributes eight watts for half a second, or four joules, separate from baseline heat.
+
+22
+00:02:35.604 --> 00:02:42.177
+追加電力が止まった後も、Bは約0.5039秒、Sは約0.9138秒で最高温度になります。
+B peaks around 0.5039 seconds and S around 0.9138 seconds, after the added power has already stopped.
+
+23
+00:02:42.177 --> 00:02:47.745
+120秒で追加の排熱と残留蓄熱を足すと四ジュールとなり、残留エネルギーは零ではありません。
+At 120 seconds, additional heat discharged plus remaining stored energy still equals four joules; the remaining energy is not zero.
+
+24
+00:02:47.745 --> 00:03:00.000
+冷却を予想する前に各節点の流入熱と流出熱を確認し、追加電力の停止で全節点が即座に冷えるとは考えません。
+Check each node’s incoming and outgoing heat before expecting cooling; ending the extra power does not instantly cool every node.
+
+25
+00:03:00.000 --> 00:03:04.417
+二秒ごとに半秒の高電力を繰り返すと、デューティ比は25パーセントです。
+Repeat half a second of high power every two seconds, giving a 25 percent duty cycle.
+
+26
+00:03:04.417 --> 00:03:10.299
+終了温度と開始温度が一致する周期を求め、最初の単発パルスの初期状態に毎回戻してはいけません。
+Find a cycle whose ending temperatures equal its starting temperatures; do not reset to the first pulse’s initial state.
+
+27
+00:03:10.299 --> 00:03:15.610
+平均総電力は十四ワットで、この係数一定の線形モデルでは周期平均温度を決めます。
+Average total power is fourteen watts, which determines cycle-average temperatures only within this constant linear model.
+
+28
+00:03:15.610 --> 00:03:30.000
+Aの周期最高温度は約摂氏74.8328度であり、平均温度の計算を最高温度の確認の代わりにはできません。
+A’s periodic peak is approximately 74.8328 degrees Celsius, so an average-temperature calculation must not replace the peak check.
+
+29
+00:03:30.000 --> 00:03:35.274
+冷却候補では、Sから周囲への熱抵抗だけを一ワット当たり二から1.2ケルビンへ変えます。
+For the cooling candidate, change only S-to-ambient resistance from two to 1.2 kelvins per watt.
+
+30
+00:03:35.274 --> 00:03:41.995
+周囲25度と基準電力ではAが約摂氏50.8783度となり、元のモデルから9.6ケルビン低下します。
+At 25-degree ambient and baseline power, A becomes approximately 50.8783 degrees Celsius, a reduction of 9.6 kelvins.
+
+31
+00:03:41.995 --> 00:03:48.626
+候補だけを周囲35度に置くとAは60.8783度となり、元の60.4783度より高く見えます。
+Put that candidate at 35-degree ambient and A becomes 60.8783, apparently warmer than the original at 60.4783.
+
+32
+00:03:48.626 --> 00:04:00.000
+その順位は異なる境界条件を混ぜているため、同じ周囲条件で比較し、周囲温度の基準位置を定めてから評価します。
+That ranking mixes boundaries; compare identical ambient conditions and define where ambient is referenced before judging the design.
+
+33
+00:04:00.000 --> 00:04:07.467
+周囲25度で高電力を継続すると候補のAは摂氏70.9130度となり、明示した熱判定だけに合格します。
+At 25-degree ambient under sustained high power, the candidate’s A reaches 70.9130 degrees Celsius, passing only the declared thermal screen.
+
+34
+00:04:07.467 --> 00:04:13.434
+別のコーナー条件では周囲35度、増加した内部と出口の熱抵抗、十パーセント多い発熱を使います。
+The separate corner uses 35-degree ambient, increased internal and outlet resistances, and ten percent more deposited power.
+
+35
+00:04:13.434 --> 00:04:20.801
+その条件ではAが約摂氏96.9252度、Bが82.2330度となり、両方の教材用限界を超えます。
+That corner reaches approximately 96.9252 degrees Celsius at A and 82.2330 at B, exceeding both teaching limits.
+
+36
+00:04:20.801 --> 00:04:30.000
+全体判断はHOLDのままで、公称条件の合格はこのコーナーを保証せず、C07の電気的不合格も解消しません。
+Keep the overall decision on HOLD; a nominal candidate pass neither covers this corner nor resolves C07 electrical failures.
+
+37
+00:04:30.000 --> 00:04:38.138
+式、単位、電力、初期状態、境界条件、再計算可能な数値ファイルを渡し、別の学習者が同じケースを確認できるようにします。
+Hand over equations, units, powers, initial states, boundaries and reproducible numerical files, so another learner can check the same case.
+
+38
+00:04:38.138 --> 00:04:45.628
+ここで確認したのは数学的な整合性であり、実測検証、詳細な界面、空間温度場、温度依存のフィードバックは未対応です。
+Mathematical consistency is established here; measured validation, detailed interfaces, spatial fields and temperature-dependent feedback remain outstanding.
+
+39
+00:04:45.628 --> 00:04:52.238
+C09では熱応力と反りを扱いますが、この三つの一様温度だけで局所応力や亀裂を認定することはできません。
+C09 studies thermal stress and warpage, but these three uniform temperatures cannot certify local stresses or cracks.
+
+40
+00:04:52.238 --> 00:05:00.000
+HOLDを残し、最後のLINE QRコードから郭南宏の公式アカウントへ、比較でどの仮定を変えたか質問してください。
+Keep HOLD visible and use the final LINE QR code to ask Guo Nan-Hong’s official account which assumption your comparison changes.
