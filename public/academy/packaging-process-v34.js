@@ -18,10 +18,10 @@
   const completed=D.items.filter(filmReady).length;
   const copy={
     'zh-TW':{
-      overviews:'六部概念總覽',academy:'回到學院',language:'語言',headline:'先看路線，\n再拆解每一道工序。',lede:'從晶粒設計，到接合、散熱與驗證。沿著六條教學路線，理解每一步改變了什麼、留下什麼證據。',explore:'探索 120 項活動',watchOverviews:'播放六部五分鐘概念總覽',production:'製作進度',cards:'項中英工序卡',films:'項可在學院播放',planned:'每項規劃五分鐘；目前是路線圖與內容摘要。既有六部影片是概念總覽，不能算作這 120 部工序影片。',flightPlan:'技術路線 · FLIGHT PLAN',mapTitle:'共同準備，選擇架構，再完成驗證。',showAll:'顯示全部 120 項',mapNote:'中間四條是可選架構；不應把所有分支接成同批產品的一條製造線。',mapLegend:'教學依賴路線，並非廠商的實際製程旅程卡',catalogue:'工序目錄 · PROCESS CATALOGUE',allProcesses:'全部工序與工程活動',download:'下載完整中英索引',searchLabel:'搜尋工序',searchPlaceholder:'搜尋 RDL、底填、失效或檢測…',typeLabel:'活動類型',allTypes:'全部類型',clear:'清除篩選',expandHint:'展開查看輸入、操作、產出與證據',empty:'沒有符合條件的工序，請調整關鍵字或清除篩選。',allSources:'38 個公開一手來源與使用範圍',evidencePolicy:'官方資料支持技術概念、能力與量測方法；課程順序、輸入輸出與失效討論是教學綜合設計，並非任何廠商的精確 SOP。',scope:'68 項製造操作 · 22 項設計活動 · 30 項檢驗／測試。可靠度試驗使用不同樣本分組，失效分析依症狀觸發。',parameters:'實際製造需依產品與供應商核准條件執行；此索引不提供通用製程配方或允收界線。',backToFilm:'回到先進封裝概念導覽',activity:'20 項活動',common:'共同準備',choice:'擇一架構',finish:'依條件驗證',pending:'影片待製作',ready:'五語影片已完成',fullLesson:'完整長片',longPending:'完整長片製作中',watchProcess:'播放此工序 · 05:00',readyLength:'05:00 · 五語旁白與逐句雙語字幕',available:n=>`已完成 ${n} 部五分鐘工序影片，其餘仍在製作。每張卡可閱讀中英內容；六部概念總覽另列，不計入 120 部工序影片。`,plannedLength:'規劃 05:00 · 逐工序影片尚未製作',input:'輸入 / INPUT',operation:'操作 / OPERATION',output:'產出 / OUTPUT',qualityEvidence:'檢測證據 / EVIDENCE',failureMode:'失效模式 / FAILURE',prerequisites:'前置學習與路線關係',none:'起點，無前置工序',anyOf:'架構／條件擇一：',allOf:'需先理解：',sources:'公開一手資料',overview:'觀看此分支概念總覽',chipletOverview:'小晶片互連概念總覽',loop:'依設計層數重複：',cohort:'獨立樣本分組；與其他可靠度試驗平行',failure:'由失效觸發，並非每件產品的例行站',matrix:'依產品資格試驗矩陣匯整證據',condition:'按前段架構選擇接續關係',filtered:(n)=>`顯示 ${n} / 120 項活動`,notesLabel:'適用範圍',sourceChecked:'查核日期',share:'連結到這項工序'
+      overviews:'六部概念總覽',academy:'回到學院',language:'語言',headline:'先看路線，\n再拆解每一道工序。',lede:'從晶粒設計，到接合、散熱與驗證。沿著六條教學路線，理解每一步改變了什麼、留下什麼證據。',explore:'探索 120 項活動',watchOverviews:'播放六部五分鐘概念總覽',production:'製作進度',cards:'項中英工序卡',films:'項已有影片',planned:'每項規劃五分鐘；目前是路線圖與內容摘要。既有六部影片是概念總覽，不能算作這 120 部工序影片。',flightPlan:'技術路線 · FLIGHT PLAN',mapTitle:'共同準備，選擇架構，再完成驗證。',showAll:'顯示全部 120 項',mapNote:'中間四條是可選架構；不應把所有分支接成同批產品的一條製造線。',mapLegend:'教學依賴路線，並非廠商的實際製程旅程卡',catalogue:'工序目錄 · PROCESS CATALOGUE',allProcesses:'全部工序與工程活動',download:'下載完整中英索引',searchLabel:'搜尋工序',searchPlaceholder:'搜尋 RDL、底填、失效或檢測…',typeLabel:'活動類型',allTypes:'全部類型',clear:'清除篩選',expandHint:'展開查看輸入、操作、產出與證據',empty:'沒有符合條件的工序，請調整關鍵字或清除篩選。',allSources:'38 個公開一手來源與使用範圍',evidencePolicy:'官方資料支持技術概念、能力與量測方法；課程順序、輸入輸出與失效討論是教學綜合設計，並非任何廠商的精確 SOP。',scope:'68 項製造操作 · 22 項設計活動 · 30 項檢驗／測試。可靠度試驗使用不同樣本分組，失效分析依症狀觸發。',parameters:'實際製造需依產品與供應商核准條件執行；此索引不提供通用製程配方或允收界線。',backToFilm:'回到先進封裝概念導覽',activity:'20 項活動',common:'共同準備',choice:'擇一架構',finish:'依條件驗證',pending:'影片待製作',ready:'五語影片已完成',fullLesson:'完整長片',longPending:'完整長片製作中',watchProcess:'播放此工序 · 05:00',readyLength:'05:00 · 五語旁白與逐句雙語字幕',available:n=>`已完成 ${n} 部五分鐘工序影片，其餘仍在製作。每張卡可閱讀中英內容；六部概念總覽另列，不計入 120 部工序影片。`,plannedLength:'規劃 05:00 · 逐工序影片尚未製作',input:'輸入 / INPUT',operation:'操作 / OPERATION',output:'產出 / OUTPUT',qualityEvidence:'檢測證據 / EVIDENCE',failureMode:'失效模式 / FAILURE',prerequisites:'前置學習與路線關係',none:'起點，無前置工序',anyOf:'架構／條件擇一：',allOf:'需先理解：',sources:'公開一手資料',overview:'觀看此分支概念總覽',chipletOverview:'小晶片互連概念總覽',loop:'依設計層數重複：',cohort:'獨立樣本分組；與其他可靠度試驗平行',failure:'由失效觸發，並非每件產品的例行站',matrix:'依產品資格試驗矩陣匯整證據',condition:'按前段架構選擇接續關係',filtered:(n)=>`顯示 ${n} / 120 項活動`,notesLabel:'適用範圍',sourceChecked:'查核日期',share:'連結到這項工序'
     },
     en:{
-      overviews:'Six overview films',academy:'Academy',language:'Language',headline:'Read the route.\nUnderstand every operation.',lede:'From die planning to bonding, cooling and validation. Follow six teaching routes to see what each activity changes—and what evidence it leaves.',explore:'Explore 120 activities',watchOverviews:'Watch six five-minute overviews',production:'PRODUCTION STATUS',cards:'bilingual process cards',films:'available in the Academy player',planned:'Each film is planned for five minutes. This is currently a roadmap and content summary. The six existing overview films do not count as these 120 process films.',flightPlan:'PROJECT FLIGHT PLAN',mapTitle:'Prepare together. Choose a route. Validate the result.',showAll:'Show all 120 activities',mapNote:'The four middle routes are architecture choices. They are not one mandatory manufacturing sequence for a single product.',mapLegend:'Learning dependencies, not a supplier’s executable lot traveler',catalogue:'PROCESS CATALOGUE',allProcesses:'All processes and engineering activities',download:'Download the bilingual index',searchLabel:'Search processes',searchPlaceholder:'Search RDL, underfill, failures or evidence…',typeLabel:'Activity type',allTypes:'All activity types',clear:'Clear filters',expandHint:'Expand for inputs, operations, outputs and evidence',empty:'No matching activity. Adjust the query or clear the filters.',allSources:'38 public primary sources and their scope',evidencePolicy:'Official sources support concepts, capabilities and measurement methods. Teaching order, inputs/outputs and failure discussions are synthesized educational design, not a supplier’s exact SOP.',scope:'68 manufacturing operations · 22 design activities · 30 inspection/test activities. Reliability tests use separate cohorts; failure analysis is symptom-triggered.',parameters:'Actual production requires product- and supplier-qualified conditions. This index provides no universal process recipes or acceptance limits.',backToFilm:'Return to the packaging overview films',activity:'20 activities',common:'SHARED PREPARATION',choice:'ARCHITECTURE CHOICE',finish:'CONDITIONAL VALIDATION',pending:'Film not produced',ready:'Five-language film ready',fullLesson:'Full lesson',longPending:'Full lesson in production',watchProcess:'Watch this process · 05:00',readyLength:'05:00 · Five narration tracks and speech-aligned bilingual captions',available:n=>`${n} five-minute process ${n===1?'film is':'films are'} complete; the remaining films are in production. Every card contains bilingual content. The six overview films are listed separately and do not count toward the 120 process films.`,plannedLength:'Planned 05:00 · Process film not yet produced',input:'INPUT / 輸入',operation:'OPERATION / 操作',output:'OUTPUT / 產出',qualityEvidence:'EVIDENCE / 檢測證據',failureMode:'FAILURE / 失效模式',prerequisites:'Learning prerequisites and route relationships',none:'Starting activity; no prerequisites',anyOf:'One architecture / condition:',allOf:'Understand first:',sources:'Public primary sources',overview:'Watch this branch overview',chipletOverview:'Chiplet interconnect overview',loop:'Repeat only for designed layers:',cohort:'Separate cohort; parallel with other qualification tests',failure:'Failure-triggered, not a routine station for every product',matrix:'Combine evidence selected by the qualification matrix',condition:'Select the join according to the upstream architecture',filtered:(n)=>`Showing ${n} / 120 activities`,notesLabel:'Applicability',sourceChecked:'Checked',share:'Link to this activity'
+      overviews:'Six overview films',academy:'Academy',language:'Language',headline:'Read the route.\nUnderstand every operation.',lede:'From die planning to bonding, cooling and validation. Follow six teaching routes to see what each activity changes—and what evidence it leaves.',explore:'Explore 120 activities',watchOverviews:'Watch six five-minute overviews',production:'PRODUCTION STATUS',cards:'bilingual process cards',films:'processes with videos',planned:'Each film is planned for five minutes. This is currently a roadmap and content summary. The six existing overview films do not count as these 120 process films.',flightPlan:'PROJECT FLIGHT PLAN',mapTitle:'Prepare together. Choose a route. Validate the result.',showAll:'Show all 120 activities',mapNote:'The four middle routes are architecture choices. They are not one mandatory manufacturing sequence for a single product.',mapLegend:'Learning dependencies, not a supplier’s executable lot traveler',catalogue:'PROCESS CATALOGUE',allProcesses:'All processes and engineering activities',download:'Download the bilingual index',searchLabel:'Search processes',searchPlaceholder:'Search RDL, underfill, failures or evidence…',typeLabel:'Activity type',allTypes:'All activity types',clear:'Clear filters',expandHint:'Expand for inputs, operations, outputs and evidence',empty:'No matching activity. Adjust the query or clear the filters.',allSources:'38 public primary sources and their scope',evidencePolicy:'Official sources support concepts, capabilities and measurement methods. Teaching order, inputs/outputs and failure discussions are synthesized educational design, not a supplier’s exact SOP.',scope:'68 manufacturing operations · 22 design activities · 30 inspection/test activities. Reliability tests use separate cohorts; failure analysis is symptom-triggered.',parameters:'Actual production requires product- and supplier-qualified conditions. This index provides no universal process recipes or acceptance limits.',backToFilm:'Return to the packaging overview films',activity:'20 activities',common:'SHARED PREPARATION',choice:'ARCHITECTURE CHOICE',finish:'CONDITIONAL VALIDATION',pending:'Film not produced',ready:'Five-language film ready',fullLesson:'Full lesson',longPending:'Full lesson in production',watchProcess:'Watch this process · 05:00',readyLength:'05:00 · Five narration tracks and speech-aligned bilingual captions',available:n=>`${n} five-minute process ${n===1?'film is':'films are'} complete; the remaining films are in production. Every card contains bilingual content. The six overview films are listed separately and do not count toward the 120 process films.`,plannedLength:'Planned 05:00 · Process film not yet produced',input:'INPUT / 輸入',operation:'OPERATION / 操作',output:'OUTPUT / 產出',qualityEvidence:'EVIDENCE / 檢測證據',failureMode:'FAILURE / 失效模式',prerequisites:'Learning prerequisites and route relationships',none:'Starting activity; no prerequisites',anyOf:'One architecture / condition:',allOf:'Understand first:',sources:'Public primary sources',overview:'Watch this branch overview',chipletOverview:'Chiplet interconnect overview',loop:'Repeat only for designed layers:',cohort:'Separate cohort; parallel with other qualification tests',failure:'Failure-triggered, not a routine station for every product',matrix:'Combine evidence selected by the qualification matrix',condition:'Select the join according to the upstream architecture',filtered:(n)=>`Showing ${n} / 120 activities`,notesLabel:'Applicability',sourceChecked:'Checked',share:'Link to this activity'
     }
   };
   const tr=key=>copy[state.lang][key];
@@ -77,13 +77,60 @@
     actions.append(group,make('span','video-status',format));
     if(!i.releaseTour)actions.append(badge);
   }
-  function showPairs(note){
-    const extra=D.items.filter(hasPair);
-    if(!extra.length){note.textContent=tr('available')(completed);return;}
-    const count=completed+extra.length;
+  // Verified standalone GitHub Release tours, C11–C20 and I01–I16
+  function hasReleaseTour(i){
+    const r=i.releaseTour;
+    return /^(?:C(?:1[1-9]|20)|I(?:0[1-9]|1[0-6]))$/.test(i.id)&&!filmReady(i)&&!i.youtubeTour&&
+      r?.status==='verified'&&r.publicationStatus==='published'&&r.durationSeconds===300&&
+      /^[a-f0-9]{64}$/.test(r.sha256||'')&&Number.isSafeInteger(r.bytes)&&r.bytes>0&&
+      r.audioLanguages?.length===0&&r.burnedLanguages?.join(',')==='zh-TW,en'&&
+      r.releaseUrl==='https://github.com/kuonanhong/macgyver-academy/releases/download/packaging-process-v35/'+i.id+'-tour-zh-en.mp4';
+  }
+  function releaseLink(i){
+    const en=state.lang==='en',r=i.releaseTour;
+    const a=make('a','overview-link film-link release-tour');
+    a.href=r.releaseUrl;
+    a.target='_blank';
+    a.rel='noopener noreferrer';
+    const cover=make('img','release-cover');
+    cover.alt='';
+    cover.loading='lazy';
+    cover.decoding='async';
+    cover.width=1280;
+    cover.height=720;
+    cover.src='assets/packaging-films-v35/covers/'+i.id+'.jpg';
+    const info=make('span','release-info');
+    const name=en?'Download 5-minute tour':'下載 5 分鐘導覽';
+    const size=(r.bytes/1000000).toFixed(1)+' MB';
+    a.setAttribute('aria-label',i.id+' · '+local(i.title)+' · '+name+' · MP4 · '+size);
+    info.append(make('strong','',name),make('span','','GitHub Release · MP4 · '+size),
+      make('small','',en?'Traditional Chinese and English on screen. No narration.':'繁體中文與英文畫面解說，無旁白。'));
+    a.append(cover,info);
+    return a;
+  }
+  function tourMenu(tours){
     const en=state.lang==='en';
-    const text=en?count+' processes have videos. Open a card for the 5-minute tour and 15-minute lesson.'
-      :'共 '+count+' 項工序有影片。展開工序卡，選擇 5 分鐘導覽或 15 分鐘詳解。';
+    const label=make('label','release-picker',en?'5-minute MP4 downloads':'5 分鐘 MP4 下載');
+    const select=make('select','release-select');
+    const first=make('option','',(en?'Choose a tour':'選擇導覽')+' ('+tours.length+')');
+    first.value='';
+    select.append(first);
+    for(const i of tours){
+      const option=make('option','',i.id+' · '+local(i.title));
+      option.value=i.id;
+      select.append(option);
+    }
+    select.addEventListener('change',()=>{if(select.value)navigateItem(select.value);});
+    label.append(select);
+    return label;
+  }
+  function showPairs(note){
+    const extra=D.items.filter(hasPair),tours=D.items.filter(hasReleaseTour);
+    const count=completed+extra.length+tours.length;
+    const en=state.lang==='en';
+    $('completed-count').textContent=count+' / '+D.items.length;
+    const text=en?completed+' in the Academy player, '+extra.length+' with YouTube lessons and '+tours.length+' more with bilingual MP4 downloads.'
+      :'學院播放器提供 '+completed+' 項，另有 '+extra.length+' 項連結 YouTube 詳解、'+tours.length+' 項可下載中英導覽。';
     const links=make('span','process-links');
     for(const i of extra){
       const a=make('a','overview-link',i.id+(i.releaseTour?' · MP4 + YouTube':' · YouTube'));
@@ -92,14 +139,14 @@
       a.onclick=e=>{e.preventDefault();navigateItem(i.id);};
       links.append(a);
     }
-    note.replaceChildren(document.createTextNode(text),links);
+    note.replaceChildren(document.createTextNode(text),links);if(tours.length)note.append(tourMenu(tours));
   }
   function processCard(i){
-    const pair=hasPair(i);
+    const pair=hasPair(i),tour=hasReleaseTour(i);
     const card=make('details','process');card.id='process-'+i.id;card.dataset.process=i.id;card.open=openIds.has(i.id);
     card.addEventListener('toggle',()=>{if(card.open)openIds.add(i.id);else openIds.delete(i.id);});
-    const summary=make('summary');const title=make('span','process-title');title.append(make('strong','',local(i.title)),make('small','',local(i.title,alternate())));summary.append(make('span','process-id',i.id),title,make('span','type-badge '+i.activityType,local(D.activityTypes[i.activityType])),make('span','pending'+(filmReady(i)||pair?' ready':''),pair?(i.releaseTour?'MP4 + YouTube':'YouTube'):tr(filmReady(i)?'ready':'pending')));card.append(summary);
-    const body=make('div','process-body');bilingual(body,i.summary,'process-summary');const grid=make('div','detail-grid');
+    const summary=make('summary');const title=make('span','process-title');title.append(make('strong','',local(i.title)),make('small','',local(i.title,alternate())));if(tour)title.append(make('span','release-label','MP4 · 05:00'));summary.append(make('span','process-id',i.id),title,make('span','type-badge '+i.activityType,local(D.activityTypes[i.activityType])),make('span','pending'+(filmReady(i)||pair||tour?' ready':''),tour?'MP4 · 05:00':pair?(i.releaseTour?'MP4 + YouTube':'YouTube'):tr(filmReady(i)?'ready':'pending')));card.append(summary);
+    const body=make('div','process-body');if(tour)body.append(releaseLink(i));bilingual(body,i.summary,'process-summary');const grid=make('div','detail-grid');
     for(const key of ['input','operation','output','qualityEvidence','failureMode']){const section=make('section','detail'+(key==='failureMode'?' wide':''));section.append(make('h4','',tr(key)));bilingual(section,i[key]);grid.append(section);}body.append(grid);
     const note=make('div','process-note');note.append(make('strong','',tr('notesLabel')+' · '+local(D.activityTypes[i.activityType])));bilingual(note,i.applicability);if(i.handoffNote)bilingual(note,i.handoffNote);body.append(note);
     const meta=make('div','process-meta'),prereq=make('section');prereq.append(make('p','meta-label',tr('prerequisites')));
@@ -111,7 +158,7 @@
     if(i.repeatLoop){const repeat=make('div','prereqs');repeat.append(make('span','relation',tr('loop')),...i.repeatLoop.itemIds.map(prereqButton));prereq.append(repeat);bilingual(prereq,i.repeatLoop.condition,'relation');}
     meta.append(prereq);
     const cited=make('section');cited.append(make('p','meta-label',tr('sources')));const links=make('div','process-sources');for(const id of i.sourceIds){const s=sources.get(id),url=sourceUrl(s);if(!url)continue;const a=make('a','',s.publisher+' · '+s.title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';links.append(a);}cited.append(links);meta.append(cited);
-    const actions=make('div','process-links');actions.append(overviewLink(i.overviewTourId,tr('overview')));if(i.branchId==='bridge-chiplet')actions.append(overviewLink('chiplet',tr('chipletOverview')));const share=make('a','download',tr('share'));const shareUrl=new URL(location.href);shareUrl.search='?lang='+state.lang+'&branch='+encodeURIComponent(i.branchId);shareUrl.hash='process-'+i.id;share.href=shareUrl.href;share.onclick=e=>{e.preventDefault();navigateItem(i.id);};if(filmReady(i)){const film=make('a','overview-link film-link',tr('watchProcess'));film.href=filmUrl(i);actions.append(film);}if(pair){appendPair(actions,i);actions.append(share);}else actions.append(share,make('span','video-status',tr(filmReady(i)?'readyLength':'plannedLength')));if(!pair&&i.longLesson){if(i.longLesson?.status==='verified'&&/^[A-Za-z0-9_-]{11}$/.test(i.longLesson.youtubeId||'')){const long=make('a','overview-link',tr('fullLesson'));long.href='https://www.youtube.com/watch?v='+i.longLesson.youtubeId;long.target='_blank';long.rel='noopener noreferrer';actions.append(long);}else if(i.longLesson.bundleStatus==='PUBLIC_VERIFIED'&&releaseZip(i.longLesson.bundleUrl)){const link=make('a','overview-link',state.lang==='en'?'Download completed 15-minute lesson ZIP':'下載已完成的15分鐘長片 ZIP');link.href=i.longLesson.bundleUrl;link.target='_blank';link.rel='noopener noreferrer';actions.append(link,make('span','video-status long-status',state.lang==='en'?'YouTube publication awaits quota renewal.':'YouTube 發布待額度解除。'));}else actions.append(make('span','video-status long-status',i.longLesson.status==='local_verified'?(state.lang==='en'?'15-minute lesson verified locally; publication pending.':'15分鐘長片本機驗證完成，尚待公開。'):tr('longPending')));}meta.append(actions);body.append(meta);card.append(body);return card;
+    const actions=make('div','process-links');actions.append(overviewLink(i.overviewTourId,tr('overview')));if(i.branchId==='bridge-chiplet')actions.append(overviewLink('chiplet',tr('chipletOverview')));const share=make('a','download',tr('share'));const shareUrl=new URL(location.href);shareUrl.search='?lang='+state.lang+'&branch='+encodeURIComponent(i.branchId);shareUrl.hash='process-'+i.id;share.href=shareUrl.href;share.onclick=e=>{e.preventDefault();navigateItem(i.id);};if(filmReady(i)){const film=make('a','overview-link film-link',tr('watchProcess'));film.href=filmUrl(i);actions.append(film);}if(pair){appendPair(actions,i);actions.append(share);}else if(tour)actions.append(share);else actions.append(share,make('span','video-status',tr(filmReady(i)?'readyLength':'plannedLength')));if(!pair&&i.longLesson){if(i.longLesson?.status==='verified'&&/^[A-Za-z0-9_-]{11}$/.test(i.longLesson.youtubeId||'')){const long=make('a','overview-link',tr('fullLesson'));long.href='https://www.youtube.com/watch?v='+i.longLesson.youtubeId;long.target='_blank';long.rel='noopener noreferrer';actions.append(long);}else if(i.longLesson.bundleStatus==='PUBLIC_VERIFIED'&&releaseZip(i.longLesson.bundleUrl)){const link=make('a','overview-link',state.lang==='en'?'Download completed 15-minute lesson ZIP':'下載已完成的15分鐘長片 ZIP');link.href=i.longLesson.bundleUrl;link.target='_blank';link.rel='noopener noreferrer';actions.append(link,make('span','video-status long-status',state.lang==='en'?'YouTube publication awaits quota renewal.':'YouTube 發布待額度解除。'));}else actions.append(make('span','video-status long-status',i.longLesson.status==='local_verified'?(state.lang==='en'?'15-minute lesson verified locally; publication pending.':'15分鐘長片本機驗證完成，尚待公開。'):tr('longPending')));}meta.append(actions);body.append(meta);card.append(body);return card;
   }
   function renderCatalogue(){
     const filtered=resultItems();$('results-count').textContent=tr('filtered')(filtered.length);$('empty').hidden=filtered.length>0;
@@ -128,5 +175,5 @@
   $('language').addEventListener('change',e=>{state.lang=e.target.value==='en'?'en':'zh-TW';try{localStorage.setItem('mg-packaging-process-lang',state.lang);}catch{}render();});
   function applyHash(){const match=location.hash.match(/^#process-([CIFHBV]\d{2})$/);if(match&&items.has(match[1]))navigateItem(match[1]);}
   window.addEventListener('hashchange',applyHash);render();applyHash();
-  window.MG_PACKAGING_PROCESS_ATLAS={version:'34.0.1',state:()=>({...state,completedFilms:completed,visibleCount:resultItems().length,openIds:[...openIds]}),find:id=>items.get(id),filter:resultItems};
+  window.MG_PACKAGING_PROCESS_ATLAS={version:'34.0.1',state:()=>({...state,completedFilms:completed,availableProcesses:D.items.filter(i=>filmReady(i)||hasPair(i)||hasReleaseTour(i)).length,visibleCount:resultItems().length,openIds:[...openIds]}),find:id=>items.get(id),filter:resultItems};
 })();
