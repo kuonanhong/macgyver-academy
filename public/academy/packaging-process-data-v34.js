@@ -28,7 +28,13 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
     "existingOverviewFilms": 6,
     "existingOverviewsAreProcessFilms": false,
     "fullNarrationScriptsWritten": 8,
-    "fifteenMinuteProcessFilmsLocallyVerified": 8
+    "fifteenMinuteProcessFilmsLocallyVerified": 10,
+    "youtubeOnlyProcessPairs": [
+      "C10"
+    ],
+    "releaseTourWithYouTubeLesson": [
+      "C09"
+    ]
   },
   "scope": {
     "zh-TW": "這是120項不重複的教學工序與工程活動目錄，含設計、製造操作和檢驗測試；不是聲稱某條產線恰好有120個製造站。已公開C01、C02、C03、C04、C05、C06、C07、C08共8部五分鐘五語影片，其餘112項尚未連結公開完成片。十五分鐘長片的本機驗證與公開方式依各項標示；六部架構總覽另列。",
@@ -1591,6 +1597,23 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
       "applicability": {
         "zh-TW": "按本教學分支與核准產品路線適用。",
         "en": "Applicable within this teaching branch and the qualified product route."
+      },
+      "releaseTour": {
+        "sha256": "931faa04260d6dbd86e9a171b9efbb3d8d57c0fcf6ad26644d65095f52ae5a3e",
+        "bytes": 52566498,
+        "durationSeconds": 300,
+        "releaseUrl": "https://github.com/kuonanhong/macgyver-academy/releases/download/packaging-process-v35/C09.mp4",
+        "status": "verified",
+        "publicationStatus": "published"
+      },
+      "longLesson": {
+        "sha256": "c20afb9b7d0f01489feaf299ebcc8202b01307d5cfca7000c9e7a682b08ca9e5",
+        "bytes": 151158468,
+        "durationSeconds": 900,
+        "youtubeId": "MkxgW2Ty1X0",
+        "status": "verified",
+        "youtubeStatus": "verified",
+        "publicationStatus": "published"
       }
     },
     {
@@ -1647,6 +1670,24 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
       "applicability": {
         "zh-TW": "按本教學分支與核准產品路線適用。",
         "en": "Applicable within this teaching branch and the qualified product route."
+      },
+      "youtubeTour": {
+        "sha256": "a9afeac5a019faf4305464e8b46d2703ff242dcfe8abea70c10c4ddbcd6120f9",
+        "bytes": 30976841,
+        "durationSeconds": 300,
+        "youtubeId": "s9fjMOrDr1M",
+        "status": "verified",
+        "youtubeStatus": "verified",
+        "publicationStatus": "published"
+      },
+      "longLesson": {
+        "sha256": "674c793542b470a98acea3fe9dfc484d0aea3d9904320e6b62f0fda3258ffa78",
+        "bytes": 92053816,
+        "durationSeconds": 900,
+        "youtubeId": "aegK8ERLv6M",
+        "status": "verified",
+        "youtubeStatus": "verified",
+        "publicationStatus": "published"
       }
     },
     {
