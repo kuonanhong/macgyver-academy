@@ -28,19 +28,19 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
     "existingOverviewFilms": 6,
     "existingOverviewsAreProcessFilms": false,
     "fullNarrationScriptsWritten": 8,
-    "fifteenMinuteProcessFilmsLocallyVerified": 12,
+    "fifteenMinuteProcessFilmsLocallyVerified": 15,
     "youtubeOnlyProcessPairs": [
       "C10"
     ],
     "releaseTourWithYouTubeLesson": [
       "C09",
       "C11",
-      "C12"
-    ],
-    "standaloneReleaseTours": [
+      "C12",
       "C13",
       "C14",
-      "C15",
+      "C15"
+    ],
+    "standaloneReleaseTours": [
       "C16",
       "C17",
       "C18",
@@ -1964,6 +1964,24 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
           "zh-TW",
           "en"
         ]
+      },
+      "youtubeTour": {
+        "sha256": "ec69ff31c892b1e38350d692e99cdcf5344d58d2d2f68b3214a903ee1d2168f6",
+        "bytes": 2764621,
+        "durationSeconds": 300,
+        "youtubeId": "t_BoBY0x_MI",
+        "status": "verified",
+        "youtubeStatus": "verified",
+        "publicationStatus": "published"
+      },
+      "longLesson": {
+        "sha256": "7b20f599fd9cf10a2d9f0799ae4b0d7dbdad20dcabfaf43153e5f47ce75f7ce5",
+        "bytes": 7990938,
+        "durationSeconds": 900,
+        "youtubeId": "h4Xkvo89WMs",
+        "status": "verified",
+        "youtubeStatus": "verified",
+        "publicationStatus": "published"
       }
     },
     {
@@ -2033,6 +2051,24 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
           "zh-TW",
           "en"
         ]
+      },
+      "youtubeTour": {
+        "sha256": "a24f839d8a122fd02d6818750f4fde0e6c1a1174ba743c028368d48f8c9c36c2",
+        "bytes": 2397977,
+        "durationSeconds": 300,
+        "youtubeId": "TXGIjMIyDRI",
+        "status": "verified",
+        "youtubeStatus": "verified",
+        "publicationStatus": "published"
+      },
+      "longLesson": {
+        "sha256": "2a7e8779c57c48410764be367710a2015aa7fc452db1cc93e3785de4465ce466",
+        "bytes": 6772127,
+        "durationSeconds": 900,
+        "youtubeId": "tDMZm0eZDDk",
+        "status": "verified",
+        "youtubeStatus": "verified",
+        "publicationStatus": "published"
       }
     },
     {
@@ -2102,6 +2138,24 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
           "zh-TW",
           "en"
         ]
+      },
+      "youtubeTour": {
+        "sha256": "0a0546f19e5f7b4b5eebfd17b4692c71819e8644c5ab0477a0c2fe6c8afc1eb6",
+        "bytes": 2119673,
+        "durationSeconds": 300,
+        "youtubeId": "24PF6rP4Z80",
+        "status": "verified",
+        "youtubeStatus": "verified",
+        "publicationStatus": "published"
+      },
+      "longLesson": {
+        "sha256": "5a4ed6b6a56f213aa96bf2a67eae6ebfce31d3ce1cf64cca8ae30180c671f6e4",
+        "bytes": 6163264,
+        "durationSeconds": 900,
+        "youtubeId": "hRiEgT_MIZA",
+        "status": "verified",
+        "youtubeStatus": "verified",
+        "publicationStatus": "published"
       }
     },
     {
