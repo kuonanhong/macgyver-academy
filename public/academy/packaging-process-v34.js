@@ -47,6 +47,28 @@
     return !filmReady(i)&&valid(i.youtubeTour,300)&&valid(i.longLesson,900)&&
       i.youtubeTour.youtubeId!==i.longLesson.youtubeId;
   }
+  // Verified atlas-52 pairs retain the matching Release MP4.
+  function pairDownload(i){
+    return !!i.youtubeTour&&hasReleaseTour({...i,youtubeTour:null})&&
+      i.youtubeTour.sha256===i.releaseTour.sha256&&i.youtubeTour.bytes===i.releaseTour.bytes;
+  }
+  function atlasMenu(entries){
+    const en=state.lang==='en';
+    const label=make('label','release-picker',en?'Open a video lesson':'開啟影片課程');
+    const select=make('select','release-select');
+    const first=make('option','',(en?'Choose a process':'選擇工序')+' ('+entries.length+')');
+    first.value='';
+    select.append(first);
+    for(const i of entries){
+      const format=hasPair(i)?(pairDownload(i)?'YouTube + MP4':'YouTube'):'MP4';
+      const option=make('option','',i.id+' · '+local(i.title)+' · '+format);
+      option.value=i.id;
+      select.append(option);
+    }
+    select.addEventListener('change',()=>{if(select.value)navigateItem(select.value);});
+    label.append(select);
+    return label;
+  }
   function appendPair(actions,i){
     const en=state.lang==='en';
     const link=(item,label)=>{
@@ -63,24 +85,24 @@
       a.setAttribute('aria-label',i.id+' · '+a.textContent);
       return a;
     };
-    const format=i.id==='C10'
+    const format=i.id!=='C09'
       ?(en?'Silent animation with Traditional Chinese and English on screen.':'無旁白動畫，畫面內含繁體中文與英文解說。')
       :(en?'Narrated animation. Check YouTube settings for available languages.':'有旁白的動畫，可用語言請見 YouTube 播放設定。');
     const group=make('div','lesson-pair');
     group.append(link(i.youtubeTour||i.releaseTour,en?'5-minute tour':'5 分鐘導覽'),
       link(i.longLesson,en?'15-minute lesson':'15 分鐘詳解'));
     const badge=make('a','overview-link',en?'Download 5 min · MP4':'下載 5 分鐘短片 · MP4');
-    badge.href='https://github.com/kuonanhong/macgyver-academy/releases/download/packaging-process-v35/'+
+    badge.href=pairDownload(i)?i.releaseTour.releaseUrl:'https://github.com/kuonanhong/macgyver-academy/releases/download/packaging-process-v35/'+
       (i.id==='C09'?'C09.mp4':'C10-tour-zh-en.mp4');
     badge.rel='noopener noreferrer';
     badge.setAttribute('aria-label',i.id+' · '+badge.textContent);
     actions.append(group,make('span','video-status',format));
-    if(!i.releaseTour)actions.append(badge);
+    if(i.id==='C10'||pairDownload(i))actions.append(badge);
   }
-  // Verified standalone GitHub Release tours, C11–C20 and I01–I16
+  // Verified standalone GitHub Release tours, C11–C20 and I01–I20
   function hasReleaseTour(i){
     const r=i.releaseTour;
-    return /^(?:C(?:1[1-9]|20)|I(?:0[1-9]|1[0-6]))$/.test(i.id)&&!filmReady(i)&&!i.youtubeTour&&
+    return /^(?:C(?:1[1-9]|20)|I(?:0[1-9]|1[0-9]|20))$/.test(i.id)&&!filmReady(i)&&!i.youtubeTour&&
       r?.status==='verified'&&r.publicationStatus==='published'&&r.durationSeconds===300&&
       /^[a-f0-9]{64}$/.test(r.sha256||'')&&Number.isSafeInteger(r.bytes)&&r.bytes>0&&
       r.audioLanguages?.length===0&&r.burnedLanguages?.join(',')==='zh-TW,en'&&
@@ -132,21 +154,21 @@
     const text=en?completed+' in the Academy player, '+extra.length+' with YouTube lessons and '+tours.length+' more with bilingual MP4 downloads.'
       :'學院播放器提供 '+completed+' 項，另有 '+extra.length+' 項連結 YouTube 詳解、'+tours.length+' 項可下載中英導覽。';
     const links=make('span','process-links');
-    for(const i of extra){
+    for(const i of extra.filter(i=>i.id==='C09'||i.id==='C10')){
       const a=make('a','overview-link',i.id+(i.releaseTour?' · MP4 + YouTube':' · YouTube'));
       a.href='#process-'+i.id;
       a.title=local(i.title);
       a.onclick=e=>{e.preventDefault();navigateItem(i.id);};
       links.append(a);
     }
-    note.replaceChildren(document.createTextNode(text),links);if(tours.length)note.append(tourMenu(tours));
+    note.replaceChildren(document.createTextNode(text),links);const menu=D.items.filter(i=>hasReleaseTour(i)||(hasPair(i)&&i.id!=='C09'&&i.id!=='C10'));if(menu.length)note.append(atlasMenu(menu));
   }
   function processCard(i){
     const pair=hasPair(i),tour=hasReleaseTour(i);
     const card=make('details','process');card.id='process-'+i.id;card.dataset.process=i.id;card.open=openIds.has(i.id);
     card.addEventListener('toggle',()=>{if(card.open)openIds.add(i.id);else openIds.delete(i.id);});
-    const summary=make('summary');const title=make('span','process-title');title.append(make('strong','',local(i.title)),make('small','',local(i.title,alternate())));if(tour)title.append(make('span','release-label','MP4 · 05:00'));summary.append(make('span','process-id',i.id),title,make('span','type-badge '+i.activityType,local(D.activityTypes[i.activityType])),make('span','pending'+(filmReady(i)||pair||tour?' ready':''),tour?'MP4 · 05:00':pair?(i.releaseTour?'MP4 + YouTube':'YouTube'):tr(filmReady(i)?'ready':'pending')));card.append(summary);
-    const body=make('div','process-body');if(tour)body.append(releaseLink(i));bilingual(body,i.summary,'process-summary');const grid=make('div','detail-grid');
+    const summary=make('summary');const title=make('span','process-title');title.append(make('strong','',local(i.title)),make('small','',local(i.title,alternate())));if(tour||pair)title.append(make('span','release-label',tour?'MP4 · 05:00':i.releaseTour?'YouTube + MP4':'YouTube'));summary.append(make('span','process-id',i.id),title,make('span','type-badge '+i.activityType,local(D.activityTypes[i.activityType])),make('span','pending'+(filmReady(i)||pair||tour?' ready':''),tour?'MP4 · 05:00':pair?(i.releaseTour?'MP4 + YouTube':'YouTube'):tr(filmReady(i)?'ready':'pending')));card.append(summary);
+    const body=make('div','process-body');if(tour)body.append(releaseLink(i));if(pair&&i.id!=='C09'&&i.id!=='C10'){const media=make('div','process-links');appendPair(media,i);media.style.marginBottom='18px';body.append(media);}bilingual(body,i.summary,'process-summary');const grid=make('div','detail-grid');
     for(const key of ['input','operation','output','qualityEvidence','failureMode']){const section=make('section','detail'+(key==='failureMode'?' wide':''));section.append(make('h4','',tr(key)));bilingual(section,i[key]);grid.append(section);}body.append(grid);
     const note=make('div','process-note');note.append(make('strong','',tr('notesLabel')+' · '+local(D.activityTypes[i.activityType])));bilingual(note,i.applicability);if(i.handoffNote)bilingual(note,i.handoffNote);body.append(note);
     const meta=make('div','process-meta'),prereq=make('section');prereq.append(make('p','meta-label',tr('prerequisites')));
@@ -158,7 +180,7 @@
     if(i.repeatLoop){const repeat=make('div','prereqs');repeat.append(make('span','relation',tr('loop')),...i.repeatLoop.itemIds.map(prereqButton));prereq.append(repeat);bilingual(prereq,i.repeatLoop.condition,'relation');}
     meta.append(prereq);
     const cited=make('section');cited.append(make('p','meta-label',tr('sources')));const links=make('div','process-sources');for(const id of i.sourceIds){const s=sources.get(id),url=sourceUrl(s);if(!url)continue;const a=make('a','',s.publisher+' · '+s.title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';links.append(a);}cited.append(links);meta.append(cited);
-    const actions=make('div','process-links');actions.append(overviewLink(i.overviewTourId,tr('overview')));if(i.branchId==='bridge-chiplet')actions.append(overviewLink('chiplet',tr('chipletOverview')));const share=make('a','download',tr('share'));const shareUrl=new URL(location.href);shareUrl.search='?lang='+state.lang+'&branch='+encodeURIComponent(i.branchId);shareUrl.hash='process-'+i.id;share.href=shareUrl.href;share.onclick=e=>{e.preventDefault();navigateItem(i.id);};if(filmReady(i)){const film=make('a','overview-link film-link',tr('watchProcess'));film.href=filmUrl(i);actions.append(film);}if(pair){appendPair(actions,i);actions.append(share);}else if(tour)actions.append(share);else actions.append(share,make('span','video-status',tr(filmReady(i)?'readyLength':'plannedLength')));if(!pair&&i.longLesson){if(i.longLesson?.status==='verified'&&/^[A-Za-z0-9_-]{11}$/.test(i.longLesson.youtubeId||'')){const long=make('a','overview-link',tr('fullLesson'));long.href='https://www.youtube.com/watch?v='+i.longLesson.youtubeId;long.target='_blank';long.rel='noopener noreferrer';actions.append(long);}else if(i.longLesson.bundleStatus==='PUBLIC_VERIFIED'&&releaseZip(i.longLesson.bundleUrl)){const link=make('a','overview-link',state.lang==='en'?'Download completed 15-minute lesson ZIP':'下載已完成的15分鐘長片 ZIP');link.href=i.longLesson.bundleUrl;link.target='_blank';link.rel='noopener noreferrer';actions.append(link,make('span','video-status long-status',state.lang==='en'?'YouTube publication awaits quota renewal.':'YouTube 發布待額度解除。'));}else actions.append(make('span','video-status long-status',i.longLesson.status==='local_verified'?(state.lang==='en'?'15-minute lesson verified locally; publication pending.':'15分鐘長片本機驗證完成，尚待公開。'):tr('longPending')));}meta.append(actions);body.append(meta);card.append(body);return card;
+    const actions=make('div','process-links');actions.append(overviewLink(i.overviewTourId,tr('overview')));if(i.branchId==='bridge-chiplet')actions.append(overviewLink('chiplet',tr('chipletOverview')));const share=make('a','download',tr('share'));const shareUrl=new URL(location.href);shareUrl.search='?lang='+state.lang+'&branch='+encodeURIComponent(i.branchId);shareUrl.hash='process-'+i.id;share.href=shareUrl.href;share.onclick=e=>{e.preventDefault();navigateItem(i.id);};if(filmReady(i)){const film=make('a','overview-link film-link',tr('watchProcess'));film.href=filmUrl(i);actions.append(film);}if(pair){if(i.id==='C09'||i.id==='C10')appendPair(actions,i);actions.append(share);}else if(tour)actions.append(share);else actions.append(share,make('span','video-status',tr(filmReady(i)?'readyLength':'plannedLength')));if(!pair&&i.longLesson){if(i.longLesson?.status==='verified'&&/^[A-Za-z0-9_-]{11}$/.test(i.longLesson.youtubeId||'')){const long=make('a','overview-link',tr('fullLesson'));long.href='https://www.youtube.com/watch?v='+i.longLesson.youtubeId;long.target='_blank';long.rel='noopener noreferrer';actions.append(long);}else if(i.longLesson.bundleStatus==='PUBLIC_VERIFIED'&&releaseZip(i.longLesson.bundleUrl)){const link=make('a','overview-link',state.lang==='en'?'Download completed 15-minute lesson ZIP':'下載已完成的15分鐘長片 ZIP');link.href=i.longLesson.bundleUrl;link.target='_blank';link.rel='noopener noreferrer';actions.append(link,make('span','video-status long-status',state.lang==='en'?'YouTube publication awaits quota renewal.':'YouTube 發布待額度解除。'));}else actions.append(make('span','video-status long-status',i.longLesson.status==='local_verified'?(state.lang==='en'?'15-minute lesson verified locally; publication pending.':'15分鐘長片本機驗證完成，尚待公開。'):tr('longPending')));}meta.append(actions);body.append(meta);card.append(body);return card;
   }
   function renderCatalogue(){
     const filtered=resultItems();$('results-count').textContent=tr('filtered')(filtered.length);$('empty').hidden=filtered.length>0;

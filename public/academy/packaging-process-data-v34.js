@@ -28,16 +28,16 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
     "existingOverviewFilms": 6,
     "existingOverviewsAreProcessFilms": false,
     "fullNarrationScriptsWritten": 8,
-    "fifteenMinuteProcessFilmsLocallyVerified": 10,
+    "fifteenMinuteProcessFilmsLocallyVerified": 12,
     "youtubeOnlyProcessPairs": [
       "C10"
     ],
     "releaseTourWithYouTubeLesson": [
-      "C09"
+      "C09",
+      "C11",
+      "C12"
     ],
     "standaloneReleaseTours": [
-      "C11",
-      "C12",
       "C13",
       "C14",
       "C15",
@@ -61,9 +61,13 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
       "I13",
       "I14",
       "I15",
-      "I16"
+      "I16",
+      "I17",
+      "I18",
+      "I19",
+      "I20"
     ],
-    "processesWithPublicVideos": 36
+    "processesWithPublicVideos": 40
   },
   "scope": {
     "zh-TW": "這是120項不重複的教學工序與工程活動目錄，含設計、製造操作和檢驗測試；不是聲稱某條產線恰好有120個製造站。已公開C01、C02、C03、C04、C05、C06、C07、C08共8部五分鐘五語影片，其餘112項尚未連結公開完成片。十五分鐘長片的本機驗證與公開方式依各項標示；六部架構總覽另列。",
@@ -1786,6 +1790,24 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
           "zh-TW",
           "en"
         ]
+      },
+      "youtubeTour": {
+        "sha256": "23ea6cd586048c98cd6b3bc00e5936891362d914088c7bf5296108e6da1dd5f4",
+        "bytes": 2170283,
+        "durationSeconds": 300,
+        "youtubeId": "RWsyuEzk2TE",
+        "status": "verified",
+        "youtubeStatus": "verified",
+        "publicationStatus": "published"
+      },
+      "longLesson": {
+        "sha256": "c6f8fbdea71d0a5654057b9cd5e26b66e59a6feb1bbebbb1596fcfa548aeab71",
+        "bytes": 6257775,
+        "durationSeconds": 900,
+        "youtubeId": "KP8oZqfbZiU",
+        "status": "verified",
+        "youtubeStatus": "verified",
+        "publicationStatus": "published"
       }
     },
     {
@@ -1855,6 +1877,24 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
           "zh-TW",
           "en"
         ]
+      },
+      "youtubeTour": {
+        "sha256": "331cf1836b0f87411d73a1a475bb8467f5ee09a6eed9a7bfed4cd0c6f1ee3821",
+        "bytes": 2205509,
+        "durationSeconds": 300,
+        "youtubeId": "wcJXKU01dSE",
+        "status": "verified",
+        "youtubeStatus": "verified",
+        "publicationStatus": "published"
+      },
+      "longLesson": {
+        "sha256": "e84c65c7cd6fdbc51ecc989ff42a71a6e2b37d0cc2d8e0c23089ba539fec8030",
+        "bytes": 6369796,
+        "durationSeconds": 900,
+        "youtubeId": "T7PpIcq5BHo",
+        "status": "verified",
+        "youtubeStatus": "verified",
+        "publicationStatus": "published"
       }
     },
     {
@@ -3565,6 +3605,19 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
       "applicability": {
         "zh-TW": "按本教學分支與核准產品路線適用。",
         "en": "Applicable within this teaching branch and the qualified product route."
+      },
+      "releaseTour": {
+        "sha256": "702da4941a71ba718c087369991cfcec6e24c315f83ffd4b600810e51e46a820",
+        "bytes": 2336373,
+        "durationSeconds": 300,
+        "releaseUrl": "https://github.com/kuonanhong/macgyver-academy/releases/download/packaging-process-v35/I17-tour-zh-en.mp4",
+        "status": "verified",
+        "publicationStatus": "published",
+        "audioLanguages": [],
+        "burnedLanguages": [
+          "zh-TW",
+          "en"
+        ]
       }
     },
     {
@@ -3621,6 +3674,19 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
       "applicability": {
         "zh-TW": "按本教學分支與核准產品路線適用。",
         "en": "Applicable within this teaching branch and the qualified product route."
+      },
+      "releaseTour": {
+        "sha256": "44b9d7f6f6e872e43ffa894fe91aa6e97f4626aba4af6a3584a7a9cdbd77e4b0",
+        "bytes": 2247658,
+        "durationSeconds": 300,
+        "releaseUrl": "https://github.com/kuonanhong/macgyver-academy/releases/download/packaging-process-v35/I18-tour-zh-en.mp4",
+        "status": "verified",
+        "publicationStatus": "published",
+        "audioLanguages": [],
+        "burnedLanguages": [
+          "zh-TW",
+          "en"
+        ]
       }
     },
     {
@@ -3677,6 +3743,19 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
       "applicability": {
         "zh-TW": "按本教學分支與核准產品路線適用。",
         "en": "Applicable within this teaching branch and the qualified product route."
+      },
+      "releaseTour": {
+        "sha256": "0433f0a0b4498d8551e74f835750d710e3b8d0274b1c315a2ccc9fab26cd7a9d",
+        "bytes": 2182498,
+        "durationSeconds": 300,
+        "releaseUrl": "https://github.com/kuonanhong/macgyver-academy/releases/download/packaging-process-v35/I19-tour-zh-en.mp4",
+        "status": "verified",
+        "publicationStatus": "published",
+        "audioLanguages": [],
+        "burnedLanguages": [
+          "zh-TW",
+          "en"
+        ]
       }
     },
     {
@@ -3733,6 +3812,19 @@ window.MACGYVER_PACKAGING_PROCESS_ROADMAP = {
       "applicability": {
         "zh-TW": "按本教學分支與核准產品路線適用。",
         "en": "Applicable within this teaching branch and the qualified product route."
+      },
+      "releaseTour": {
+        "sha256": "2aae2720e5c76b41ef7239fe851319d22e7a39e46a75d1e25db3f50c2680dc0f",
+        "bytes": 2021704,
+        "durationSeconds": 300,
+        "releaseUrl": "https://github.com/kuonanhong/macgyver-academy/releases/download/packaging-process-v35/I20-tour-zh-en.mp4",
+        "status": "verified",
+        "publicationStatus": "published",
+        "audioLanguages": [],
+        "burnedLanguages": [
+          "zh-TW",
+          "en"
+        ]
       }
     },
     {
